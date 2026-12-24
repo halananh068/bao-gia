@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="56">
+<meta charset="utf-8"><meta name="app-ver" content="57">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -244,6 +244,13 @@ main{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;pad
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#152033;color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
 @media(max-width:980px){main{grid-template-columns:1fr}.side{position:static;max-height:none}}
+/* điện thoại (chị yêu cầu 24/12): đầu trang xếp dọc, nút to, xem trước phóng to được */
+.pbigb{display:none}
+@media(max-width:980px){.pbigb{display:block;width:calc(100% - 20px);margin:8px 10px 0;padding:9px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:14px;color:var(--blue-d)}body.pbig .paperwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}body.pbig .paper{max-width:none;width:210mm}body.pbig .pzoom{width:max-content}}
+@media(max-width:640px){header.top{flex-direction:column;align-items:stretch;gap:10px;padding:12px 12px 14px}header.top .ht{flex:none}header.top h1{font-size:19px!important;line-height:1.3}
+  header.top .tabs{display:flex;width:100%;box-sizing:border-box}header.top .tabs>*{flex:1;justify-content:center;text-align:center;font-size:14px;padding:0 6px}
+  main{padding:8px!important}.side input,.side select,.side textarea{font-size:16px}.dlbar{flex-wrap:wrap;gap:6px}.dlbar input{flex:1 1 100%!important}.dlbar #sheetT{flex:1 1 100%!important}
+  .qsm .qs,.qs{min-height:44px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
   @page{size:A4;margin:10mm}
@@ -344,12 +351,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v56 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v57 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v56 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v57 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v56</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v57</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabC">Bảng giá</button>
@@ -480,7 +487,7 @@ window.__errs = []; (function () { var nb = document.getElementById('nojs');
       </div>
     </div>
   </aside>
-  <div class="paperwrap"><div class="dlbar noprint"><b id="sheetT">Báo giá xem trước</b><input id="cust2" placeholder="Tên khách hàng (không bắt buộc)" style="flex:1;min-width:140px;margin:0" aria-label="Tên khách hàng"><button class="pri" id="dlPdf" type="button">⬇ Tải PDF</button><button class="pri" id="dlWord" type="button">⬇ Tải Word</button><button id="print2" type="button">🖨 In</button></div><div id="mergeBar" class="mergebar noprint" hidden></div><div class="pzoom"><div class="paper" id="paper"></div></div></div>
+  <div class="paperwrap"><div class="dlbar noprint"><b id="sheetT">Báo giá xem trước</b><input id="cust2" placeholder="Tên khách hàng (không bắt buộc)" style="flex:1;min-width:140px;margin:0" aria-label="Tên khách hàng"><button class="pri" id="dlPdf" type="button">⬇ Tải PDF</button><button class="pri" id="dlWord" type="button">⬇ Tải Word</button><button id="print2" type="button">🖨 In</button></div><div id="mergeBar" class="mergebar noprint" hidden></div><button type="button" id="pBig" class="noprint pbigb">🔍 Phóng to báo giá để đọc</button><div class="pzoom"><div class="paper" id="paper"></div></div></div>
 </main>
 <button class="pri" id="goPrev" type="button">Xem &amp; tải báo giá ↓</button>
 <section id="cat" hidden>
@@ -2050,7 +2057,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 56;
+var APPV = 57;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); sessionStorage.setItem(k, 1); } catch (e) {}
@@ -2059,7 +2066,7 @@ function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; con
     bar.textContent = 'Có bản mới v' + v + ' – bấm để cập nhật (báo giá đang làm vẫn giữ)'; }).catch(() => {}); }
 window.__t0 = Date.now(); document.addEventListener('visibilitychange', () => { if (!document.hidden) checkNew(true); });
 function saveBlob(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
-function fitPaper() { const w = document.querySelector('.paperwrap'), pz = document.querySelector('.pzoom'); if (!w || !pz) return; const need = 794 + 4, z = Math.min(1, Math.max(.45, (w.clientWidth - 4) / need)); const v = z.toFixed(3); if (pz.style.getPropertyValue('--pz') !== v) pz.style.setProperty('--pz', v); }
+function fitPaper() { const w = document.querySelector('.paperwrap'), pz = document.querySelector('.pzoom'); if (!w || !pz) return; const need = 794 + 4, z = document.body.classList.contains('pbig') ? 1 : Math.min(1, Math.max(.3, (w.clientWidth - 4) / need)); const v = z.toFixed(3); if (pz.style.getPropertyValue('--pz') !== v) pz.style.setProperty('--pz', v); }
 var fitT; const fitLater = () => { cancelAnimationFrame(fitT); fitT = requestAnimationFrame(fitPaper); }; addEventListener('resize', fitLater); addEventListener('load', fitLater); setTimeout(fitPaper);
 function pdfStage() { pdfStageClear(); const box = document.createElement('div'); box.id = 'pdfStage';
   box.style.cssText = 'position:absolute;left:0;top:0;width:194mm;background:#fff;z-index:-1;pointer-events:none';
@@ -2616,6 +2623,7 @@ function topApply() { const v = Q.qv || 'pol', cur = (() => { if (isCalc()) { co
 $('qVou').onchange = () => { Q.qv = $('qVou').value; topApply(); save(); refresh(); renderQv(); renderQuick(); if (!$('qVouVal').hidden) $('qVouVal').focus(); };
 $('qVouVal').addEventListener('change', () => { const v = num($('qVouVal').value); if (['fp', 'tp'].includes(Q.qv)) Q.qvPct = Math.min(100, v); else Q.qvAmt = v; topApply(); save(); refresh(); renderQv(); renderQuick(); });
 $('quick').addEventListener('click', e => { const b = e.target.closest('[data-bhy]'); if (!b) return; e.preventDefault(); $('cYears').value = b.dataset.bhy; $('cYears').onchange(); });
+$('pBig').onclick = () => { const on = document.body.classList.toggle('pbig'); $('pBig').textContent = on ? '↩ Thu nhỏ cho vừa màn hình' : '🔍 Phóng to báo giá để đọc'; fitPaper(); };
 $('cYears2').onchange = () => { $('cYears').value = $('cYears2').value; $('cYears').onchange(); };
 $('cYears').onchange = () => { $('cYears2').value = $('cYears').value; cNameManual = false; renderQv(); renderQuick(); cPriceManual = false; calcUpdate(); };
 $('cNoFee').onchange = () => { renderQuick(); cPriceManual = false; calcUpdate(); };
