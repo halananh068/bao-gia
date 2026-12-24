@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="60">
+<meta charset="utf-8"><meta name="app-ver" content="61">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -352,15 +352,15 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v60 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v61 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v60 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v61 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v60</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v61</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
-    <button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
+    <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
     <a id="tabHD" href="hop-dong.html" hidden style="display:none;align-items:center;text-decoration:none;border-radius:999px;font-weight:700;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);padding:0 14px;min-height:34px">📝 Hợp đồng</a>
   </div>
 </header>
@@ -2058,7 +2058,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 60;
+var APPV = 61;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); sessionStorage.setItem(k, 1); } catch (e) {}
@@ -3061,12 +3061,12 @@ var noAcc = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, ''
 async function histOpen() {
   let m = $('histM'); if (!m) { m = document.createElement('div'); m.id = 'histM'; m.className = 'noprint'; document.body.appendChild(m);
     m.addEventListener('click', histClick); m.addEventListener('input', e => { if (e.target.id === 'hQ') histList(); }); m.addEventListener('change', histImport); }
-  m.hidden = false; m.innerHTML = `<div class="hbox"><div class="hhd"><b>🕘 Lịch sử báo giá</b><input id="hQ" placeholder="Tìm theo tên công ty, sản phẩm hoặc ngày (VD: 23/12)"><button type="button" data-h="exp">Xuất lịch sử</button><label class="btn" style="margin:0;cursor:pointer"><input type="file" id="hImp" accept=".json,application/json" hidden><span class="lnk">Nhập lịch sử</span></label><button type="button" data-h="close">✕ Đóng</button></div><div class="hbody" id="hBody"></div></div>`;
+  m.hidden = false; m.innerHTML = `<div class="hbox"><div class="hhd"><b>🕘 Lịch sử báo giá</b><input id="hQ" placeholder="🔎 Tìm theo tên khách (gõ không dấu cũng được), sản phẩm, ngày"><button type="button" data-h="exp">Xuất lịch sử</button><label class="btn" style="margin:0;cursor:pointer"><input type="file" id="hImp" accept=".json,application/json" hidden><span class="lnk">Nhập lịch sử</span></label><button type="button" data-h="close">✕ Đóng</button></div><div class="hbody" id="hBody"></div></div>`;
   $('hQ').focus(); histList(); }
 async function histList() { const q = noAcc($('hQ') ? $('hQ').value.trim() : ''), all = (await histAll()).sort((a, b) => b.t - a.t);
   const L = all.filter(e => !q || noAcc([e.cust, e.sheet, (e.items || []).join(' '), dt(e.t)].join(' ')).includes(q));
   $('hBody').innerHTML = `<p class="hint" style="margin:0 0 6px">Tự lưu mỗi lần bấm Tải PDF, Tải Word, In hoặc Sao chép. Lưu trên máy này (${all.length} báo giá, giữ tối đa ${money(HIST_MAX)}). Đổi máy: bấm "Xuất lịch sử" rồi "Nhập lịch sử" ở máy mới.</p>`
-    + (L.length ? L.slice(0, 300).map(e => `<div class="hit" data-id="${e.id}"><div class="hm"><b>${esc(e.cust || '(Không ghi tên khách)')}</b><small>${dt(e.t)} · ${esc(e.how || '')}${e.lang && e.lang !== 'vi' ? ' · song ngữ ' + (e.lang === 'en' ? 'Anh' : 'Trung') : ''} · ${esc((e.items || []).join('; ') || e.sheet)}</small></div><button type="button" data-h="view">Xem</button><button type="button" data-h="use">Dùng tiếp</button><button type="button" class="lnk" data-h="del">Xóa</button></div>`).join('') + (L.length > 300 ? `<p class="hint">Đang hiện 300 / ${L.length} kết quả, gõ thêm để lọc.</p>` : '') : '<p class="hint">Chưa có báo giá nào' + (q ? ' khớp tìm kiếm' : '') + '.</p>'); }
+    + (L.length ? `<p class="hint" style="margin:0 0 6px">${q ? `Tìm thấy ${L.length} / ${all.length} báo giá` : `Tất cả ${all.length} báo giá, mới nhất ở trên`}</p>` + L.map(e => `<div class="hit" data-id="${e.id}"><div class="hm"><b>${esc(e.cust || '(Không ghi tên khách)')}</b><small>${dt(e.t)} · ${esc(e.how || '')}${e.lang && e.lang !== 'vi' ? ' · song ngữ ' + (e.lang === 'en' ? 'Anh' : 'Trung') : ''} · ${esc((e.items || []).join('; ') || e.sheet)}</small></div><button type="button" data-h="view">Xem</button><button type="button" data-h="use">Dùng tiếp</button><button type="button" class="lnk" data-h="del">Xóa</button></div>`).join('')  : '<p class="hint">Chưa có báo giá nào' + (q ? ' khớp tìm kiếm' : '') + '.</p>'); }
 async function histGet(id) { return (await histAll()).find(e => e.id === id); }
 async function withSnap(e, fn) { const p = $('paper'), cust = Q.cust; histSnap = true; Q.cust = e.cust; p.innerHTML = histUnpack(e.html); try { await fn(); } finally { Q.cust = cust; histSnap = false; renderPaper(); } }
 async function histClick(ev) { const b = ev.target.closest('[data-h]'); if (!b) { if (ev.target.id === 'histM') $('histM').hidden = true; return; } const a = b.dataset.h, it = b.closest('.hit'), id = it && it.dataset.id;
@@ -3081,7 +3081,7 @@ async function histClick(ev) { const b = ev.target.closest('[data-h]'); if (!b) 
     Q = Object.assign(clone(e.q), { pick: false }); save(); $('histM').hidden = true; syncQuote(); loadFields(); refresh(); calcUpdate(); toast('Đã mở lại báo giá ' + (e.cust || dt(e.t)) + '. Bấm sản phẩm để sửa tiếp.'); } }
 async function histImport(ev) { if (ev.target.id !== 'hImp') return; const f = ev.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()), items = Array.isArray(d) ? d : d.items; if (!Array.isArray(items)) throw 0;
   const have = new Set((await histAll()).map(e => e.id)); const add = items.filter(e => e && e.id && e.html && !have.has(e.id)); await histTx('readwrite', st => add.forEach(e => st.put(e))); toast('Đã nhập ' + add.length + ' báo giá'); histList(); } catch { toast('File không đúng định dạng lịch sử báo giá'); } ev.target.value = ''; }
-$('histBtn').onclick = histOpen;
+$('histBtn').onclick = histOpen; $('tabH').onclick = histOpen;
 if (Q.dateOn) Q.qdate = today(); Q.pick = false; $('calcCard').classList.add('noprod'); syncQuote(); renderPresets(); loadFields(); refresh(); calcUpdate(); window.__appOK = 1; checkNew(); if (/^https?:/.test(location.protocol)) fetch('hop-dong.html', { method: 'HEAD', cache: 'no-store' }).then(r => { if (r.ok) { const t = $('tabHD'); t.hidden = false; t.style.display = 'inline-flex'; } }).catch(() => {}); /* nút sang công cụ hợp đồng khi trang có hop-dong.html (24/12) */ { const nb = document.getElementById('nojs'); if (nb && !window.__errs.length) nb.remove(); }
 })();
 </script>
