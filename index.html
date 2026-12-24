@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="62">
+<meta charset="utf-8"><meta name="app-ver" content="63">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -352,12 +352,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v62 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v63 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v62 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v63 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v62</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v63</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -399,7 +399,7 @@ window.__errs = []; (function () { var nb = document.getElementById('nojs');
       <div id="cnBox" hidden><span class="lt">Loại chữ ký số cá nhân trong tổ chức</span><div class="seg" id="cnSeg"><button type="button" data-v="s:cks_token_cn">USB Token</button><button type="button" data-v="s:cks_remote_cn">Từ xa</button></div></div>
       <select id="cProd" hidden></select>
       <div id="cCommon" class="g2" style="align-items:end">
-        <div id="cYearsBox"><label for="cYears">Số năm thuê bao</label><select id="cYears"></select></div>
+        <div id="cYearsBox"><label for="cYears">Số năm thuê bao</label><select id="cYears"></select><label class="chk" style="margin:6px 0 0;font-size:13px"><input type="checkbox" class="multiY"> Báo nhiều năm để khách so sánh</label></div>
         <div id="qVouBox"><label for="qVou">Voucher</label><select id="qVou"></select><input id="qVouVal" inputmode="decimal" hidden style="margin-top:6px"></div>
         <label class="chk" style="margin:0 0 8px;grid-column:1/-1"><input type="checkbox" id="cNoFee"> <span id="cNoFeeL">KH đã đóng phí duy trì (không tính phí năm)</span></label>
         <label class="chk" id="cTYBox" style="margin:0 0 8px;grid-column:1/-1" hidden><input type="checkbox" id="cTY"> Hiện năm thuê bao ở tiêu đề trên cùng (bỏ tích: số năm nằm trong tên gói)</label>
@@ -1947,7 +1947,7 @@ function renderPaper() { renderSheetBar(); $('cust2').value !== (Q.cust || '') &
       let tyOn = ty && ty.on && ty.y; const anyNf = [q, ...(M ? M.extra : [])].some(qq => qq.rows.filter(keep).some(qr => nfRow(qr, rdata(secOf(qq.id), qr))));
       if (anyNf) tyOn = 0;
       if (tySec && tyGet()) { const ys = [...new Set([q, ...(M ? M.extra : [])].flatMap(qq => qq.rows.filter(keep).map(qr => { const k = String(qr.qp || '').split(':'); if (k.length >= 4 && +k[3]) return +k[3]; const m = String(rdata(secOf(qq.id), qr).name || '').match(YRE); return m ? +m[1] : 0; })).filter(Boolean))]; if (ys.length === 1 && !anyNf) tyOn = ys[0]; }
-      const rows = [q, ...(M ? M.extra : [])].flatMap(qq => qq.rows.filter(keep).map(qr => { const sq = secOf(qq.id), r = qr.nm ? { ...rdata(sq, qr), name: qr.nm } : rdata(sq, qr); const E = eff(r, qr); const nf = nfRow(qr, { desc: E.desc }); const [name, desc] = yearsTxt(r.name, E.desc, tyOn || nf, tySec || s.noDesc || Q.nameY !== false); return { ...r, ...E, sd: shortDesc(qq.id, r, E), promo: promoShort(E.promo), name, desc: desc.replace(/Miễn phí duy trì \(khách hàng cũ mua trong năm \d{4}\)/g, 'Miễn phí duy trì'), _rid: qr.id, _o: rOrd(qr, r), _sec: qq.id, _r: r, _E: E, _qp: qr.qp || '' }; }));
+      const rows = [q, ...(M ? M.extra : [])].flatMap(qq => qq.rows.filter(keep).map(qr => { const sq = secOf(qq.id), r = qr.nm ? { ...rdata(sq, qr), name: qr.nm } : rdata(sq, qr); const E = eff(r, qr); const nf = nfRow(qr, { desc: E.desc }); const [name, desc] = yearsTxt(r.name, E.desc, tyOn, /* 24/12: gói KH cũ miễn phí duy trì vẫn ghi số năm */ tySec || s.noDesc || Q.nameY !== false); return { ...r, ...E, sd: shortDesc(qq.id, r, E), promo: promoShort(E.promo), name, desc: desc.replace(/Miễn phí duy trì \(khách hàng cũ mua trong năm \d{4}\)/g, 'Miễn phí duy trì'), _rid: qr.id, _o: rOrd(qr, r), _sec: qq.id, _r: r, _E: E, _qp: qr.qp || '' }; }));
       if (q.group !== 'addon') { const mx = {}; rows.forEach(r => { mx[r._sec] = Math.max(mx[r._sec] || 0, r._o[0]); }); if (false) rows.sort((a, b) => (mx[b._sec] - mx[a._sec]) || b._o[0] - a._o[0]); } /* 24/12: không xếp ở đây nữa, theo thứ tự trong 'Gói đã thêm' (autoOrd hoặc KD tự đổi) */ // gộp theo loại (loại có gói lớn nhất lên trước), trong loại số lượng giảm dần // chị chốt 23/12: gói số lượng lớn nhất lên đầu, cùng SL thì nhiều năm trước
       if (/^hd_/.test(q.id)) { const multiT = new Set(rows.map(r => r._sec)).size > 1; if (multiT || rows.some(r => r.sd)) rows.forEach(r => { r.sd = hdTotal(r._r, r._E, r._sec, multiT) || r.sd; }); } // nhiều loại mein: luôn có cột mô tả, ghi tổng tài nguyên
       if (q.id === 'bankhub' && false) rows.forEach(r => { const k = r._qp.split(':'); let n = 0, y = 0; // gói sẵn: mô tả = giao dịch/năm × số năm; tự setup thì không có cột này (chị chốt 23/12)
@@ -2058,7 +2058,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 62;
+var APPV = 63;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); sessionStorage.setItem(k, 1); } catch (e) {}
@@ -2312,7 +2312,7 @@ function renderQuick() {
     else if (s) { html += fs(shortT(s.title), 'Giá sau ưu đãi theo bảng giá', s.rows.filter(r => !r.big).map(qc).join(''));
       const big = s.rows.filter(r => r.big); if (big.length) html += `<details class="more"><summary>＋ Gói nhiều người dùng hơn <small>${big.length} gói theo bảng giá</small></summary>${fs('Gói nhiều người dùng', 'Ưu đãi theo bảng giá', big.map(qc).join(''))}</details>`; }
   }
-  if (isCalc() && cfgCur().kind === 'bh') { const cy = +$('cYears').value || 5; html = html.replace('<div class="fsh">', `<div class="bhy"><b>Số năm thuê bao:</b> ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<button type="button" data-bhy="${n}" class="${n === cy ? 'on' : ''}">${n} năm</button>`).join('')}</div><div class="fsh">`); } /* chọn năm ngay trong khung BankHub (24/12) */
+  if (isCalc() && cfgCur().kind === 'bh') { const cy = +$('cYears').value || 5; html = html.replace('<div class="fsh">', `<div class="bhy"><b>Số năm thuê bao:</b> ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<button type="button" data-bhy="${n}" class="${n === cy ? 'on' : ''}">${n} năm</button>`).join('')}<label class="chk" style="margin:0 0 0 6px;font-size:13px"><input type="checkbox" class="multiY" ${Q.multiY ? 'checked' : ''}> Báo nhiều năm</label></div><div class="fsh">`); } /* chọn năm ngay trong khung BankHub (24/12) */
   $('quick').innerHTML = html;
 }
 // ---- tự setup gói (đầu ra, WeSign): chỉ chọn loại, số lượng, số năm, voucher (+ tặng số mein thường); tự tính giá ----
@@ -2625,15 +2625,17 @@ $('qVou').onchange = () => { Q.qv = $('qVou').value; topApply(); save(); refresh
 $('qVouVal').addEventListener('change', () => { const v = num($('qVouVal').value); if (['fp', 'tp'].includes(Q.qv)) Q.qvPct = Math.min(100, v); else Q.qvAmt = v; topApply(); save(); refresh(); renderQv(); renderQuick(); });
 $('quick').addEventListener('click', e => { const b = e.target.closest('[data-bhy]'); if (!b) return; e.preventDefault(); $('cYears').value = b.dataset.bhy; $('cYears').onchange(); });
 $('pBig').onclick = () => { const on = document.body.classList.toggle('pbig'); $('pBig').textContent = on ? '↩ Thu nhỏ cho vừa màn hình' : '🔍 Phóng to báo giá để đọc'; fitPaper(); };
+document.addEventListener('change', e => { if (!e.target.classList || !e.target.classList.contains('multiY')) return; Q.multiY = e.target.checked; document.querySelectorAll('.multiY').forEach(i => i.checked = Q.multiY); save(); toast(Q.multiY ? 'Báo nhiều năm: chọn gói, đổi năm rồi chọn tiếp gói năm khác' : 'Đổi năm thì các gói đã chọn đổi theo'); });
 $('cYears2').onchange = () => { $('cYears').value = $('cYears2').value; $('cYears').onchange(); };
 $('cYears').onchange = () => { $('cYears2').value = $('cYears').value; Q.lastY = +$('cYears').value; cNameManual = false; renderQv(); renderQuick(); cPriceManual = false; calcUpdate(); yearShift(+$('cYears').value); };
 // Đổi số năm thì các gói đã tích (chọn từ khung gói) của sản phẩm đang mở đổi theo năm mới: tên, giá, voucher, tặng số (chị yêu cầu 24/12: trước bị giữ 5 năm)
-function yearShift(y) { if (!y) return; const cfg = isCalc() ? cfgCur() : null, saved = Q.qSubs, subs = cfg && cfg.subs && !cfg.orderDisc ? cfg.subs.map(u => u.key) : [null]; let changed = 0;
+function yearShift(y) { if (!y || Q.multiY) return; /* Báo nhiều năm: đổi năm không đổi gói đã chọn, tích thêm gói năm khác (chị 24/12) */ const cfg = isCalc() ? cfgCur() : null, saved = Q.qSubs, subs = cfg && cfg.subs && !cfg.orderDisc ? cfg.subs.map(u => u.key) : [null]; let changed = 0;
   const cur = cfg ? [cfg.sec, ...(cfg.subs || []).map(u => u.sec), ...(cfg.extras || [])] : [(secCur() || {}).id];
   const fam = k => { const p = String(k).split(':'); return p[0] === 's' ? 's:' + p[1] + ':' : p.length >= 5 ? p[0] + ':' + p[1] + ':|' + p[4] : null; };
   const famOf = k => { const f = fam(k); return f && f.includes('|') ? f.split('|')[0] : f; }, nfOf = k => { const p = String(k).split(':'); return p.length >= 5 ? p[4] : ''; };
   subs.forEach(sk => { if (sk !== null) { Q.qSubs = [sk]; renderQuick(); }
     Q.secs.forEach(q => { if (q.group === 'addon' || !cur.includes(q.id)) return; const s = secOf(q.id); if (!s) return;
+      { const yy = new Set(q.rows.filter(r => r.on && r.qp && !/:fx/.test(r.qp)).map(r => (q.id === 'tncn' || q.id === 'bhxh' ? ldNY(rdata(s, r)) : rOrd(r, rdata(s, r)))[1]).filter(Boolean)); if (yy.size > 1) return; } /* sheet đã có gói nhiều năm khác nhau (báo so sánh) thì không gộp về một năm */
       q.rows.slice().forEach(qr => { const k = qr.qp; if (!k || !qr.on || /:fx/.test(k)) return; const f = famOf(k); if (!f) return; const NY = (qq, r) => q.id === 'tncn' || q.id === 'bhxh' ? ldNY(r) : rOrd(qq, r); const [n, oy] = NY(qr, rdata(s, qr)); if (!n || !oy || oy === y) return;
         const nk = Object.keys(quickData).find(x => x !== k && famOf(x) === f && nfOf(x) === nfOf(k) && !/:fx/.test(x) && (() => { const o = NY({ qp: x }, quickData[x].custom); return o[0] === n && o[1] === y; })());
         if (!nk || Q.secs.some(qq => qq.rows.some(r => r.qp === nk))) return;
@@ -2831,7 +2833,7 @@ $('addonBox').addEventListener('change', e => { const t = e.target; if (t.id ===
 // Gói mặc định xếp số lượng tăng dần (gói nhỏ trên), cùng số lượng thì ít năm trước; KD đã tự đổi vị trí (q.manual) thì giữ nguyên (chị chốt 24/12)
 function autoOrd() { Q.secs.forEach(q => { if (q.manual || q.group === 'addon') return; const s = secOf(q.id); if (!s) return; const idx = []; q.rows.forEach((qr, k) => { if (qr.custom) idx.push(k); }); if (idx.length < 2) return;
   const cs = idx.map((k, n) => ({ qr: q.rows[k], o: rOrd(q.rows[k], rdata(s, q.rows[k])), n })); cs.sort((a, b) => (a.o[0] - b.o[0]) || (a.o[1] - b.o[1]) || (a.n - b.n)); idx.forEach((k, n) => { q.rows[k] = cs[n].qr; }); }); }
-function refresh() { dateUI(); qpReconcile(); autoOrd(); save(); renderSecs(); renderPlans(); renderAddon(); renderAdded(); renderTY(); renderCalcSetup(); renderPaper(); }
+function refresh() { document.querySelectorAll('.multiY').forEach(i => i.checked = !!Q.multiY); dateUI(); qpReconcile(); autoOrd(); save(); renderSecs(); renderPlans(); renderAddon(); renderAdded(); renderTY(); renderCalcSetup(); renderPaper(); }
 
 /* ---------- tabs ---------- */
 function tab(c) { $('quote').hidden = c; $('cat').hidden = !c; $('tabQ').classList.toggle('on', !c); $('tabC').classList.toggle('on', c); if (c) renderCat(); else { syncQuote(); refresh(); } }
