@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="61">
+<meta charset="utf-8"><meta name="app-ver" content="62">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -352,12 +352,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v61 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v62 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v61 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v62 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v61</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v62</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -1912,7 +1912,7 @@ function sheetOf(secId) { if (secId === 'cks_remote_cn' && cnOn()) return CN_T; 
   return pre('dau_ra', /^hd_/.test(secId)) || pre('wesign_calc', /^wesign/.test(secId)) || ''; }
 var sheetKeep = qr => qr.on && !(qr.custom && !String(qr.custom.name || '').trim() && !qr.custom.price);
 function sheetCount(v) { return Q.secs.filter(q => q.on && q.group !== 'addon' && sheetOf(q.id) === v).reduce((a, q) => a + q.rows.filter(sheetKeep).length, 0); }
-function sheetShow(q) { if (q.group === 'addon') return true; if (!Q.pick) return false; const v = sheetOf(q.id); return !v || v === curSheet() || mergeOf().includes(v); }
+function sheetShow(q) { if (q.group === 'addon') return !!Q.pick && Q.secs.some(x => x.group !== 'addon' && sheetShow(x) && x.rows.some(r => r.on)); /* sản phẩm đi kèm chỉ hiện khi sheet đang xem có gói (chị 24/12) */ if (!Q.pick) return false; const v = sheetOf(q.id); return !v || v === curSheet() || mergeOf().includes(v); }
 function chipName(v) { const b = $('prodChips').querySelector(`button[data-v="${CSS.escape(v)}"]`); return b ? b.dataset.n || b.textContent : v; }
 function renderSheetBar() { const cur = curSheet(); $('sheetT').textContent = Q.pick ? 'Sheet: ' + chipName(cur) : 'Báo giá xem trước';
   const others = chipVals().filter(v => v !== cur && sheetCount(v)); setMerge(mergeOf().filter(v => others.includes(v)));
@@ -1985,7 +1985,7 @@ function renderPaper() { renderSheetBar(); $('cust2').value !== (Q.cust || '') &
   if (focusT) { const f = focusT; focusT = null;
     const el = (f.row && $('paper').querySelector(`tr[data-r="${CSS.escape(f.row)}"]`)) || $('paper').querySelector(`h4[data-s="${CSS.escape(f.sec)}"]`) || (f.plan && $('paper').querySelector('.plan-h'));
     if (el && matchMedia('(min-width:981px)').matches) {
-      const r = el.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 40) el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+      const r = el.getBoundingClientRect(), sd = el.closest('.side'), cr = sd ? sd.getBoundingClientRect() : { top: 0, bottom: innerHeight }; if (r.top < Math.max(cr.top, 0) + 50 || r.bottom > Math.min(cr.bottom, innerHeight) - 40) el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
       } } // chị chốt 23/12: không bôi vàng gói vừa tích (dính vào Word/In), chỉ cuộn tới
 }
 
@@ -2058,7 +2058,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 61;
+var APPV = 62;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); sessionStorage.setItem(k, 1); } catch (e) {}
@@ -2601,7 +2601,7 @@ $('cSubs').addEventListener('click', e => { const b = e.target.closest('[data-u=
   n.hidden = !on.checked; const nm = d.querySelector('[data-u=nm]'); if (nm) nm.hidden = !on.checked; cPriceManual = false; calcUpdate(); syncQChips(); });
 $('cSubs').addEventListener('input', e => { if (e.target.dataset.u === 'n') { cPriceManual = false; calcUpdate(); } });
 $('cnSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; Q.cnSub = b.dataset.v; $('cProd').value = b.dataset.v; save(); $('cProd').onchange(); renderPaper(); };
-$('prodChips').onclick = e => { const b = e.target.closest('button'); if (!b) return; Q.pick = true; $('calcCard').classList.remove('noprod'); $('cProd').value = b.dataset.v === CN_T && Q.cnSub === CN_R && cnOn() ? CN_R : b.dataset.v; $('cProd').onchange(); renderPaper(); };
+$('prodChips').onclick = e => { const b = e.target.closest('button'); if (!b) return; Q.pick = true; Q.lastProd = b.dataset.v; $('calcCard').classList.remove('noprod'); $('cProd').value = b.dataset.v === CN_T && Q.cnSub === CN_R && cnOn() ? CN_R : b.dataset.v; $('cProd').onchange(); renderPaper(); };
 $('cName').addEventListener('input', () => { cNameManual = !!$('cName').value.trim(); });
 $('cProd').onchange = () => { Q.qv = 'pol'; delete $('cMon').dataset.user; cNameManual = false; renderCalcSetup(); cPriceManual = false; cCounts = {}; $('cDiscSel').value = 'auto'; calcUpdate(); renderAdded(); };
 $('cMon').onchange = () => { $('cMon').dataset.user = 1; calcUpdate(); if ($('cMon').value === 'c') $('cMonN').focus(); };
@@ -2626,7 +2626,20 @@ $('qVouVal').addEventListener('change', () => { const v = num($('qVouVal').value
 $('quick').addEventListener('click', e => { const b = e.target.closest('[data-bhy]'); if (!b) return; e.preventDefault(); $('cYears').value = b.dataset.bhy; $('cYears').onchange(); });
 $('pBig').onclick = () => { const on = document.body.classList.toggle('pbig'); $('pBig').textContent = on ? '↩ Thu nhỏ cho vừa màn hình' : '🔍 Phóng to báo giá để đọc'; fitPaper(); };
 $('cYears2').onchange = () => { $('cYears').value = $('cYears2').value; $('cYears').onchange(); };
-$('cYears').onchange = () => { $('cYears2').value = $('cYears').value; cNameManual = false; renderQv(); renderQuick(); cPriceManual = false; calcUpdate(); };
+$('cYears').onchange = () => { $('cYears2').value = $('cYears').value; Q.lastY = +$('cYears').value; cNameManual = false; renderQv(); renderQuick(); cPriceManual = false; calcUpdate(); yearShift(+$('cYears').value); };
+// Đổi số năm thì các gói đã tích (chọn từ khung gói) của sản phẩm đang mở đổi theo năm mới: tên, giá, voucher, tặng số (chị yêu cầu 24/12: trước bị giữ 5 năm)
+function yearShift(y) { if (!y) return; const cfg = isCalc() ? cfgCur() : null, saved = Q.qSubs, subs = cfg && cfg.subs && !cfg.orderDisc ? cfg.subs.map(u => u.key) : [null]; let changed = 0;
+  const cur = cfg ? [cfg.sec, ...(cfg.subs || []).map(u => u.sec), ...(cfg.extras || [])] : [(secCur() || {}).id];
+  const fam = k => { const p = String(k).split(':'); return p[0] === 's' ? 's:' + p[1] + ':' : p.length >= 5 ? p[0] + ':' + p[1] + ':|' + p[4] : null; };
+  const famOf = k => { const f = fam(k); return f && f.includes('|') ? f.split('|')[0] : f; }, nfOf = k => { const p = String(k).split(':'); return p.length >= 5 ? p[4] : ''; };
+  subs.forEach(sk => { if (sk !== null) { Q.qSubs = [sk]; renderQuick(); }
+    Q.secs.forEach(q => { if (q.group === 'addon' || !cur.includes(q.id)) return; const s = secOf(q.id); if (!s) return;
+      q.rows.slice().forEach(qr => { const k = qr.qp; if (!k || !qr.on || /:fx/.test(k)) return; const f = famOf(k); if (!f) return; const NY = (qq, r) => q.id === 'tncn' || q.id === 'bhxh' ? ldNY(r) : rOrd(qq, r); const [n, oy] = NY(qr, rdata(s, qr)); if (!n || !oy || oy === y) return;
+        const nk = Object.keys(quickData).find(x => x !== k && famOf(x) === f && nfOf(x) === nfOf(k) && !/:fx/.test(x) && (() => { const o = NY({ qp: x }, quickData[x].custom); return o[0] === n && o[1] === y; })());
+        if (!nk || Q.secs.some(qq => qq.rows.some(r => r.qp === nk))) return;
+        const i = q.rows.indexOf(qr); quickToggle(nk, true); const tq = Q.secs.find(x => x.rows.some(r => r.qp === nk)); if (!tq) return; const ni = tq.rows.findIndex(r => r.qp === nk), nr = tq.rows.splice(ni, 1)[0];
+        const j = q.rows.indexOf(qr); if (tq === q) q.rows.splice(j, 1, nr); else { tq.rows.splice(ni, 0, nr); q.rows.splice(j, 1); } changed++; }); }); });
+  if (subs[0] !== null) Q.qSubs = saved; if (changed || subs[0] !== null) { renderQuick(); refresh(); } if (changed) toast(`Đã đổi ${changed} gói đã chọn sang ${y} năm`); }
 $('cNoFee').onchange = () => { renderQuick(); cPriceManual = false; calcUpdate(); };
 $('cGift').addEventListener('input', () => calcUpdate());
 $('cQty').addEventListener('input', () => { cNameManual = false; cPriceManual = false; calcUpdate(); });
@@ -3082,7 +3095,7 @@ async function histClick(ev) { const b = ev.target.closest('[data-h]'); if (!b) 
 async function histImport(ev) { if (ev.target.id !== 'hImp') return; const f = ev.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()), items = Array.isArray(d) ? d : d.items; if (!Array.isArray(items)) throw 0;
   const have = new Set((await histAll()).map(e => e.id)); const add = items.filter(e => e && e.id && e.html && !have.has(e.id)); await histTx('readwrite', st => add.forEach(e => st.put(e))); toast('Đã nhập ' + add.length + ' báo giá'); histList(); } catch { toast('File không đúng định dạng lịch sử báo giá'); } ev.target.value = ''; }
 $('histBtn').onclick = histOpen; $('tabH').onclick = histOpen;
-if (Q.dateOn) Q.qdate = today(); Q.pick = false; $('calcCard').classList.add('noprod'); syncQuote(); renderPresets(); loadFields(); refresh(); calcUpdate(); window.__appOK = 1; checkNew(); if (/^https?:/.test(location.protocol)) fetch('hop-dong.html', { method: 'HEAD', cache: 'no-store' }).then(r => { if (r.ok) { const t = $('tabHD'); t.hidden = false; t.style.display = 'inline-flex'; } }).catch(() => {}); /* nút sang công cụ hợp đồng khi trang có hop-dong.html (24/12) */ { const nb = document.getElementById('nojs'); if (nb && !window.__errs.length) nb.remove(); }
+if (Q.dateOn) Q.qdate = today(); syncQuote(); /* mở lại trang: giữ sản phẩm và báo giá đang làm gần nhất (chị 24/12) */ { if (!$('cProd').options.length) renderCalcSetup(); const lp = Q.lastProd, ok = lp && [...$('cProd').options].some(o => o.value === lp); if (ok) { $('cProd').value = lp; Q.pick = true; if (Q.lastY && $('cYears').querySelector(`option[value="${Q.lastY}"]`)) { $('cYears').value = String(Q.lastY); $('cYears2').value = String(Q.lastY); } $('calcCard').classList.remove('noprod'); } else { Q.pick = false; $('calcCard').classList.add('noprod'); } } renderPresets(); loadFields(); refresh(); calcUpdate(); window.__appOK = 1; checkNew(); if (/^https?:/.test(location.protocol)) fetch('hop-dong.html', { method: 'HEAD', cache: 'no-store' }).then(r => { if (r.ok) { const t = $('tabHD'); t.hidden = false; t.style.display = 'inline-flex'; } }).catch(() => {}); /* nút sang công cụ hợp đồng khi trang có hop-dong.html (24/12) */ { const nb = document.getElementById('nojs'); if (nb && !window.__errs.length) nb.remove(); }
 })();
 </script>
 </body>
