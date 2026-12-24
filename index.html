@@ -344,12 +344,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v49 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v50 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v49 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v50 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v49</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v50</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabC">Bảng giá</button>
@@ -2038,6 +2038,16 @@ $('print').onclick = () => { histAdd('In'); const t = document.title; document.t
 $('print2').onclick = () => $('print').click();
 // ---------- downloads (work offline, file opened directly in Chrome) ----------
 var fileBase = () => ('Bao gia ' + (Q.pick && !mergeOf().length ? chipName($('cProd').value) + ' ' : '') + (Q.cust || 'khach hang') + ' ' + new Date().toISOString().slice(0, 10)).replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim();
+// iPhone: tải file bằng link blob không chạy trong trình duyệt của Zalo ("không tìm thấy ứng dụng", 24/12).
+// Trên iPhone/iPad dùng bảng chia sẻ của máy (Lưu vào Tệp, gửi Zalo…); không có thì hướng dẫn mở bằng Safari.
+var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+var INAPP = /Zalo|FBAN|FBAV|Instagram|Line\/|Messenger|ZaloTheme/i.test(navigator.userAgent);
+function iosHelp(name) { let o = document.getElementById('iosHelp'); if (!o) { o = document.createElement('div'); o.id = 'iosHelp'; o.className = 'noprint'; o.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:18px'; document.body.appendChild(o); o.addEventListener('click', e => { if (e.target === o || e.target.dataset.x) o.remove(); }); }
+  o.innerHTML = '<div style="background:#fff;border-radius:14px;padding:18px;max-width:380px;font:15px/1.5 system-ui,-apple-system,sans-serif;color:#222"><b style="font-size:16px">Trình duyệt trong Zalo không tải được file</b><p style="margin:8px 0">Để tải <b>' + esc(name) + '</b>:</p><ol style="margin:0 0 10px 18px;padding:0"><li>Bấm <b>⋯</b> ở góc trên bên phải</li><li>Chọn <b>Mở bằng trình duyệt</b> (Safari)</li><li>Chọn lại gói rồi bấm tải. Báo giá đang làm trong Zalo không chuyển sang Safari được.</li></ol><p style="margin:0 0 10px;font-size:13.5px;color:#555">Lần sau nên mở link bằng Safari ngay từ đầu.</p><button type="button" data-x="1" style="width:100%;padding:10px;border:0;border-radius:10px;background:#0b8fb3;color:#fff;font-weight:700;font-size:15px">Đã hiểu</button></div>'; }
+async function saveFile(blob, name) {
+  if (IOS) { try { const f = new File([blob], name, { type: blob.type || 'application/octet-stream' }); if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: name }); return true; } } catch (e) { if (e && e.name === 'AbortError') return false; console.warn('share', e); }
+    if (INAPP) { iosHelp(name); return false; } }
+  saveBlob(blob, name); return true; }
 function saveBlob(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
 function fitPaper() { const w = document.querySelector('.paperwrap'), pz = document.querySelector('.pzoom'); if (!w || !pz) return; const need = 794 + 4, z = Math.min(1, Math.max(.45, (w.clientWidth - 4) / need)); const v = z.toFixed(3); if (pz.style.getPropertyValue('--pz') !== v) pz.style.setProperty('--pz', v); }
 var fitT; const fitLater = () => { cancelAnimationFrame(fitT); fitT = requestAnimationFrame(fitPaper); }; addEventListener('resize', fitLater); addEventListener('load', fitLater); setTimeout(fitPaper);
@@ -2101,7 +2111,7 @@ async function vecPdf() {
 async function downloadPdf() {
   histAdd('PDF');
   if (typeof html2pdf === 'undefined') { toast('Không tạo được PDF, dùng nút In → Lưu thành PDF'); return; }
-  toast('Đang tạo PDF…'); try { const v = await vecPdf().catch(e => { console.warn('vecPdf', e); return null; }); pdfStageClear(); if (v) v.save(fileBase() + '.pdf'); else await pdfWorker().save(); toast('Đã tải PDF'); } catch (e) { console.error(e); toast('Lỗi tạo PDF, dùng nút In → Lưu thành PDF'); } finally { pdfStageClear(); }
+  toast('Đang tạo PDF…'); try { const v = await vecPdf().catch(e => { console.warn('vecPdf', e); return null; }); pdfStageClear(); const ok = await saveFile(v ? v.output('blob') : await pdfWorker().outputPdf('blob'), fileBase() + '.pdf'); if (ok) toast('Đã tải PDF'); } catch (e) { console.error(e); toast('Lỗi tạo PDF, dùng nút In → Lưu thành PDF'); } finally { pdfStageClear(); }
 }
 // Word: real .docx built from the preview (opens in Word, WPS, LibreOffice, Google Docs)
 function rgbHex(c) { const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/.exec(c || ''); if (!m || (m[4] !== undefined && +m[4] === 0)) return null; return [m[1], m[2], m[3]].map(x => (+x).toString(16).padStart(2, '0')).join('').toUpperCase(); }
@@ -2148,7 +2158,7 @@ function docxFromPaper() {
 async function downloadWord() {
   histAdd('Word');
   if (typeof docx === 'undefined') { toast('Không tạo được file Word'); return; }
-  try { toast('Đang tạo file Word…'); document.body.classList.add('nozoom'); let d; try { d = docxFromPaper(); } finally { document.body.classList.remove('nozoom'); } const blob = await docx.Packer.toBlob(d); saveBlob(blob, fileBase() + '.docx'); toast('Đã tải Word'); }
+  try { toast('Đang tạo file Word…'); document.body.classList.add('nozoom'); let d; try { d = docxFromPaper(); } finally { document.body.classList.remove('nozoom'); } const blob = await docx.Packer.toBlob(d); if (await saveFile(blob, fileBase() + '.docx')) toast('Đã tải Word'); }
   catch (e) { console.error(e); toast('Lỗi tạo file Word'); }
 }
 ['dlPdf', 'dlPdf2'].forEach(id => $(id).onclick = downloadPdf);
