@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="71">
+<meta charset="utf-8"><meta name="app-ver" content="72">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -352,12 +352,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v71 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v72 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v71 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v72 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v71</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v72</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -2073,7 +2073,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 71;
+var APPV = 72;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); sessionStorage.setItem(k, 1); } catch (e) {}
@@ -3041,7 +3041,7 @@ addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.retur
 /* ---------- Combo DN mới thành lập (chị yêu cầu 23/12) ---------- */
 var CDN_T = [['gtgt', 'Mein thường (HĐ GTGT)', 'HĐ GTGT'], ['mtt', 'Máy tính tiền', 'HĐ máy tính tiền'], ['xd', 'Xăng dầu', 'HĐ xăng dầu']];
 var CDN_CK = [['cks_combo', 'Combo'], ['cks_token', 'USB Token'], ['cks_remote', 'Từ xa']];
-function cdnState() { Q.cdn = Q.cdn || {}; const S = Q.cdn; if (!S.v2) { S.t = {}; S.pk = {}; S.v2 = 1; } S.t = S.t || {}; S.pk = S.pk || {}; if (!S.v3) { if (!Object.values(S.pk).some(a => (a || []).length)) S.ck = ''; S.v3 = 1; } if (!S.y) S.y = 3; if (S.ck == null) S.ck = ''; if (!S.cy) S.cy = 3; if (S.pct == null) S.pct = 40; if (S.mon == null) S.mon = 'pol'; return S; }
+function cdnState() { Q.cdn = Q.cdn || {}; const S = Q.cdn; if (!S.v2) { S.t = {}; S.pk = {}; S.v2 = 1; } S.t = S.t || {}; S.pk = S.pk || {}; if (!S.v3) { if (!Object.values(S.pk).some(a => (a || []).length)) S.ck = ''; S.v3 = 1; } if (!S.y) S.y = 3; if (S.ck == null) S.ck = ''; if (!S.cy) S.cy = 3; if (S.pct == null) S.pct = 40; if (S.mon == null) S.mon = 'pol'; if (!S.v4) { S.gift = 0; S.mon = 'pol'; S.v4 = 1; const q = (Q.secs || []).find(x => x.id === 'combo_dn'); if (q) q.rows.forEach(r => { if (!r.custom) return; if (r.cdnP) { const [, ck, y, g, n] = r.cdnP.split(':'), c = cdnPCalc(S, ck, +y, g, +n); if (!c.err) r.custom = { ...r.custom, promo: c.promo, desc: c.desc }; } else r.custom.promo = String(r.custom.promo || '').split('\n').filter(l => !/^Tặng \d+ tháng sử dụng chữ ký số/.test(l)).join('\n'); }); } return S; }
 // map = { gtgt: qty, mtt: qty, xd: qty } cho 1 gói combo
 function cdnCalc(S, map) { const cfg = catalog.calc.find(c => c.id === 'dau_ra'); if (!cfg) return { err: 'Thiếu cấu hình hóa đơn đầu ra' };
   const parts = []; let inv = 0;
@@ -3049,7 +3049,7 @@ function cdnCalc(S, map) { const cfg = catalog.calc.find(c => c.id === 'dau_ra')
   const fee = parts.length ? S.y * (+cfg.yearly || 0) : 0;
   const sec = catalog.sections.find(x => x.id === S.ck), row = sec && sec.rows.find(r => parseInt(r.name) === +S.cy); if (!parts.length) return { err: 'Tích loại hóa đơn và chọn gói' };
   const ckN = (CDN_CK.find(c => c[0] === S.ck) || [])[1] || '';
-  const polMon = row ? +((/Tặng\s+(\d+)\s*tháng/i.exec(row.promo || '') || [])[1] || 0) : 0, mon = S.mon === 'pol' ? polMon : num(S.mon);
+  const polMon = row ? +((/Tặng\s+(\d+)\s*tháng/i.exec(row.promo || '') || [])[1] || 0) : 0, mon = !S.gift ? 0 : S.mon === 'pol' ? polMon : num(S.mon);
   const ckP = row ? row.price : 0, list = inv + fee + ckP, pct = Math.min(100, +S.pct || 0), total = Math.round(list * (100 - pct) / 100);
   const name = 'Combo ' + [parts.map(p => money(p.cb.qty) + ' ' + p.sn).join(' + ') + ' ' + S.y + ' năm', row ? 'Chữ ký số ' + ckN + ' ' + S.cy + ' năm' : ''].filter(Boolean).join(' + ');
   const desc = [...parts.map(p => `${p.sn}: ${money(p.cb.qty)} hóa đơn – ${money(p.cb.cost)}đ`), fee ? `Phí duy trì phần mềm hóa đơn ${S.y} năm (tính 1 lần) – ${money(fee)}đ` : '', row ? `Chữ ký số ${ckN} ${S.cy} năm – ${money(ckP)}đ` : '', row ? `Thời gian sử dụng chữ ký số: ${durTxt(+S.cy * 12 + mon)}` : ''].filter(Boolean).join('\n');
@@ -3064,7 +3064,7 @@ function cdnMaps(S) { const ks = cdnOnTypes(S).filter(k => (S.pk[k] || []).lengt
 function cdnSync() { const S = cdnState(), q = Q.secs.find(x => x.id === 'combo_dn'); if (!q) return;
   const auto = (S.ck ? cdnMaps(S) : []).map(m => ({ m, c: cdnCalc(S, m) })).filter(x => !x.c.err);
   q.rows = q.rows.filter(r => !r.auto); const kept = new Set(q.rows.map(r => r.custom && r.custom.name + '|' + r.custom.total));
-  auto.filter(({ c }) => !kept.has(c.name + '|' + c.total)).forEach(({ m, c }) => q.rows.push({ ...newQR('cdn_' + Object.entries(m).map(e => e.join('')).join('_')), auto: 1, custom: { name: c.name, sub: '', price: c.list, promo: c.promo, total: c.total, desc: c.desc, best: false }, gift: '' }));
+  auto.filter(({ c }) => !kept.has(c.name + '|' + c.total)).forEach(({ m, c }) => q.rows.push({ ...newQR('cdn_' + Object.entries(m).map(e => e.join('')).join('_')), auto: 1, cdnS: { m, y: S.y, ck: S.ck, cy: S.cy, pct: S.pct, mon: S.mon }, custom: { name: c.name, sub: '', price: c.list, promo: c.promo, total: c.total, desc: c.desc, best: false }, gift: '' }));
   if (q.rows.some(r => r.on)) { if (!q.on) placeSec(q); q.on = true; } else q.on = false; }
 function renderCdn() { const S = cdnState(), cfg = catalog.calc.find(c => c.id === 'dau_ra'), qk = k => qlist(((cfg && cfg.subs.find(u => u.key === k)) || {}).quick || '').filter(n => n <= 100000);
   const yo = (cur, max) => Array.from({ length: max }, (_, i) => i + 1).map(y => `<option value="${y}" ${+cur === y ? 'selected' : ''}>${y} năm</option>`).join('');
@@ -3073,7 +3073,7 @@ function renderCdn() { const S = cdnState(), cfg = catalog.calc.find(c => c.id =
   if (on.length || S.view) h += `<div class="g2"><div><label for="cdY">Số năm hóa đơn</label><select id="cdY" data-cd="y">${yo(S.y, 10)}</select></div><div></div></div>`;
   h += `<span class="lt" style="margin-top:10px">Chữ ký số</span><div class="chips" id="cdCk">${CDN_CK.map(([id, n]) => `<button type="button" data-ck="${id}" class="${S.ck === id ? 'on' : ''}">${S.ck === id ? '✓ ' : '+ '}${n}</button>`).join('')}</div>`;
   if (S.ck) { const sec = catalog.sections.find(x => x.id === S.ck), row = sec && sec.rows.find(r => parseInt(r.name) === +S.cy), polMon = row ? +((/Tặng\s+(\d+)\s*tháng/i.exec(row.promo || '') || [])[1] || 0) : 0;
-    h += `<div class="g2"><div><label for="cdCy">Số năm chữ ký số</label><select id="cdCy" data-cd="cy">${yo(S.cy, 5)}</select></div><div><label for="cdM">Tặng thêm thời gian</label><select id="cdM" data-cd="mon"><option value="pol" ${S.mon === 'pol' ? 'selected' : ''}>Theo chính sách: ${polMon ? 'tặng ' + polMon + ' tháng' : 'không tặng'}</option>${[0, 3, 6, 9, 12, 24, 36].map(m => `<option value="${m}" ${S.mon !== 'pol' && +S.mon === m ? 'selected' : ''}>${m ? 'Tặng ' + m + ' tháng' : 'Không tặng'}</option>`).join('')}</select></div></div>`; }
+    h += `<div class="g2"><div><label for="cdCy">Số năm chữ ký số</label><select id="cdCy" data-cd="cy">${yo(S.cy, 5)}</select></div><div ${S.gift ? '' : 'hidden'}><label for="cdM">Tặng thêm thời gian</label><select id="cdM" data-cd="mon"><option value="pol" ${S.mon === 'pol' ? 'selected' : ''}>Theo chính sách: ${polMon ? 'tặng ' + polMon + ' tháng' : 'không tặng'}</option>${[0, 3, 6, 9, 12, 24, 36].map(m => `<option value="${m}" ${S.mon !== 'pol' && +S.mon === m ? 'selected' : ''}>${m ? 'Tặng ' + m + ' tháng' : 'Không tặng'}</option>`).join('')}</select></div></div>`; }
   if (on.length || S.ck) h += S.showPct ? `<div class="g2"><div><label for="cdP">Giảm tổng đơn (%)</label><input id="cdP" data-cd="pct" inputmode="decimal" value="${S.pct}"></div><div></div></div>` : `<button type="button" class="lnk" data-cdx="pct" style="margin:6px 0">Giảm ${S.pct}% tổng đơn · sửa %</button>`;
   const hasPick = on.some(k => (S.pk[k] || []).length);
   if (on.length && !S.ck) h += `<p class="hint" style="color:var(--red);margin:6px 0">Chưa chọn chữ ký số: combo DN mới thành lập gồm hóa đơn + chữ ký số. Chọn loại chữ ký số để gói lên báo giá.</p>`;
@@ -3091,7 +3091,7 @@ function renderCdn() { const S = cdnState(), cfg = catalog.calc.find(c => c.id =
     if (draft.length) dr += `<div class="cdnDraft"><b>Đang ghép:</b> ${draft.map(r => `<div class="cdnN">${esc(cdnFmt(r.custom.name))}</div><b>${money(r.custom.total)}đ</b>`).join('<br>')}<br><button type="button" class="pri" data-cdk="keep" style="margin-top:6px">📌 Giữ combo này, ghép thêm combo khác</button><div class="hint">Giữ xong thì đổi gói, số năm hoặc chữ ký số để ra combo tiếp theo.</div></div>`;
     else if (kept.length && S.ck && cdnOnTypes(S).length) dr += `<div class="cdnDraft"><span class="hint">Combo đang chọn đã có trong danh sách giữ bên dưới. Đổi gói, số năm hoặc chữ ký số để ghép combo khác.</span></div>`;
     if (kept.length) t += `<div class="cdnKept"><b>Combo đã giữ trên báo giá (${kept.length})</b>${kept.map((r, i) => `<div class="ck1"><span><span class="cdnN">${i + 1}. ${esc(cdnFmt(r.custom.name))}</span><b>${money(r.custom.total)}đ</b></span><span class="ckb"><button type="button" class="ic" data-cdm="${i}" data-d="-1" title="Lên" ${i ? '' : 'disabled'}>▲</button><button type="button" class="ic" data-cdm="${i}" data-d="1" title="Xuống" ${i < kept.length - 1 ? '' : 'disabled'}>▼</button><button type="button" class="ic" data-cdd="${i}" title="Xóa">✕</button></span></div>`).join('')}</div>`;
-    h = cdnPresetHtml(S) + t + '<span class="lt" style="margin-top:4px">Tự ghép combo khác</span>' + h + dr; }
+    h = `<span class="lt">Tặng thời gian chữ ký số <small>(combo đã giảm 40%, mặc định không tặng)</small></span><div class="seg" style="margin-bottom:10px"><button type="button" data-cg="0" class="${S.gift ? '' : 'on'}">Không tặng</button><button type="button" data-cg="1" class="${S.gift ? 'on' : ''}">Có tặng (theo chính sách)</button></div>` + cdnPresetHtml(S) + t + '<span class="lt" style="margin-top:4px">Tự ghép combo khác</span>' + h + dr; }
   $('cdnBox').innerHTML = h; }
 // gói combo DN có sẵn (chị yêu cầu 24/12): 300…5.000 mein thường, hoặc mein thường + MTT cùng số lượng; CKS combo/token/từ xa; 3 hoặc 5 năm (HĐ và CKS cùng số năm). Thu gọn, chọn loại CKS + năm mới bung.
 var CDN_PN = [300, 500, 1000, 2000, 3000, 5000];
@@ -3118,6 +3118,11 @@ $('cdnBox').addEventListener('change', e => { const S = cdnState(), a = e.target
   cdnChange(); });
 $('cdnBox').addEventListener('click', e => { const S = cdnState();
   { const q = Q.secs.find(x => x.id === 'combo_dn'); const kb = e.target.closest('[data-cdk],[data-cdm],[data-cdd]');
+    const cg = e.target.closest('[data-cg]'); if (cg) { S.gift = +cg.dataset.cg; if (q) q.rows.forEach(r => { let c = null;
+        if (r.cdnP) { const [, ck, y, g, n] = r.cdnP.split(':'); c = cdnPCalc(S, ck, +y, g, +n); }
+        else if (r.cdnS && !r.auto) c = cdnCalc({ ...S, ...r.cdnS, gift: S.gift }, r.cdnS.m);
+        if (c && !c.err) r.custom = { ...r.custom, name: c.name, price: c.list, promo: c.promo, total: c.total, desc: c.desc }; });
+      toast(S.gift ? 'Đã bật tặng thời gian chữ ký số cho các combo' : 'Đã bỏ tặng thời gian chữ ký số ở các combo'); return cdnChange(); }
     const pb = e.target.closest('[data-pck],[data-py]'); if (pb) { S.ps = S.ps || {}; if (pb.dataset.pck) { S.ps.ck = S.ps.ck === pb.dataset.pck ? '' : pb.dataset.pck; if (!S.ps.ck) S.ps.y = 0; } else S.ps.y = +S.ps.y === +pb.dataset.py ? 0 : +pb.dataset.py; save(); renderCdn(); return; }
     if (kb && q) { const kept = q.rows.filter(r => r.cdnK);
       if (kb.dataset.cdk) { let n = 0; q.rows.forEach(r => { if (r.auto) { delete r.auto; r.cdnK = 1; r.id = 'cdnk_' + Date.now().toString(36) + (n++); } }); if (n) toast('Đã giữ ' + n + ' combo. Đổi gói để ghép combo tiếp theo.'); }
