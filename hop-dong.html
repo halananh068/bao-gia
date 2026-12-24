@@ -154,7 +154,16 @@ code{background:#edf3f0;padding:1px 6px;border-radius:5px;font-size:12px}
   #send{padding:0;place-items:end center}#send .sbox{border-radius:14px 14px 0 0;max-height:92vh}#send .bar > *{flex:1 1 100%}
 }
 </style>
-<style>nav button{color:#fff!important;font-weight:700!important}nav button.on{color:var(--brand2)!important}@media(max-width:640px){#addSel{flex:1 1 100%!important;max-width:none!important;min-height:44px}nav button,nav a.navlink{font-size:12.5px!important;padding:6px 8px!important}input,select,textarea{font-size:16px}}</style></head>
+<style>nav button{color:#fff!important;font-weight:700!important}nav button.on{color:var(--brand2)!important}@media(max-width:640px){#addSel{flex:1 1 100%!important;max-width:none!important;min-height:44px}nav button,nav a.navlink{font-size:12.5px!important;padding:6px 8px!important}input,select,textarea{font-size:16px}}</style><meta name="hd-ver" content="2"><script>(function(){var V=2,typed=false,last=Date.now(),t0=Date.now(),pend=0;
+document.addEventListener('input',function(){typed=true;last=Date.now();},true);['keydown','pointerdown','wheel','touchstart'].forEach(function(e){document.addEventListener(e,function(){last=Date.now();},{passive:true,capture:true});});
+function base(){return location.href.split('#')[0].split('?')[0];}
+function go(){try{sessionStorage.setItem('hd_reload_'+pend,1);sessionStorage.setItem('hd_upd',pend);}catch(e){}location.replace(base()+'?v='+pend);}
+function bar(){var b=document.getElementById('hdNew');if(!b){b=document.createElement('div');b.id='hdNew';b.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:10001;background:#0b8fb3;color:#fff;padding:10px 16px;border-radius:12px;font:700 14px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer';b.onclick=go;document.body.appendChild(b);}b.textContent='Có bản mới – bấm để cập nhật (nhớ tải/lưu hợp đồng đang làm trước)';}
+function tryGo(vis){if(!pend||document.hidden)return;var a=document.activeElement;if(typed||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))){bar();return;}if(vis||Date.now()-t0<8000||Date.now()-last>45000)go();else bar();}
+function check(vis){if(!/^https?:/.test(location.protocol))return;fetch(base()+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var m=/hd-ver" content="(\d+)/.exec(t||''),v=m?+m[1]:0;if(v<=V)return;var tried=null;try{tried=sessionStorage.getItem('hd_reload_'+v);}catch(e){}pend=v;if(tried){bar();return;}tryGo(vis);}).catch(function(){});}
+window.addEventListener('load',function(){check(false);var u=null;try{u=sessionStorage.getItem('hd_upd');sessionStorage.removeItem('hd_upd');}catch(e){}if(u&&+u<=V){var d=document.createElement('div');d.textContent='Đã cập nhật bản mới';d.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:10001;background:#1b7f4b;color:#fff;padding:8px 14px;border-radius:10px;font:700 13px system-ui,sans-serif';document.body.appendChild(d);setTimeout(function(){d.remove();},3500);}});
+document.addEventListener('visibilitychange',function(){if(!document.hidden){if(pend)tryGo(true);else check(true);}});
+setInterval(function(){if(pend)tryGo(false);},15000);setInterval(function(){if(!pend&&!document.hidden)check(false);},300000);})();</script></head>
 <body>
 <header>
   <div class="brand">
