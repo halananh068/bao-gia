@@ -154,7 +154,7 @@ code{background:#edf3f0;padding:1px 6px;border-radius:5px;font-size:12px}
   #send{padding:0;place-items:end center}#send .sbox{border-radius:14px 14px 0 0;max-height:92vh}#send .bar > *{flex:1 1 100%}
 }
 </style>
-<style>nav button{color:#fff!important;font-weight:700!important}nav button.on{color:var(--brand2)!important}@media(max-width:640px){#addSel{flex:1 1 100%!important;max-width:none!important;min-height:44px}nav button,nav a.navlink{font-size:12.5px!important;padding:6px 8px!important}input,select,textarea{font-size:16px}}</style><meta name="hd-ver" content="4"><script>(function(){var V=4,typed=false,last=Date.now(),t0=Date.now(),pend=0;
+<style>nav button{color:#fff!important;font-weight:700!important}nav button.on{color:var(--brand2)!important}@media(max-width:640px){#addSel{flex:1 1 100%!important;max-width:none!important;min-height:44px}nav button,nav a.navlink{font-size:12.5px!important;padding:6px 8px!important}input,select,textarea{font-size:16px}}</style><meta name="hd-ver" content="5"><script>(function(){var V=5,typed=false,last=Date.now(),t0=Date.now(),pend=0;
 document.addEventListener('input',function(){typed=true;last=Date.now();},true);['keydown','pointerdown','wheel','touchstart'].forEach(function(e){document.addEventListener(e,function(){last=Date.now();},{passive:true,capture:true});});
 function base(){return location.href.split('#')[0].split('?')[0];}
 function go(){try{sessionStorage.setItem('hd_reload_'+pend,1);sessionStorage.setItem('hd_upd',pend);}catch(e){}location.replace(base()+'?v='+pend);}
@@ -974,11 +974,11 @@ const DocxView = (()=>{
       let numId=null, ilvl="0";
       if(m.numPr){ numId=av(kid(m.numPr,"numId"),"val"); ilvl=av(kid(m.numPr,"ilvl"),"val")||"0"; }
       const mk = numId ? marker(numId, ilvl) : null;
-      const ind = merged([defP, ...ch.map(s=>s.pPr), mk ? mk.pPr : null, pPr]).ind;
+      const ind = (()=>{ const o={}; [defP, ...ch.map(s=>s.pPr), mk ? mk.pPr : null, pPr].forEach(L=>{ const e=kid(L,"ind"); if(!e) return; ["left","start","right","end"].forEach(k=>{ const v=av(e,k); if(v!=null) o[k==="start"?"left":k]=v; }); const h=av(e,"hanging"), f=av(e,"firstLine"); if(h!=null){ o.hanging=h; delete o.firstLine; } if(f!=null){ o.firstLine=f; delete o.hanging; } }); return Object.keys(o).length ? o : null; })();
       const st=[];
       const jc=av(m.jc,"val"); if(jc) st.push("text-align:"+({both:"justify",distribute:"justify",center:"center",right:"right",end:"right"}[jc]||"left"));
       let left=0, first=0;
-      if(ind){ left=tw(av(ind,"left")??av(ind,"start"))||0; const hg=tw(av(ind,"hanging")); const fl=tw(av(ind,"firstLine")); first = hg ? -hg : (fl||0); }
+      if(ind){ left=tw(ind.left)||0; const hg=tw(ind.hanging); const fl=tw(ind.firstLine); first = hg ? -hg : (fl||0); }
       st.push(`margin-left:${left}pt`, `text-indent:${first}pt`);
       const sp=m.spacing; st.push(`margin-top:${tw(av(sp,"before"))||0}pt`, `margin-bottom:${tw(av(sp,"after"))??0}pt`);
       if(sp && av(sp,"line") && (av(sp,"lineRule")||"auto")==="auto") st.push(`line-height:${(+av(sp,"line")/240*1.15).toFixed(2)}`);
