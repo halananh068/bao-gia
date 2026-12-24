@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="64">
+<meta charset="utf-8"><meta name="app-ver" content="65">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -37,7 +37,7 @@ main{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;pad
 @media(min-width:981px){.side .opts{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.side .opt{padding:12px 14px}.side .opt input{width:19px;height:19px}.side .opt b{font-size:17.5px}.side .opt small{font-size:14px}.side .opt small em{font-size:15px}.side label,.side select,.side input,.side button{font-size:15px}.side .card>h3{font-size:17px}.ad{font-size:15px}}
 /* gói hóa đơn đầu ra: chữ nhỏ hơn để hiện nhiều gói (chị yêu cầu 23/12) */
 .qsm .opts{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))!important;gap:6px!important}.qsm .opt{padding:6px 8px!important;gap:5px!important}.qsm .opt b{font-size:13px!important}.qsm .opt small{font-size:11.5px!important;line-height:1.3!important}.qsm .opt small em{font-size:12px!important}.qsm .opt input{width:15px!important;height:15px!important}
-.tmtt{font-style:normal;display:inline-block;margin-left:4px;padding:0 4px;border-radius:4px;background:#fde7d4;color:#9a3412;font-size:10px;line-height:15px;vertical-align:2px;white-space:nowrap}.paper .nw{white-space:nowrap}.qcnt{display:inline-block;margin-left:4px;padding:0 6px;border-radius:9px;background:#075e6e;color:#fff;font-size:11px;line-height:17px}.on .qcnt{background:#fff;color:#075e6e}.paper .cbwarn{border:1px dashed #d97706;color:#b45309;background:#fff8eb;padding:6px 10px;margin:8px 0;font-size:12.5px}.paper.pdfmode .cbwarn{display:none}.addl.adx{max-height:460px}.adx .axr{border-bottom:1px solid var(--line);padding:6px 0}.adx .axh{display:flex;align-items:center;gap:6px}.adx .axm{display:flex;flex-direction:column}.adx .axm .lnk{font-size:11px;line-height:12px;padding:0 3px}.adx .axn{flex:1;min-width:0;font-size:13px;padding:4px 6px}.adx .axe{display:flex;flex-wrap:wrap;align-items:end;gap:6px;margin:4px 0 0 26px;font-size:12px}.adx .axe label{display:flex;flex-direction:column;font-size:11.5px}.adx .axe input,.adx .axe select{width:110px;font-size:13px;padding:3px 5px}.adx .axd{display:flex;gap:4px}.adx .axd input{width:80px}.adx .axe b{color:var(--red);margin-left:auto;font-size:13px}.bhy{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 8px;font-size:13.5px}.bhy button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-weight:700;color:inherit;cursor:pointer}.bhy button.on{background:#0b8fb3;border-color:#0b8fb3;color:#fff}.qwarn{font-style:normal;color:#b45309;font-size:11.5px}.qbig>summary{cursor:pointer;color:#075e6e;font-size:13px;padding:4px 0}@media(min-width:981px){.qsm .opts{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))!important}.qsm .opt b{font-size:14px!important}.qsm .opt small{font-size:12.5px!important}.qsm .opt small em{font-size:13px!important}}
+.tmtt{font-style:normal;display:inline-block;margin-left:4px;padding:0 4px;border-radius:4px;background:#fde7d4;color:#9a3412;font-size:10px;line-height:15px;vertical-align:2px;white-space:nowrap}.paper .nw{white-space:nowrap}.qcnt{display:inline-block;margin-left:4px;padding:0 6px;border-radius:9px;background:#075e6e;color:#fff;font-size:11px;line-height:17px}.on .qcnt{background:#fff;color:#075e6e}.paper .cbwarn{border:1px dashed #d97706;color:#b45309;background:#fff8eb;padding:6px 10px;margin:8px 0;font-size:12.5px}.paper.pdfmode .cbwarn{display:none}.addl.adx{max-height:460px}.adx .axr{border-bottom:1px solid var(--line);padding:6px 0}.adx .axh{display:flex;align-items:center;gap:6px}.adx .axm{display:flex;flex-direction:column}.adx .axm .lnk{font-size:11px;line-height:12px;padding:0 3px}.adx .axn{flex:1;min-width:0;font-size:13px;padding:4px 6px}.adx .axe{display:flex;flex-wrap:wrap;align-items:end;gap:6px;margin:4px 0 0 26px;font-size:12px}.adx .axe label{display:flex;flex-direction:column;font-size:11.5px}.adx .axe input,.adx .axe select{width:110px;font-size:13px;padding:3px 5px}.adx .axd{display:flex;gap:4px}.adx .axd input{width:80px}.adx .axe b{color:var(--red);margin-left:auto;font-size:13px}.bhy{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 8px;font-size:13.5px}.bhy button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-weight:700;color:inherit;cursor:pointer}.bhy button.on{background:#0b8fb3;border-color:#0b8fb3;color:#fff}.myrow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:6px 0 2px;font-size:13px}.myrow button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font:inherit;font-weight:700;color:inherit;cursor:pointer;min-height:32px}.myrow button.on{background:#0b8fb3;border-color:#0b8fb3;color:#fff}.qwarn{font-style:normal;color:#b45309;font-size:11.5px}.qbig>summary{cursor:pointer;color:#075e6e;font-size:13px;padding:4px 0}@media(min-width:981px){.qsm .opts{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))!important}.qsm .opt b{font-size:14px!important}.qsm .opt small{font-size:12.5px!important}.qsm .opt small em{font-size:13px!important}}
 .side{display:flex;flex-direction:column;gap:12px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding-bottom:4px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
 .card>h3{margin:0 0 6px;font-size:15px;display:flex;align-items:center;gap:9px}
@@ -352,12 +352,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v64 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v65 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v64 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v65 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v64</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v65</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -399,7 +399,7 @@ window.__errs = []; (function () { var nb = document.getElementById('nojs');
       <div id="cnBox" hidden><span class="lt">Loại chữ ký số cá nhân trong tổ chức</span><div class="seg" id="cnSeg"><button type="button" data-v="s:cks_token_cn">USB Token</button><button type="button" data-v="s:cks_remote_cn">Từ xa</button></div></div>
       <select id="cProd" hidden></select>
       <div id="cCommon" class="g2" style="align-items:end">
-        <div id="cYearsBox"><label for="cYears">Số năm thuê bao</label><select id="cYears"></select><label class="chk" style="margin:6px 0 0;font-size:13px"><input type="checkbox" class="multiY"> Báo nhiều năm để khách so sánh</label></div>
+        <div id="cYearsBox"><label for="cYears">Số năm thuê bao</label><select id="cYears"></select><label class="chk" style="margin:6px 0 0;font-size:13px"><input type="checkbox" class="multiY"> Cùng 1 gói, báo nhiều năm để khách so sánh</label><div id="myBox"></div></div>
         <div id="qVouBox"><label for="qVou">Voucher</label><select id="qVou"></select><input id="qVouVal" inputmode="decimal" hidden style="margin-top:6px"></div>
         <label class="chk" style="margin:0 0 8px;grid-column:1/-1"><input type="checkbox" id="cNoFee"> <span id="cNoFeeL">KH đã đóng phí duy trì (không tính phí năm)</span></label>
         <label class="chk" id="cTYBox" style="margin:0 0 8px;grid-column:1/-1" hidden><input type="checkbox" id="cTY"> Hiện năm thuê bao ở tiêu đề trên cùng (bỏ tích: số năm nằm trong tên gói)</label>
@@ -2058,7 +2058,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 64;
+var APPV = 65;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); sessionStorage.setItem(k, 1); } catch (e) {}
@@ -2312,7 +2312,7 @@ function renderQuick() {
     else if (s) { html += fs(shortT(s.title), 'Giá sau ưu đãi theo bảng giá', s.rows.filter(r => !r.big).map(qc).join(''));
       const big = s.rows.filter(r => r.big); if (big.length) html += `<details class="more"><summary>＋ Gói nhiều người dùng hơn <small>${big.length} gói theo bảng giá</small></summary>${fs('Gói nhiều người dùng', 'Ưu đãi theo bảng giá', big.map(qc).join(''))}</details>`; }
   }
-  if (isCalc() && cfgCur().kind === 'bh') { const cy = +$('cYears').value || 5; html = html.replace('<div class="fsh">', `<div class="bhy"><b>Số năm thuê bao:</b> ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<button type="button" data-bhy="${n}" class="${n === cy ? 'on' : ''}">${n} năm</button>`).join('')}<label class="chk" style="margin:0 0 0 6px;font-size:13px"><input type="checkbox" class="multiY" ${Q.multiY ? 'checked' : ''}> Báo nhiều năm</label></div><div class="fsh">`); } /* chọn năm ngay trong khung BankHub (24/12) */
+  if (isCalc() && cfgCur().kind === 'bh') { const cy = +$('cYears').value || 5; html = html.replace('<div class="fsh">', `<div class="bhy"><b>Số năm thuê bao:</b> ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<button type="button" data-bhy="${n}" class="${n === cy ? 'on' : ''}">${n} năm</button>`).join('')}<label class="chk" style="margin:0 0 0 6px;font-size:13px"><input type="checkbox" class="multiY" ${Q.multiY ? 'checked' : ''}> Cùng 1 gói, báo nhiều năm</label>${myRow()}</div><div class="fsh">`); } /* chọn năm ngay trong khung BankHub (24/12) */
   $('quick').innerHTML = html;
 }
 // ---- tự setup gói (đầu ra, WeSign): chỉ chọn loại, số lượng, số năm, voucher (+ tặng số mein thường); tự tính giá ----
@@ -2352,7 +2352,12 @@ function quickToggle(key, on) {
     q.rows.push(qr); focusT = { sec: q.id, row: qr.id }; if (/^cks_/.test(q.id) && Q.qv && Q.qv !== 'pol') { qr._sec = q.id; gvSet(qr, Q.qv); delete qr._sec; }
   } else Q.secs.forEach(q => { const n = q.rows.length; q.rows = q.rows.filter(r => r.qp !== key); if (q.rows.length !== n && q.group !== 'addon' && !q.rows.some(r => r.custom)) q.on = false; });
 }
-$('quick').addEventListener('change', e => { const k = e.target.dataset.q; if (!k) return; quickToggle(k, e.target.checked); refresh(); });
+$('quick').addEventListener('change', e => { const k = e.target.dataset.q; if (!k) return;
+  if (Q.multiY && MY.fam(k) && !/:fx/.test(k) && MY.nf(k) !== '1') { const D = quickData[k]; const base = D ? (() => { const o = MY.ny(D.sec, { qp: k }, D.custom); return { fam: MY.fam(k), n: o[0], sec: D.sec, y: o[1] }; })() : null;
+    if (e.target.checked) { quickToggle(k, true); if (base && base.n) (Q.myears || []).forEach(y => { if (y !== base.y) MY.add(y, [base]); }); focusT = null; }
+    else if (base && base.n) MY.drop(b => b.fam === base.fam && b.n === base.n && b.nf !== '1'); else quickToggle(k, false);
+    refresh(); return; }
+  quickToggle(k, e.target.checked); refresh(); });
 $('quick').addEventListener('click', e => { const qs = e.target.closest('[data-qs]'); if (qs) { const cfg = cfgCur(), cur = Q.qSubs || [cfg.subs[0].key], k = qs.dataset.qs; Q.qSubs = [k]; if (Q.sb && Q.sb[cfg.id] && !cfg.orderDisc) Q.sb[cfg.id].k = k; /* chị chốt 23/12: bấm loại nào hiện màn loại đó, gói đã tick ở loại khác vẫn giữ */ save(); renderQv(); renderQuick(); return; }
   const a = e.target.dataset.qa; if (!a) return; e.preventDefault();
   e.target.closest('fieldset').querySelectorAll('[data-q]').forEach(i => { if (a === 'all' && i.closest('details.qbig:not([open])')) return; quickToggle(i.dataset.q, a === 'all'); }); refresh(); });
@@ -2602,7 +2607,7 @@ $('cSubs').addEventListener('click', e => { const b = e.target.closest('[data-u=
   n.hidden = !on.checked; const nm = d.querySelector('[data-u=nm]'); if (nm) nm.hidden = !on.checked; cPriceManual = false; calcUpdate(); syncQChips(); });
 $('cSubs').addEventListener('input', e => { if (e.target.dataset.u === 'n') { cPriceManual = false; calcUpdate(); } });
 $('cnSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; Q.cnSub = b.dataset.v; $('cProd').value = b.dataset.v; save(); $('cProd').onchange(); renderPaper(); };
-$('prodChips').onclick = e => { const b = e.target.closest('button'); if (!b) return; Q.pick = true; Q.lastProd = b.dataset.v; $('calcCard').classList.remove('noprod'); $('cProd').value = b.dataset.v === CN_T && Q.cnSub === CN_R && cnOn() ? CN_R : b.dataset.v; $('cProd').onchange(); renderPaper(); };
+$('prodChips').onclick = e => { const b = e.target.closest('button'); if (!b) return; Q.pick = true; Q.lastProd = b.dataset.v; $('calcCard').classList.remove('noprod'); $('cProd').value = b.dataset.v === CN_T && Q.cnSub === CN_R && cnOn() ? CN_R : b.dataset.v; $('cProd').onchange(); if (Q.multiY) { const ys = [...new Set(MY.picked().filter(x => x.nf !== '1').map(x => x.y))]; Q.myears = ys.length ? ys : [+$('cYears').value || 5]; refresh(); } renderPaper(); };
 $('cName').addEventListener('input', () => { cNameManual = !!$('cName').value.trim(); });
 $('cProd').onchange = () => { Q.qv = 'pol'; delete $('cMon').dataset.user; cNameManual = false; renderCalcSetup(); cPriceManual = false; cCounts = {}; $('cDiscSel').value = 'auto'; calcUpdate(); renderAdded(); };
 $('cMon').onchange = () => { $('cMon').dataset.user = 1; calcUpdate(); if ($('cMon').value === 'c') $('cMonN').focus(); };
@@ -2626,10 +2631,32 @@ $('qVou').onchange = () => { Q.qv = $('qVou').value; topApply(); save(); refresh
 $('qVouVal').addEventListener('change', () => { const v = num($('qVouVal').value); if (['fp', 'tp'].includes(Q.qv)) Q.qvPct = Math.min(100, v); else Q.qvAmt = v; topApply(); save(); refresh(); renderQv(); renderQuick(); });
 $('quick').addEventListener('click', e => { const b = e.target.closest('[data-bhy]'); if (!b) return; e.preventDefault(); $('cYears').value = b.dataset.bhy; $('cYears').onchange(); });
 $('pBig').onclick = () => { const on = document.body.classList.toggle('pbig'); $('pBig').textContent = on ? '↩ Thu nhỏ cho vừa màn hình' : '🔍 Phóng to báo giá để đọc'; fitPaper(); };
-document.addEventListener('change', e => { if (!e.target.classList || !e.target.classList.contains('multiY')) return; Q.multiY = e.target.checked; document.querySelectorAll('.multiY').forEach(i => i.checked = Q.multiY); save(); toast(Q.multiY ? 'Báo nhiều năm: chọn gói, đổi năm rồi chọn tiếp gói năm khác' : 'Đổi năm thì các gói đã chọn đổi theo'); });
+document.addEventListener('change', e => { if (!e.target.classList || !e.target.classList.contains('multiY')) return; Q.multiY = e.target.checked; if (Q.multiY) { const ys = [...new Set(MY.picked().map(b => b.y))]; Q.myears = ys.length ? ys : [+$('cYears').value || 5]; } document.querySelectorAll('.multiY').forEach(i => i.checked = Q.multiY); save(); refresh(); renderQuick(); });
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-my]'); if (!b) return; e.preventDefault(); myToggle(+b.dataset.my); });
 $('cYears2').onchange = () => { $('cYears').value = $('cYears2').value; $('cYears').onchange(); };
 $('cYears').onchange = () => { $('cYears2').value = $('cYears').value; Q.lastY = +$('cYears').value; cNameManual = false; renderQv(); renderQuick(); cPriceManual = false; calcUpdate(); yearShift(+$('cYears').value); };
 // Đổi số năm thì các gói đã tích (chọn từ khung gói) của sản phẩm đang mở đổi theo năm mới: tên, giá, voucher, tặng số (chị yêu cầu 24/12: trước bị giữ 5 năm)
+// ---- Báo nhiều năm (chị 24/12): cùng 1 gói, chọn nhiều năm, mỗi năm 1 dòng ----
+var MY = {
+  cur() { const cfg = isCalc() ? cfgCur() : null; return cfg ? [cfg.sec, ...(cfg.subs || []).map(u => u.sec), ...(cfg.extras || [])] : [(secCur() || {}).id]; },
+  fam(k) { const p = String(k).split(':'); return p[0] === 's' ? 's:' + p[1] + ':' : p.length >= 5 ? p[0] + ':' + p[1] + ':' : null; },
+  nf(k) { const p = String(k).split(':'); return p.length >= 5 ? p[4] : '0'; },
+  ny(secId, qq, r) { return secId === 'tncn' || secId === 'bhxh' ? ldNY(r) : rOrd(qq, r); },
+  picked() { const cur = MY.cur(), out = []; Q.secs.forEach(q => { if (q.group === 'addon' || !cur.includes(q.id)) return; const s = secOf(q.id); if (!s) return;
+    q.rows.forEach(qr => { const k = qr.qp; if (!k || !qr.on || /:fx/.test(k) || !MY.fam(k)) return; const [n, y] = MY.ny(q.id, qr, rdata(s, qr)); if (n && y) out.push({ q, qr, k, fam: MY.fam(k), nf: MY.nf(k), n, y, sec: q.id }); }); }); return out; },
+  bases(list) { const m = {}; list.forEach(b => { if (b.nf === '1') return; m[b.fam + '|' + b.n] = b; }); return Object.values(m); },
+  withYear(y, fn) { const ys = $('cYears'), old = ys.value, cfg = isCalc() ? cfgCur() : null, saved = Q.qSubs, subs = cfg && cfg.subs && !cfg.orderDisc ? cfg.subs.map(u => u.key) : [null];
+    ys.value = String(y); subs.forEach(sk => { if (sk !== null) Q.qSubs = [sk]; renderQuick(); fn(); }); if (subs[0] !== null) Q.qSubs = saved; ys.value = old; renderQuick(); },
+  add(y, bases) { let n = 0; MY.withYear(y, () => bases.forEach(b => { const nk = Object.keys(quickData).find(x => MY.fam(x) === b.fam && MY.nf(x) === '0' && !/:fx/.test(x) && quickData[x].sec === b.sec && (() => { const o = MY.ny(b.sec, { qp: x }, quickData[x].custom); return o[0] === b.n && o[1] === y; })());
+      if (nk && !Q.secs.some(q => q.rows.some(r => r.qp === nk))) { quickToggle(nk, true); n++; } })); return n; },
+  drop(pred) { MY.picked().filter(pred).forEach(b => { b.q.rows = b.q.rows.filter(r => r !== b.qr); }); }
+};
+function myRow() { const on = !!Q.multiY, ys = (Q.myears || []).slice().sort((a, b) => a - b);
+  return on ? `<div class="myrow"><span class="hint" style="margin:0 4px 0 0">Chọn các năm muốn báo:</span>${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<button type="button" data-my="${n}" class="${ys.includes(n) ? 'on' : ''}">${n} năm</button>`).join('')}<div class="hint" style="flex-basis:100%;margin:4px 0 0">Mỗi gói đã tích tự ra 1 dòng cho mỗi năm được chọn. Bấm lại năm để bỏ.</div></div>` : ''; }
+function myToggle(y) { Q.myears = Q.myears || []; const i = Q.myears.indexOf(y);
+  if (i >= 0) { if (Q.myears.length === 1) { toast('Cần giữ ít nhất 1 năm'); return; } Q.myears.splice(i, 1); MY.drop(b => b.y === y && b.nf !== '1'); toast(`Đã bỏ các dòng ${y} năm`); }
+  else { Q.myears.push(y); const n = MY.add(y, MY.bases(MY.picked())); toast(n ? `Đã thêm ${n} dòng ${y} năm` : `Đã chọn ${y} năm: tích gói để thêm dòng`); const last = MY.picked().filter(b => b.y === y).pop(); if (last) focusT = { sec: last.sec, row: last.qr.id }; }
+  save(); refresh(); }
 function yearShift(y) { if (!y || Q.multiY) return; /* Báo nhiều năm: đổi năm không đổi gói đã chọn, tích thêm gói năm khác (chị 24/12) */ const cfg = isCalc() ? cfgCur() : null, saved = Q.qSubs, subs = cfg && cfg.subs && !cfg.orderDisc ? cfg.subs.map(u => u.key) : [null]; let changed = 0;
   const cur = cfg ? [cfg.sec, ...(cfg.subs || []).map(u => u.sec), ...(cfg.extras || [])] : [(secCur() || {}).id];
   const fam = k => { const p = String(k).split(':'); return p[0] === 's' ? 's:' + p[1] + ':' : p.length >= 5 ? p[0] + ':' + p[1] + ':|' + p[4] : null; };
@@ -2834,7 +2861,7 @@ $('addonBox').addEventListener('change', e => { const t = e.target; if (t.id ===
 // Gói mặc định xếp số lượng tăng dần (gói nhỏ trên), cùng số lượng thì ít năm trước; KD đã tự đổi vị trí (q.manual) thì giữ nguyên (chị chốt 24/12)
 function autoOrd() { Q.secs.forEach(q => { if (q.manual || q.group === 'addon') return; const s = secOf(q.id); if (!s) return; const idx = []; q.rows.forEach((qr, k) => { if (qr.custom) idx.push(k); }); if (idx.length < 2) return;
   const cs = idx.map((k, n) => ({ qr: q.rows[k], o: rOrd(q.rows[k], rdata(s, q.rows[k])), n })); cs.sort((a, b) => (a.o[0] - b.o[0]) || (a.o[1] - b.o[1]) || (a.n - b.n)); idx.forEach((k, n) => { q.rows[k] = cs[n].qr; }); }); }
-function refresh() { document.querySelectorAll('.multiY').forEach(i => i.checked = !!Q.multiY); dateUI(); qpReconcile(); autoOrd(); save(); renderSecs(); renderPlans(); renderAddon(); renderAdded(); renderTY(); renderCalcSetup(); renderPaper(); }
+function refresh() { document.querySelectorAll('.multiY').forEach(i => i.checked = !!Q.multiY); if ($('myBox')) $('myBox').innerHTML = myRow(); dateUI(); qpReconcile(); autoOrd(); save(); renderSecs(); renderPlans(); renderAddon(); renderAdded(); renderTY(); renderCalcSetup(); renderPaper(); }
 
 /* ---------- tabs ---------- */
 function tab(c) { $('quote').hidden = c; $('cat').hidden = !c; $('tabQ').classList.toggle('on', !c); $('tabC').classList.toggle('on', c); if (c) renderCat(); else { syncQuote(); refresh(); } }
