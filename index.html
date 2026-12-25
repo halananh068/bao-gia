@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="97">
+<meta charset="utf-8"><meta name="app-ver" content="99">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -218,7 +218,8 @@ main{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;pad
 .paper td.nm{font-weight:700}
 .paper td.nm small{display:block;font-weight:400}
 .paper td.pr{white-space:nowrap}
-.paper td.km{color:var(--red);font-style:italic}
+.paper td.km{color:var(--red);font-style:italic;padding-left:4px;padding-right:4px}
+.paper td.km .kl{display:block;white-space:nowrap}.paper td.km .kl.kw{white-space:normal}.paper td.km i.tr{white-space:normal}
 .paper td.tt{color:var(--red);font-weight:700;white-space:nowrap}
 .paper td.ds{text-align:left;font-size:12px;font-weight:700}
 .paper .bs{color:var(--red);font-weight:700}
@@ -360,12 +361,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v97 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v99 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v97 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v99 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v97</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v99</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -950,6 +951,9 @@ const P = [
   [/^Ngày báo giá: (.+)$/, m => [`Quotation date: ${m[1]}`, `报价日期：${m[1]}`]],
   [/^Chương trình ưu đãi hạn (.+)$/, m => [`Offer valid until ${m[1]}`, `优惠有效期至${m[1]}`]],
   [/^MST: (.+)$/, m => [`Tax code: ${m[1]}`, `税号：${m[1]}`]],
+  [/^Giảm ([\d.,]+)%$/, m => [`${m[1]}% off`, `优惠${m[1]}%`]],
+  [/^Giảm ([\d.,]+)đ$/, m => [`${m[1]} VND off`, `减${m[1]}越南盾`]],
+  [/^Giảm ([\d.,]+)(%|đ) (.+)$/, m => { const v = m[2] === '%' ? m[1] + '%' : m[1] + ' VND', e = tr(m[3], 'en'), z = tr(m[3], 'zh'); return [`${v} off${e ? ' ' + e : ''}`, `${z || ''}优惠${m[2] === '%' ? m[1] + '%' : m[1] + '越南盾'}`]; }],
   [/^(\d+)\. (.+)$/, m => { const e = tr(m[2], 'en'), z = tr(m[2], 'zh'); return e ? [m[1] + '. ' + e, m[1] + '. ' + z] : [null, null]; }],
   [/^Phần ([IVX]+)\. (.+)$/, m => { const e = tr(m[2], 'en'), z = tr(m[2], 'zh'); return e ? [`Part ${m[1]}. ${e}`, `第${m[1]}部分. ${z}`] : [null, null]; }],
   [/^Báo giá phần mềm Hóa đơn điện tử MISA meInvoice \((.+)\)$/, m => { const M = { 'HĐ GTGT': ['VAT invoices', '增值税发票'], 'máy tính tiền': ['cash-register invoices', '收银机发票'], 'máy tính tiền KH cũ': ['cash-register invoices, existing customers', '收银机发票（老客户）'], 'xăng dầu': ['fuel invoices', '加油发票'] }; const ps = m[1].split(', '); if (!ps.every(x => M[x])) return [null, null]; return [`MISA meInvoice e-invoice software (${ps.map(x => M[x][0]).join(', ')})`, `MISA meInvoice电子发票软件（${ps.map(x => M[x][1]).join('、')}）`]; }],
@@ -1864,7 +1868,7 @@ var TYK = id => /^hd_/.test(id) ? 'dau_ra' : /^wesign/.test(id) ? 'wesign' : id;
 var nfRow = (qr, r) => { const k = String(qr.qp || '').split(':'); return (k.length >= 5 && (k[4] === '1' || k[4] === 'true')) || /Miễn phí duy trì/i.test(String((r && r.desc) || '')); };
 // Cột ưu đãi: chỉ ghi "25%" hoặc "750.000đ", bỏ chữ "Tặng Voucher giảm" (chị yêu cầu 23/12)
 var promoAmt = (p, amt) => { const L = String(p || '').split('\n'), V = /^\s*Tặng\s+Voucher\s+giảm\s+[\d.,]+\s*(?:%|đ)/i; if (ls.get('mi_amt', '') !== '1' || !(amt > 0) || !L.some(l => V.test(l) && /%/.test(l.match(V)[0]))) return p; const i = L.findIndex(l => V.test(l)); return L.filter((l, k) => k === i || !V.test(l)).map((l, k) => V.test(l) ? `Tặng Voucher giảm ${money(amt)}đ` : l).join('\n'); };
-var promoShort = p => String(p || '').split('\n').map(l => { const m = /^\s*Tặng\s+Voucher\s+giảm\s+([\d.,]+\s*(?:%|đ))/i.exec(l); if (!m) return l; const rest = l.slice(m.index + m[0].length).trim(); return m[1].replace(/\s+/g, '') + (/^(tiền hóa đơn|hóa đơn( GTGT| máy tính tiền| xăng dầu)?$|chữ ký số$)/i.test(rest) ? ' ' + rest : ''); }).join('\n');
+var promoShort = p => String(p || '').split('\n').map(l => { const m = /^\s*Tặng\s+Voucher\s+giảm\s+([\d.,]+\s*(?:%|đ))/i.exec(l); if (!m) return /^\s*[\d.,]+\s*(%|đ)(\s|$)/.test(l) ? 'Giảm ' + l.trim() : l; const rest = l.slice(m.index + m[0].length).trim(); return 'Giảm ' + m[1].replace(/\s+/g, '') + (/^(tiền hóa đơn|hóa đơn( GTGT| máy tính tiền| xăng dầu)?$|chữ ký số$)/i.test(rest) ? ' ' + rest : ''); }).join('\n');
 // Cột mô tả chi tiết (chị chốt 23/12): chỉ GTGT có tặng số, chữ ký số, combo DN mới; ghi ngắn tổng tài nguyên
 function shortDesc(secId, r, E) { const promo = String(E.promo || ''), desc = String(E.desc || ''), name = String(r.name || '');
   if (/^hd_/.test(secId)) { let m = /số lượng ([\d.]+) hóa đơn \(mua ([\d.]+) \+ tặng ([\d.]+)\)/.exec(desc); if (m) return `Tổng ${m[1]} hóa đơn`;
@@ -1937,6 +1941,13 @@ function yearsTxt(name, desc, tyOn, nameY) {
 }
 // bilingual: each Vietnamese line followed by its italic translation (when one is known)
 var LG = () => (Q.lang === 'en' || Q.lang === 'zh') ? Q.lang : null;
+// Ô ưu đãi (chị 25/12): mỗi ý 1 dòng, không ngắt giữa chừng; câu quá dài (tự gõ) mới cho ngắt
+// Cột Ưu đãi rộng theo dòng dài nhất của từng bảng (chị 25/12): ngắn thì thu nhỏ, dài thì nới, phần dư trả cho tên gói / mô tả
+function fitKm(P) { P.querySelectorAll('table.qt').forEach(t => { const cg = t.querySelector('colgroup'), tw = t.getBoundingClientRect().width; if (!cg || !tw) return; const cols = [...cg.children], k0 = t.querySelector('tbody td.km'), ki = k0 && !k0.closest('tr').querySelector('[colspan]') ? k0.cellIndex : -1; if (ki < 0 || !cols[ki]) return;
+  let mx = 0; t.querySelectorAll('td.km').forEach(td => { td.querySelectorAll('.kl:not(.kw)').forEach(k => { const r = document.createRange(); r.selectNodeContents(k.querySelector('.ln') || k); mx = Math.max(mx, r.getBoundingClientRect().width); }); if (!td.querySelector('.kl')) { const r = document.createRange(); r.selectNodeContents(td); mx = Math.max(mx, r.getBoundingClientRect().width); } });
+  const pc = cols.map(c => parseFloat(c.style.width) || 0), sc = tw / (t.offsetWidth || tw), want = Math.min(34, Math.max(12, Math.ceil((mx / sc + 12) / (tw / sc) * 100 * 1.04) + 1)), d = pc[ki] - want; if (Math.abs(d) < 0.5) return;
+  pc[ki] = want; const give = cols.length >= 5 ? [0, cols.length - 1] : [0]; give.forEach(i => pc[i] += d / give.length); cols.forEach((c, i) => c.style.width = pc[i].toFixed(1) + '%'); }); }
+function KM(t) { return String(t).split('\n').map(x => `<span class="kl${x.length > 42 ? ' kw' : ''}">${BL(x)}</span>`).join(''); }
 function BL(t) { const l = LG(); t = String(t == null ? '' : t); if (!l) return esc(t);
   return t.split('\n').map(x => { const tr = x.trim() ? I18N.tr(x, l) : null; return `<span class="ln">${esc(x) || '&nbsp;'}</span>${tr ? `<i class="tr">${esc(tr)}</i>` : ''}`; }).join(''); }
 function mergeOf() { return ((Q.mergeBy || {})[curSheet()]) || []; }
@@ -2001,9 +2012,9 @@ function renderPaper() { renderSheetBar(); $('cust2').value !== (Q.cust || '') &
       const nd = !(descOn(q.id) || rows.some(r => r.sd)), cwH = cw ? `<div class="noprint cbwarn">⚠ ${esc(cw)}</div>` : '';
       const pend0 = pend; pend = '';
       if (q.group === 'main') { sumA += rows.reduce((a, r) => a + (+r.total || 0), 0); if (rows.length > 1) multi.push(shortT(s.title)); }
-      html += `<div class="secblk">` + pend0 + (q.group === 'addon' ? '' : `<h4 data-s="${esc(q.id)}">${nMain > 1 ? `<input class="noprint ordn ords" value="${k + 1}" inputmode="numeric" title="Gõ số thứ tự rồi Enter để chuyển cả bảng sản phẩm này tới vị trí đó">` : ''}${BL((k + 1) + '. ' + s.title + (tyOn ? ` thuê bao ${tyOn} năm` : ''))}</h4>`) + `<table class="qt ${nd ? 'c4' : 'c5'}${q.id === 'combo_dn' ? ' cdnT' : ''}">${q.id === 'combo_dn' && !nd ? '<colgroup><col style="width:21%"><col style="width:11%"><col style="width:24%"><col style="width:11%"><col style="width:33%"></colgroup>' : nd ? '<colgroup><col style="width:40%"><col style="width:18%"><col style="width:24%"><col style="width:18%"></colgroup>' : rows.some(r => String(r._rid).includes('+')) ? '<colgroup><col style="width:26%"><col style="width:12%"><col style="width:25%"><col style="width:12%"><col style="width:25%"></colgroup>' : '<colgroup><col style="width:30%"><col style="width:13%"><col style="width:17%"><col style="width:14%"><col style="width:26%"></colgroup>'}<thead><tr>${(s.head || HEAD).slice(0, nd ? 4 : 99).map(h => `<th>${BL(h)}</th>`).join('')}</tr></thead><tbody>
+      html += `<div class="secblk">` + pend0 + (q.group === 'addon' ? '' : `<h4 data-s="${esc(q.id)}">${nMain > 1 ? `<input class="noprint ordn ords" value="${k + 1}" inputmode="numeric" title="Gõ số thứ tự rồi Enter để chuyển cả bảng sản phẩm này tới vị trí đó">` : ''}${BL((k + 1) + '. ' + s.title + (tyOn ? ` thuê bao ${tyOn} năm` : ''))}</h4>`) + `<table class="qt ${nd ? 'c4' : 'c5'}${q.id === 'combo_dn' ? ' cdnT' : ''}">${q.id === 'combo_dn' && !nd ? '<colgroup><col style="width:20%"><col style="width:11%"><col style="width:27%"><col style="width:11%"><col style="width:31%"></colgroup>' : nd ? '<colgroup><col style="width:36%"><col style="width:16%"><col style="width:31%"><col style="width:17%"></colgroup>' : rows.some(r => String(r._rid).includes('+')) ? '<colgroup><col style="width:24%"><col style="width:11%"><col style="width:31%"><col style="width:11%"><col style="width:23%"></colgroup>' : '<colgroup><col style="width:28%"><col style="width:12%"><col style="width:23%"><col style="width:13%"><col style="width:24%"></colgroup>'}<thead><tr>${(s.head || HEAD).slice(0, nd ? 4 : 99).map(h => `<th>${BL(h)}</th>`).join('')}</tr></thead><tbody>
         ${rows.map((r, ri) => `<tr class="${r.best ? 'best' : ''}" data-r="${esc(r._rid)}"><td class="nm">${q.group !== 'addon' && rows.length > 1 && !String(r._rid).includes('+') ? `<span class="noprint ordb"><i class="drg" draggable="true" title="Kéo thả để đổi chỗ gói">⠿</i></span>` : ''}${NB(BL(cdnFmt(r.name))).replace(/\n/g, '<br>')}${r.sub ? `<small>${BL(r.sub)}</small>` : ''}${r.best ? '<span class="bs">\n★ Best Seller</span>' : ''}</td>
-          <td class="pr">${money(r.price)}</td><td class="km">${r.promo ? BL(r.promo) : 'x'}</td><td class="tt">${money(r.total)}</td>${nd ? '' : `<td class="ds">${NB(BL(r.sd))}</td>`}</tr>`).join('')}
+          <td class="pr">${money(r.price)}</td><td class="km">${r.promo ? KM(r.promo) : 'x'}</td><td class="tt">${money(r.total)}</td>${nd ? '' : `<td class="ds">${NB(BL(r.sd))}</td>`}</tr>`).join('')}
         </tbody></table></div>${Q.notes && s.notes ? `<div class="nt">${BL(nt1(s.notes))}</div>` : ''}${cwH}`;
     }
   });
@@ -2024,7 +2035,7 @@ function renderPaper() { renderSheetBar(); $('cust2').value !== (Q.cust || '') &
   if (Q.signBox) html += `<div class="signbox"><div>${BL('ĐẠI DIỆN CÔNG TY CỔ PHẦN MISA\n(Ký, ghi rõ họ tên và đóng dấu)')}</div></div>`;
   html += `<div class="sign">${BL((ls.get('mi_office', '') === 'hcm' ? OFFICE_HCM : catalog.office) + '\nNgười liên hệ: ' + (seller.sname || '……………') + (seller.stitle ? ' – ' + seller.stitle : '') + '\nMobile: ' + (seller.sphone || '……………') + '\n' + (Q.dateOn && Q.qdate ? 'Ngày báo giá: ' + vnDate(Q.qdate) + '\n' : '') + 'Xin chân thành cảm ơn sự hợp tác của Quý khách!')}</div>`;
   if (DC) html += `<div class="deco deco-b"><img class="dimg" src="${DC.b}" alt="Trang trí"></div>`;
-  $('paper').innerHTML = html; sumUI(sumA, multi); accUI();
+  $('paper').innerHTML = html; fitKm($('paper')); sumUI(sumA, multi); accUI();
   if (focusT) { const f = focusT; focusT = null;
     const el = (f.row && $('paper').querySelector(`tr[data-r="${CSS.escape(f.row)}"]`)) || $('paper').querySelector(`h4[data-s="${CSS.escape(f.sec)}"]`) || (f.plan && $('paper').querySelector('.plan-h'));
     if (el && matchMedia('(min-width:981px)').matches) {
@@ -2127,7 +2138,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 97;
+var APPV = 99;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); } catch (e) {}
