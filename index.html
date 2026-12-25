@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="81">
+<meta charset="utf-8"><meta name="app-ver" content="82">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -352,12 +352,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v81 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v82 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v81 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v82 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v81</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v82</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -2085,7 +2085,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 81;
+var APPV = 82;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); } catch (e) {}
@@ -3084,11 +3084,13 @@ function cdnCalc(S, map) { const cfg = catalog.calc.find(c => c.id === 'dau_ra')
     if (k === 'alt25' && g && g.cb.qty >= 10000) return Math.round((g.cb.cost + fee) * 25 / 100);
     if (k === 'mtt' && t) { const u = cfg.subs.find(x => x.key === 'mtt'); return Math.round((t.cb.cost + (g ? 0 : fee)) * thr(u.qtyDisc, t.cb.qty) / 100); } return 0; };
   // DN cũ (chị 25/12): mặc định tự chọn voucher phần mein giảm nhiều tiền nhất theo chính sách (phí duy trì theo số năm, 20% gói GTGT từ 20k, 25% tổng đơn GTGT từ 10k, MTT theo mốc); tặng số cộng thêm nên không đưa vào so sánh
-  let vk = vk0; if (vk === 'best') { const fd = thr(cfg.feeDisc, S.y); vk = ['f' + fd, 'inv20', 'alt25', 'mtt'].filter(k => k !== 'f0').reduce((b, k) => mOf(k) > mOf(b) ? k : b, 'none'); }
+  const gOk = g && (S.vg == null || +S.vg) && g.cb.qty >= 300 && g.cb.qty <= 10000;
+  // chị 25/12: GTGT 10.000 số chỉ được 1 trong 2: giảm 25% tổng đơn HOẶC tặng số; tự chọn lợi nhất thì giữ tặng số (bỏ 25%)
+  let vk = vk0; if (vk === 'best') { const fd = thr(cfg.feeDisc, S.y); vk = ['f' + fd, 'inv20', 'alt25', 'mtt'].filter(k => k !== 'f0' && !(k === 'alt25' && gOk)).reduce((b, k) => mOf(k) > mOf(b) ? k : b, 'none'); }
   let pct = vk === 'dn' ? Math.min(100, +S.pct || 0) : 0, off = Math.round(list * pct / 100), mOff = 0, cOff = 0, gq = 0, cp = 0;
   if (vk !== 'dn') { mOff = mOf(vk);
     if (row && (S.vc || 'pol') === 'pol') { cp = +((/giảm\s+(\d+)%/i.exec(row.promo || '') || [])[1] || 0); cOff = Math.round(ckP * cp / 100); }
-    if (g && (S.vg == null || +S.vg) && g.cb.qty >= 300 && g.cb.qty <= 10000) gq = g.cb.qty;
+    if (gOk && vk !== 'alt25') gq = g.cb.qty;
     off = mOff + cOff; }
   const vLine = [mOff ? `Tặng Voucher giảm ${money(mOff)}đ hóa đơn` : '', cOff ? `Tặng Voucher giảm ${money(cOff)}đ chữ ký số` : '', gq ? `Tặng ${money(gq)} hóa đơn GTGT` : ''].filter(Boolean).join('\n');
   const total = list - off;
@@ -3133,7 +3135,7 @@ function renderCdn() { const S = cdnState(), cfg = catalog.calc.find(c => c.id =
     else if (kept.length && S.ck && cdnOnTypes(S).length) dr += `<div class="cdnDraft"><span class="hint">Combo đang chọn đã có trong danh sách giữ bên dưới. Đổi gói, số năm hoặc chữ ký số để ghép combo khác.</span></div>`;
     if (kept.length) t += `<div class="cdnKept"><b>Combo trên báo giá (${kept.length})</b>${kept.map((r, i) => `<div class="ck1"><span>${i + 1}. ${esc(String(r.custom.name).replace(/^Combo /, ''))} – <b class="red">${money(r.custom.total)}đ</b></span><span class="ckb"><button type="button" class="ic" data-cdm="${i}" data-d="-1" title="Lên" ${i ? '' : 'disabled'}>▲</button><button type="button" class="ic" data-cdm="${i}" data-d="1" title="Xuống" ${i < kept.length - 1 ? '' : 'disabled'}>▼</button><button type="button" class="ic" data-cdd="${i}" title="Xóa">✕</button></span></div>${(() => { const V = cdnVOpts(r), vk = cdnVMap(r.cdnV || 'dn'), ss = 'font-size:12.5px;padding:3px 6px;max-width:100%';
       return `<div class="ckv" style="display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:0 0 4px 14px;font-size:12.5px"><label>HĐ: <select data-cdv="${i}" style="${ss}">${V.o.map(v => `<option value="${v[0]}" ${vk === v[0] ? 'selected' : ''}>${v[1]}${v[0] === 'best' && r.cdnBest ? ': ' + (CDN_VN[r.cdnBest] || '') : ''}</option>`).join('')}</select></label>`
-        + (vk === 'dn' ? '' : `<label>CKS: <select data-cdc="${i}" style="${ss}"><option value="pol" ${(r.cdnC || 'pol') === 'pol' ? 'selected' : ''}>Theo chính sách chữ ký số</option><option value="none" ${r.cdnC === 'none' ? 'selected' : ''}>Không giảm</option></select></label>` + (V.gOk ? `<label class="chk" style="margin:0"><input type="checkbox" data-cdg="${i}" ${r.cdnG == null || +r.cdnG ? 'checked' : ''}> Tặng số (mua 1 tặng 1)</label>` : '')) + '</div>'; })()}`).join('')}</div>`;
+        + (vk === 'dn' ? '' : `<label>CKS: <select data-cdc="${i}" style="${ss}"><option value="pol" ${(r.cdnC || 'pol') === 'pol' ? 'selected' : ''}>Theo chính sách chữ ký số</option><option value="none" ${r.cdnC === 'none' ? 'selected' : ''}>Không giảm</option></select></label>`  + (V.gOk && vk !== 'alt25' ? `<label class="chk" style="margin:0"><input type="checkbox" data-cdg="${i}" ${r.cdnG == null || +r.cdnG ? 'checked' : ''}> Tặng số (mua 1 tặng 1)</label>` : '')) + '</div>'; })()}`).join('')}</div>`;
     const man = S.mode === 'man';
     const old = S.seg === 'old'; h = `<div class="seg cdnSeg" style="margin-bottom:8px"><button type="button" data-cseg="new" class="${old ? '' : 'on'}">DN áp 40%</button><button type="button" data-cseg="old" class="${old ? 'on' : ''}">DN thường</button></div><p class="hint" style="margin:0 0 8px">${old ? 'DN thường: mỗi combo tự chọn voucher hóa đơn lợi nhất cho KH + voucher chữ ký số theo chính sách CKS; đổi được ở danh sách "Combo trên báo giá".' : 'DN áp 40%: giảm 40% cả combo, không cộng voucher khác.'}</p><div class="seg cdnMode" style="margin-bottom:8px"><button type="button" data-cmode="pre" class="${man ? '' : 'on'}">📦 Gói có sẵn</button><button type="button" data-cmode="man" class="${man ? 'on' : ''}">🛠 Tự ghép combo</button></div><label class="chk" style="margin:0 0 8px"><input type="checkbox" data-cold="1" ${S.old ? 'checked' : ''}> KH cũ: không tính phí duy trì</label><label class="chk" style="margin:0 0 8px" ${old ? 'hidden' : ''}><input type="checkbox" data-cg="1" ${S.gift ? 'checked' : ''}> Tặng thêm thời gian chữ ký số theo chính sách <small class="hint">(mặc định không tặng vì combo đã giảm 40%)</small></label>` + (man ? '' : cdnPresetHtml(S)) + t + (man ? h + dr : ''); }
   $('cdnBox').innerHTML = h; }
