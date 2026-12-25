@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="93">
+<meta charset="utf-8"><meta name="app-ver" content="94">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -356,12 +356,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v93 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v94 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v93 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v94 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v93</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v94</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -474,6 +474,7 @@ window.__errs = []; (function () { var nb = document.getElementById('nojs');
       <label class="chk"><input type="checkbox" id="optFoot"> Thủ tục triển khai &amp; thanh toán</label>
       <label class="chk"><input type="checkbox" id="optSign"> Khung "Đại diện công ty (ký, đóng dấu)" ở cuối báo giá</label>
       <div id="accBox" style="margin:0 0 6px 24px"><span class="hint" style="margin:0">Tài khoản thanh toán hiện trên báo giá:</span> <label class="chk" style="display:inline-flex;margin:0 10px 0 0"><input type="checkbox" data-acc="hn"> Hà Nội</label><label class="chk" style="display:inline-flex;margin:0"><input type="checkbox" data-acc="hcm"> Hồ Chí Minh</label></div>
+      <div style="margin:6px 0"><label for="optOffice">Chân báo giá – văn phòng (máy này nhớ lựa chọn)</label><select id="optOffice"><option value="">Hà Nội</option><option value="hcm">Hồ Chí Minh</option></select></div>
       <label class="chk"><input type="checkbox" id="optAmt"> Ưu đãi ghi bằng số tiền (voucher % cũng in ra số tiền giảm; máy này nhớ lựa chọn)</label>
       <label class="chk"><input type="checkbox" id="optLogo"> Logo</label>
       <div style="margin:6px 0"><label for="optDeco">Trang trí báo giá (máy này nhớ lựa chọn)</label><select id="optDeco"><option value="">Không trang trí</option><option value="xmas">🎄 Giáng sinh</option><option value="tet">🌸 Tết</option></select></div>
@@ -841,6 +842,8 @@ const T = {
   '◦ Nội dung: Thanh toan – MST': ['◦ Transfer note: Thanh toan – Tax code', '◦ 转账内容：Thanh toan – 税号'],
   '- Bước 4: MISA gửi mail hóa đơn, mã kích hoạt vào email tạo tài khoản, hướng dẫn khách hàng kích hoạt đơn hàng': ['- Step 4: MISA emails the invoice and activation code to the account email and guides activation', '- 第4步：MISA将发票和激活码发送至注册邮箱，并指导客户激活订单'],
   'Trung tâm Kinh doanh Doanh nghiệp – Công ty Cổ phần MISA tại TP. Hà Nội': ['Enterprise Business Center – MISA Joint Stock Company, Hanoi', 'MISA股份公司河内企业业务中心'],
+  'Trung tâm Kinh doanh Doanh nghiệp – VP MISA HỒ CHÍ MINH': ['Enterprise Business Center – MISA Ho Chi Minh City Office', 'MISA胡志明市办事处企业业务中心'],
+  'Tòa nhà MISA – Lô 5, Khu Công viên phần mềm Quang Trung, P. Trung Mỹ Tây, HCM': ['MISA Building – Lot 5, Quang Trung Software City, Trung My Tay Ward, Ho Chi Minh City', '胡志明市中美西坊光中软件园5号地块MISA大厦'],
   'Tòa nhà Technosoft – Ngõ 15 Duy Tân, Quận Cầu Giấy, Hà Nội': ['Technosoft Building – Lane 15 Duy Tan, Cau Giay District, Hanoi', '河内纸桥郡维新街15巷Technosoft大厦'],
   'Phần mềm hóa đơn điện tử – số lượng {n} hóa đơn': null,
   'Miễn phí duy trì': ['Maintenance fee waived', '免维护费'],
@@ -2013,7 +2016,7 @@ function renderPaper() { renderSheetBar(); $('cust2').value !== (Q.cust || '') &
   if (Q.extra) html += `<div class="nt" style="font-size:13px"><b>${BL('Ghi chú:')}</b> ${esc(Q.extra)}</div>`;
   if (Q.deadline || Q.foot) html += `<div class="fbox">${Q.deadline ? `<div class="deadline">${BL('Chương trình ưu đãi hạn ' + vnDate(Q.deadline))}</div>` : ''}${Q.foot ? `<div class="foot">${BL(footAcc(catalog.footer))}</div>` : ''}</div>`; // khung viền phần cuối (chị yêu cầu 23/12)
   if (Q.signBox) html += `<div class="signbox"><div>${BL('ĐẠI DIỆN CÔNG TY CỔ PHẦN MISA\n(Ký, ghi rõ họ tên và đóng dấu)')}</div></div>`;
-  html += `<div class="sign">${BL(catalog.office + '\nNgười liên hệ: ' + (seller.sname || '……………') + (seller.stitle ? ' – ' + seller.stitle : '') + '\nMobile: ' + (seller.sphone || '……………') + '\n' + (Q.dateOn && Q.qdate ? 'Ngày báo giá: ' + vnDate(Q.qdate) + '\n' : '') + 'Xin chân thành cảm ơn sự hợp tác của Quý khách!')}</div>`;
+  html += `<div class="sign">${BL((ls.get('mi_office', '') === 'hcm' ? OFFICE_HCM : catalog.office) + '\nNgười liên hệ: ' + (seller.sname || '……………') + (seller.stitle ? ' – ' + seller.stitle : '') + '\nMobile: ' + (seller.sphone || '……………') + '\n' + (Q.dateOn && Q.qdate ? 'Ngày báo giá: ' + vnDate(Q.qdate) + '\n' : '') + 'Xin chân thành cảm ơn sự hợp tác của Quý khách!')}</div>`;
   if (DC) html += `<div class="deco deco-b"><img class="dimg" src="${DC.b}" alt="Trang trí"></div>`;
   $('paper').innerHTML = html; sumUI(sumA, multi); accUI();
   if (focusT) { const f = focusT; focusT = null;
@@ -2052,6 +2055,7 @@ var QF = ['cust','mst','qdate','deadline','extra'], SF = ['sname','sphone','stit
 // ngày báo giá: mặc định ẩn, tích mới hiện, lấy ngày hôm nay, vẫn sửa được (chị chốt 24/12)
 function dateUI() { $('qdateOn').checked = !!Q.dateOn; $('qdate').hidden = !Q.dateOn; }
 $('qdateOn').onchange = e => { Q.dateOn = e.target.checked; if (Q.dateOn) { Q.qdate = today(); $('qdate').value = Q.qdate; } dateUI(); refresh(); };
+var OFFICE_HCM = 'Trung tâm Kinh doanh Doanh nghiệp – VP MISA HỒ CHÍ MINH\nTòa nhà MISA – Lô 5, Khu Công viên phần mềm Quang Trung, P. Trung Mỹ Tây, HCM'; // chị gửi 25/12
 var OPT = { optNotes: 'notes', optFoot: 'foot', optLogo: 'logo', optOnlyPlan: 'onlyPlan' };
 function loadFields() { setTimeout(renderLang);
   QF.forEach(k => $(k).value = Q[k] || ''); SF.forEach(k => $(k).value = seller[k] || '');
@@ -2117,7 +2121,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 93;
+var APPV = 94;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); } catch (e) {}
@@ -2715,6 +2719,7 @@ $('pBig').onclick = () => { const on = document.body.classList.toggle('pbig'); $
 document.addEventListener('change', e => { if (!e.target.classList || !e.target.classList.contains('multiY')) return; Q.multiY = e.target.checked; if (Q.multiY) { const ys = [...new Set(MY.picked().map(b => b.y))]; Q.myears = ys.length ? ys : [+$('cYears').value || 5]; } document.querySelectorAll('.multiY').forEach(i => i.checked = Q.multiY); save(); refresh(); renderQuick(); });
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-my]'); if (!b) return; e.preventDefault(); myToggle(+b.dataset.my); });
 $('optAmt').checked = ls.get('mi_amt', '') === '1'; $('optAmt').onchange = e => { ls.set('mi_amt', e.target.checked ? '1' : ''); renderPaper(); }; // chị 25/12: mặc định như cũ, tích thì máy nhớ cho lần sau
+$('optOffice').value = ls.get('mi_office', ''); $('optOffice').onchange = e => { ls.set('mi_office', e.target.value); renderPaper(); };
 $('optDeco').value = ls.get('mi_deco', ''); $('optDeco').onchange = e => { ls.set('mi_deco', e.target.value); renderPaper(); };
 $('cYears2').onchange = () => { $('cYears').value = $('cYears2').value; $('cYears').onchange(); };
 $('cYears').onchange = () => { $('cYears2').value = $('cYears').value; Q.lastY = +$('cYears').value; cNameManual = false; renderQv(); renderQuick(); cPriceManual = false; calcUpdate(); yearShift(+$('cYears').value); };
