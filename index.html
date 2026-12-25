@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="80">
+<meta charset="utf-8"><meta name="app-ver" content="81">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -352,12 +352,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v80 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v81 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v80 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v81 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v80</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v81</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -1846,7 +1846,7 @@ var TYK = id => /^hd_/.test(id) ? 'dau_ra' : /^wesign/.test(id) ? 'wesign' : id;
 // KH cũ (miễn phí duy trì): bỏ năm thuê bao khỏi tên gói / mô tả / tiêu đề (chị yêu cầu 23/12)
 var nfRow = (qr, r) => { const k = String(qr.qp || '').split(':'); return (k.length >= 5 && (k[4] === '1' || k[4] === 'true')) || /Miễn phí duy trì/i.test(String((r && r.desc) || '')); };
 // Cột ưu đãi: chỉ ghi "25%" hoặc "750.000đ", bỏ chữ "Tặng Voucher giảm" (chị yêu cầu 23/12)
-var promoShort = p => String(p || '').split('\n').map(l => { const m = /^\s*Tặng\s+Voucher\s+giảm\s+([\d.,]+\s*(?:%|đ))/i.exec(l); if (!m) return l; const rest = l.slice(m.index + m[0].length).trim(); return m[1].replace(/\s+/g, '') + (/^tiền hóa đơn/i.test(rest) ? ' ' + rest : ''); }).join('\n');
+var promoShort = p => String(p || '').split('\n').map(l => { const m = /^\s*Tặng\s+Voucher\s+giảm\s+([\d.,]+\s*(?:%|đ))/i.exec(l); if (!m) return l; const rest = l.slice(m.index + m[0].length).trim(); return m[1].replace(/\s+/g, '') + (/^(tiền hóa đơn|hóa đơn$|chữ ký số$)/i.test(rest) ? ' ' + rest : ''); }).join('\n');
 // Cột mô tả chi tiết (chị chốt 23/12): chỉ GTGT có tặng số, chữ ký số, combo DN mới; ghi ngắn tổng tài nguyên
 function shortDesc(secId, r, E) { const promo = String(E.promo || ''), desc = String(E.desc || ''), name = String(r.name || '');
   if (/^hd_/.test(secId)) { let m = /số lượng ([\d.]+) hóa đơn \(mua ([\d.]+) \+ tặng ([\d.]+)\)/.exec(desc); if (m) return `Tổng ${m[1]} hóa đơn`;
@@ -1961,7 +1961,7 @@ function renderPaper() { renderSheetBar(); $('cust2').value !== (Q.cust || '') &
       html += `<table class="qt sumt"><colgroup><col style="width:68%"><col style="width:32%"></colgroup><tbody><tr><td class="sl">${BL('TỔNG TIỀN KHÁCH HÀNG PHẢI THANH TOÁN')}</td><td class="tt">${money(v)} đ</td></tr></tbody></table>${String(Q.sumNote || '').trim() ? `<div class="nt">${BL(Q.sumNote.trim())}</div>` : ''}`; }
     function itNotes(it) { return it.qs.length === 1 ? secOf(it.qs[0].id).notes : [...new Set(it.qs.flatMap(q => String(secOf(q.id).notes || '').split('\n')).map(l => l.trimEnd()).filter(Boolean))].join('\n'); }
     function renderSec(q, k, M) {
-      const s0 = secOf(q.id), s1 = M ? { ...s0, title: M.title, notes: M.notes } : s0, s = { ...s1, notes: q.id === 'combo_dn' ? cdnNotes(q.rows.filter(keep)) : q.id === 'cks_remote' && list.some(x => /^hd_/.test(x.id)) ? remShort(s1.notes) : fN(s1.notes) }; // chị bỏ dòng này 23/12
+      const s0 = secOf(q.id), s1 = M ? { ...s0, title: M.title, notes: M.notes } : s0, s = { ...s1, ...(q.id === 'combo_dn' && !q.rows.filter(keep).some(r => (r.cdnV || 'dn') === 'dn') ? { title: 'Báo giá Combo Hóa đơn điện tử MISA meInvoice và Chữ ký số MISA eSign' } : {}), notes: q.id === 'combo_dn' ? cdnNotes(q.rows.filter(keep)) : q.id === 'cks_remote' && list.some(x => /^hd_/.test(x.id)) ? remShort(s1.notes) : fN(s1.notes) }; // chị bỏ dòng này 23/12
       const tySec = TY_SECS.includes(q.id), ty = /^cks_/.test(q.id) || tySec ? null : (Q.secYears || {})[q.id];
       let tyOn = ty && ty.on && ty.y; const anyNf = [q, ...(M ? M.extra : [])].some(qq => qq.rows.filter(keep).some(qr => nfRow(qr, rdata(secOf(qq.id), qr))));
       if (anyNf) tyOn = 0;
@@ -2085,7 +2085,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 80;
+var APPV = 81;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); } catch (e) {}
@@ -2410,7 +2410,7 @@ function renderCalcSetup() {
   $('cProd').innerHTML = (catalog.calc.length ? `<optgroup label="Tự tính theo số lượng">${catalog.calc.map((c, i) => `<option value="c${i}">${esc(c.title)}</option>`).join('')}</optgroup>` : '')
     + `<optgroup label="Chọn gói theo bảng giá">${pickSecs().map(s => `<option value="s:${esc(s.id)}">${esc(shortT(s.title))}</option>`).join('')}</optgroup>`;
   if (cur && [...$('cProd').options].some(o => o.value === cur)) $('cProd').value = cur;
-  const CH = { dau_vao: 'Đầu vào', hd_gtgt: 'Đầu ra (HĐ GTGT)', combo_hd: 'Mua nhiều loại HĐ', hd_mtt: 'HĐ máy tính tiền', hd_mtt_old: 'HĐ MTT (KH cũ)', combo_dn: 'Combo DN mới thành lập', tncn: 'Thuế TNCN', bhxh: 'BHXH', cks_combo: 'CKS Combo', cks_token: 'CKS Token', cks_token_cn: 'CKS cá nhân trong tổ chức', cks_remote: 'CKS từ xa', cks_remote_adv: 'CKS từ xa nâng cao', cks_remote_cn: 'CKS từ xa cá nhân trong tổ chức', wesign: 'WeSign', wesign_hdld: 'WeSign HĐLĐ', wesign_cks: 'CKS cá nhân trong tổ chức', wesign_addon: 'WeSign bổ sung', bankhub: 'BankHub' }, ORD = Object.keys(CH);
+  const CH = { dau_vao: 'Đầu vào', hd_gtgt: 'Đầu ra (HĐ GTGT)', combo_hd: 'Mua nhiều loại HĐ', hd_mtt: 'HĐ máy tính tiền', hd_mtt_old: 'HĐ MTT (KH cũ)', combo_dn: 'COMBO (MEIN+CKS)', tncn: 'Thuế TNCN', bhxh: 'BHXH', cks_combo: 'CKS Combo', cks_token: 'CKS Token', cks_token_cn: 'CKS cá nhân trong tổ chức', cks_remote: 'CKS từ xa', cks_remote_adv: 'CKS từ xa nâng cao', cks_remote_cn: 'CKS từ xa cá nhân trong tổ chức', wesign: 'WeSign', wesign_hdld: 'WeSign HĐLĐ', wesign_cks: 'CKS cá nhân trong tổ chức', wesign_addon: 'WeSign bổ sung', bankhub: 'BankHub' }, ORD = Object.keys(CH);
   const sid = v => v === 'm' ? 'combo_hd' : v.startsWith('c') ? (catalog.calc[+v.slice(1)] || {}).sec : v.slice(2);
   const ops = [...$('cProd').options].map(o => ({ v: o.value, id: sid(o.value), t: o.textContent })).filter(o => !(o.v === CN_R && cnOn())).sort((x, y) => (ORD.indexOf(x.id) + 1 || 99) - (ORD.indexOf(y.id) + 1 || 99));
   const chipT = o => o.v === 'm' ? 'Mua nhiều loại HĐ' : (o.v.startsWith('c') && (catalog.calc[+o.v.slice(1)] || {}).chip) || CH[o.id] || shortT(o.t);
@@ -3072,22 +3072,30 @@ function cdnState() { Q.cdn = Q.cdn || {}; const S = Q.cdn; if (!S.v2) { S.t = {
 function cdnCalc(S, map) { const cfg = catalog.calc.find(c => c.id === 'dau_ra'); if (!cfg) return { err: 'Thiếu cấu hình hóa đơn đầu ra' };
   const parts = []; let inv = 0;
   for (const [k, , sn] of CDN_T) { const n = num((map || {})[k]); if (!n) continue; const u = cfg.subs.find(x => x.key === k); const cb = combo(u.tiers, n); if (!cb) return { err: 'Không tính được ' + sn }; inv += cb.cost; parts.push({ k, sn, cb }); }
-  const fee = parts.length ? S.y * (+cfg.yearly || 0) : 0;
+  const fee = parts.length && !S.old ? S.y * (+cfg.yearly || 0) : 0;
   const sec = catalog.sections.find(x => x.id === S.ck), row = sec && sec.rows.find(r => parseInt(r.name) === +S.cy); if (!parts.length) return { err: 'Tích loại hóa đơn và chọn gói' };
   const ckN = (CDN_CK.find(c => c[0] === S.ck) || [])[1] || '';
-  const polMon = row ? +((/Tặng\s+(\d+)\s*tháng/i.exec(row.promo || '') || [])[1] || 0) : 0, mon = !S.gift ? 0 : S.mon === 'pol' ? polMon : num(S.mon);
-  const ckP = row ? row.price : 0, list = inv + fee + ckP, vk = S.vk || 'dn';
-  // voucher combo (chị yêu cầu 25/12): mặc định 40% tổng đơn; hoặc chọn 1 voucher theo chính sách riêng: chữ ký số / mein thường / mein máy tính tiền
-  let pct = vk === 'dn' ? Math.min(100, +S.pct || 0) : 0, off = Math.round(list * pct / 100), vLine = '';
-  if (vk === 'cks' && row) { const cp = +((/giảm\s+(\d+)%/i.exec(row.promo || '') || [])[1] || 0); off = Math.round(ckP * cp / 100); vLine = off ? `Tặng Voucher giảm ${money(off)}đ` : ''; }
-  else if (vk === 'gtgt') { const g = parts.find(p => p.k === 'gtgt'), fd = g ? thr(cfg.feeDisc, S.y) : 0; off = Math.round(fee * fd / 100); vLine = off ? `Tặng Voucher giảm ${money(off)}đ` : ''; }
-  else if (vk === 'mtt') { const t = parts.find(p => p.k === 'mtt'), u = cfg.subs.find(x => x.key === 'mtt'), qp = t ? thr(u.qtyDisc, t.cb.qty) : 0, base = t ? t.cb.cost + (parts.length === 1 ? fee : 0) : 0; off = Math.round(base * qp / 100); vLine = off ? `Tặng Voucher giảm ${money(off)}đ` : ''; }
-  else if (vk === 'none') { off = 0; }
+  const polMon = row ? +((/Tặng\s+(\d+)\s*tháng/i.exec(row.promo || '') || [])[1] || 0) : 0, mon = (S.vk || (S.seg === 'old' ? 'best' : 'dn')) !== 'dn' ? ((S.vc || 'pol') === 'pol' ? polMon : 0) : !S.gift ? 0 : S.mon === 'pol' ? polMon : num(S.mon);
+  const ckP = row ? row.price : 0, list = inv + fee + ckP, vk0 = S.vk || (S.seg === 'old' ? 'best' : 'dn'), g = parts.find(p => p.k === 'gtgt'), t = parts.find(p => p.k === 'mtt');
+  // voucher combo (chị chốt 25/12): mặc định Mã DN mới 40% cả combo, không cộng voucher khác. Hoặc: 1 voucher phần mein (tính trên tiền mein, không gồm CKS) + voucher CKS theo chính sách CKS + tặng số theo chính sách
+  const mOf = k => { const fp = /^f(\d+)$/.exec(k);
+    if (fp) return Math.round(fee * +fp[1] / 100);
+    if (k === 'inv20' && g && g.cb.qty >= 20000) return Math.round(g.cb.cost * 20 / 100);
+    if (k === 'alt25' && g && g.cb.qty >= 10000) return Math.round((g.cb.cost + fee) * 25 / 100);
+    if (k === 'mtt' && t) { const u = cfg.subs.find(x => x.key === 'mtt'); return Math.round((t.cb.cost + (g ? 0 : fee)) * thr(u.qtyDisc, t.cb.qty) / 100); } return 0; };
+  // DN cũ (chị 25/12): mặc định tự chọn voucher phần mein giảm nhiều tiền nhất theo chính sách (phí duy trì theo số năm, 20% gói GTGT từ 20k, 25% tổng đơn GTGT từ 10k, MTT theo mốc); tặng số cộng thêm nên không đưa vào so sánh
+  let vk = vk0; if (vk === 'best') { const fd = thr(cfg.feeDisc, S.y); vk = ['f' + fd, 'inv20', 'alt25', 'mtt'].filter(k => k !== 'f0').reduce((b, k) => mOf(k) > mOf(b) ? k : b, 'none'); }
+  let pct = vk === 'dn' ? Math.min(100, +S.pct || 0) : 0, off = Math.round(list * pct / 100), mOff = 0, cOff = 0, gq = 0, cp = 0;
+  if (vk !== 'dn') { mOff = mOf(vk);
+    if (row && (S.vc || 'pol') === 'pol') { cp = +((/giảm\s+(\d+)%/i.exec(row.promo || '') || [])[1] || 0); cOff = Math.round(ckP * cp / 100); }
+    if (g && (S.vg == null || +S.vg) && g.cb.qty >= 300 && g.cb.qty <= 10000) gq = g.cb.qty;
+    off = mOff + cOff; }
+  const vLine = [mOff ? `Tặng Voucher giảm ${money(mOff)}đ hóa đơn` : '', cOff ? `Tặng Voucher giảm ${money(cOff)}đ chữ ký số` : '', gq ? `Tặng ${money(gq)} hóa đơn GTGT` : ''].filter(Boolean).join('\n');
   const total = list - off;
   const name = 'Combo ' + [parts.map(p => money(p.cb.qty) + ' ' + p.sn).join(' + ') + ' ' + S.y + ' năm', row ? 'Chữ ký số ' + ckN + ' ' + S.cy + ' năm' : ''].filter(Boolean).join(' + ');
-  const desc = [...parts.map(p => `${p.sn}: ${money(p.cb.qty)} hóa đơn – ${money(p.cb.cost)}đ`), fee ? `Phí duy trì phần mềm hóa đơn ${S.y} năm (tính 1 lần) – ${money(fee)}đ` : '', row ? `Chữ ký số ${ckN} ${S.cy} năm – ${money(ckP)}đ` : '', row ? `Thời gian sử dụng chữ ký số: ${durTxt(+S.cy * 12 + mon)}` : ''].filter(Boolean).join('\n');
+  const desc = [...parts.map(p => `${p.sn}: ${money(p.cb.qty)} hóa đơn${gq && p.k === 'gtgt' ? ' + tặng ' + money(gq) : ''} – ${money(p.cb.cost)}đ`), fee ? `Phí duy trì phần mềm hóa đơn ${S.y} năm (tính 1 lần) – ${money(fee)}đ` : '', row ? `Chữ ký số ${ckN} ${S.cy} năm – ${money(ckP)}đ` : '', row ? `Thời gian sử dụng chữ ký số: ${durTxt(+S.cy * 12 + mon)}` : ''].filter(Boolean).join('\n');
   const promo = [pct ? `Tặng Voucher giảm ${pct}% tổng đơn${pct === 40 ? ' (Mã DN mới thành lập)' : ''}` : vLine, row && mon ? `Tặng ${mon} tháng sử dụng chữ ký số miễn phí` : ''].filter(Boolean).join('\n');
-  return { parts, inv, fee, ckP, ckN, polMon, mon, list, pct, off, vk, total, name, desc, promo, row }; }
+  return { parts, inv, fee, ckP, ckN, polMon, mon, list, pct, off, mOff, cOff, gq, vk, vk0, total, name, desc, promo, row }; }
 // các gói combo đang chọn: 1 loại HĐ -> mỗi ô tích là 1 phương án; nhiều loại -> mỗi loại 1 gói, gộp thành 1 combo
 // loại HĐ trong combo = loại đã tích gói, cộng loại đang mở (tab, chị yêu cầu 23/12)
 var cdnOnTypes = S => CDN_T.map(t => t[0]).filter(k => S.t[k] && S.t[k].on && (S.pk[k] || []).length);
@@ -3123,20 +3131,28 @@ function renderCdn() { const S = cdnState(), cfg = catalog.calc.find(c => c.id =
     let t = '', dr = '';
     if (draft.length) dr += `<div class="cdnDraft"><b>Đang ghép:</b> ${draft.map(r => `<div class="cdnN">${esc(cdnFmt(r.custom.name))}</div><b>${money(r.custom.total)}đ</b>`).join('<br>')}<br><button type="button" class="pri" data-cdk="keep" style="margin-top:6px">📌 Giữ combo này, ghép thêm combo khác</button><div class="hint">Giữ xong thì đổi gói, số năm hoặc chữ ký số để ra combo tiếp theo.</div></div>`;
     else if (kept.length && S.ck && cdnOnTypes(S).length) dr += `<div class="cdnDraft"><span class="hint">Combo đang chọn đã có trong danh sách giữ bên dưới. Đổi gói, số năm hoặc chữ ký số để ghép combo khác.</span></div>`;
-    if (kept.length) t += `<div class="cdnKept"><b>Combo trên báo giá (${kept.length})</b>${kept.map((r, i) => `<div class="ck1"><span>${i + 1}. ${esc(String(r.custom.name).replace(/^Combo /, ''))} – <b class="red">${money(r.custom.total)}đ</b></span><select data-cdv="${i}" title="Voucher của combo này" style="max-width:190px;font-size:12.5px;padding:3px 6px">${CDN_V.filter(v => cdnVok(r, v[0])).map(v => `<option value="${v[0]}" ${(r.cdnV || 'dn') === v[0] ? 'selected' : ''}>${v[1]}</option>`).join('')}</select><span class="ckb"><button type="button" class="ic" data-cdm="${i}" data-d="-1" title="Lên" ${i ? '' : 'disabled'}>▲</button><button type="button" class="ic" data-cdm="${i}" data-d="1" title="Xuống" ${i < kept.length - 1 ? '' : 'disabled'}>▼</button><button type="button" class="ic" data-cdd="${i}" title="Xóa">✕</button></span></div>`).join('')}</div>`;
+    if (kept.length) t += `<div class="cdnKept"><b>Combo trên báo giá (${kept.length})</b>${kept.map((r, i) => `<div class="ck1"><span>${i + 1}. ${esc(String(r.custom.name).replace(/^Combo /, ''))} – <b class="red">${money(r.custom.total)}đ</b></span><span class="ckb"><button type="button" class="ic" data-cdm="${i}" data-d="-1" title="Lên" ${i ? '' : 'disabled'}>▲</button><button type="button" class="ic" data-cdm="${i}" data-d="1" title="Xuống" ${i < kept.length - 1 ? '' : 'disabled'}>▼</button><button type="button" class="ic" data-cdd="${i}" title="Xóa">✕</button></span></div>${(() => { const V = cdnVOpts(r), vk = cdnVMap(r.cdnV || 'dn'), ss = 'font-size:12.5px;padding:3px 6px;max-width:100%';
+      return `<div class="ckv" style="display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:0 0 4px 14px;font-size:12.5px"><label>HĐ: <select data-cdv="${i}" style="${ss}">${V.o.map(v => `<option value="${v[0]}" ${vk === v[0] ? 'selected' : ''}>${v[1]}${v[0] === 'best' && r.cdnBest ? ': ' + (CDN_VN[r.cdnBest] || '') : ''}</option>`).join('')}</select></label>`
+        + (vk === 'dn' ? '' : `<label>CKS: <select data-cdc="${i}" style="${ss}"><option value="pol" ${(r.cdnC || 'pol') === 'pol' ? 'selected' : ''}>Theo chính sách chữ ký số</option><option value="none" ${r.cdnC === 'none' ? 'selected' : ''}>Không giảm</option></select></label>` + (V.gOk ? `<label class="chk" style="margin:0"><input type="checkbox" data-cdg="${i}" ${r.cdnG == null || +r.cdnG ? 'checked' : ''}> Tặng số (mua 1 tặng 1)</label>` : '')) + '</div>'; })()}`).join('')}</div>`;
     const man = S.mode === 'man';
-    h = `<div class="seg cdnMode" style="margin-bottom:8px"><button type="button" data-cmode="pre" class="${man ? '' : 'on'}">📦 Gói có sẵn</button><button type="button" data-cmode="man" class="${man ? 'on' : ''}">🛠 Tự ghép combo</button></div><label class="chk" style="margin:0 0 8px"><input type="checkbox" data-cg="1" ${S.gift ? 'checked' : ''}> Tặng thêm thời gian chữ ký số theo chính sách <small class="hint">(mặc định không tặng vì combo đã giảm 40%)</small></label>` + (man ? '' : cdnPresetHtml(S)) + t + (man ? h + dr : ''); }
+    const old = S.seg === 'old'; h = `<div class="seg cdnSeg" style="margin-bottom:8px"><button type="button" data-cseg="new" class="${old ? '' : 'on'}">DN áp 40%</button><button type="button" data-cseg="old" class="${old ? 'on' : ''}">DN thường</button></div><p class="hint" style="margin:0 0 8px">${old ? 'DN thường: mỗi combo tự chọn voucher hóa đơn lợi nhất cho KH + voucher chữ ký số theo chính sách CKS; đổi được ở danh sách "Combo trên báo giá".' : 'DN áp 40%: giảm 40% cả combo, không cộng voucher khác.'}</p><div class="seg cdnMode" style="margin-bottom:8px"><button type="button" data-cmode="pre" class="${man ? '' : 'on'}">📦 Gói có sẵn</button><button type="button" data-cmode="man" class="${man ? 'on' : ''}">🛠 Tự ghép combo</button></div><label class="chk" style="margin:0 0 8px"><input type="checkbox" data-cold="1" ${S.old ? 'checked' : ''}> KH cũ: không tính phí duy trì</label><label class="chk" style="margin:0 0 8px" ${old ? 'hidden' : ''}><input type="checkbox" data-cg="1" ${S.gift ? 'checked' : ''}> Tặng thêm thời gian chữ ký số theo chính sách <small class="hint">(mặc định không tặng vì combo đã giảm 40%)</small></label>` + (man ? '' : cdnPresetHtml(S)) + t + (man ? h + dr : ''); }
   $('cdnBox').innerHTML = h; }
 // gói combo DN có sẵn (chị yêu cầu 24/12): 300…5.000 mein thường, hoặc mein thường + MTT cùng số lượng; CKS combo/token/từ xa; 3 hoặc 5 năm (HĐ và CKS cùng số năm). Thu gọn, chọn loại CKS + năm mới bung.
-var CDN_V = [['dn', 'Mã DN mới: giảm 40% tổng đơn'], ['cks', 'Theo chính sách chữ ký số'], ['gtgt', 'Theo chính sách mein thường'], ['mtt', 'Theo chính sách mein máy tính tiền'], ['none', 'Không giảm']];
-var cdnVok = (r, v) => { const nm = String((r.custom || {}).name || ''); return v === 'gtgt' ? /HĐ GTGT/.test(nm) : v === 'mtt' ? /máy tính tiền/.test(nm) : true; };
-function cdnRecalc(S, r) { let c = null; const vk = r.cdnV || 'dn';
-  if (r.cdnP) { const [, ck, y, g, n] = r.cdnP.split(':'); c = cdnPCalc(S, ck, +y, g, +n, vk); }
-  else if (r.cdnS) c = cdnCalc({ ...S, ...r.cdnS, gift: S.gift, vk }, r.cdnS.m);
-  if (c && !c.err) r.custom = { ...r.custom, name: c.name, price: c.list, promo: c.promo, total: c.total, desc: c.desc }; return c; }
+function cdnVOpts(r) { const cfg = catalog.calc.find(c => c.id === 'dau_ra'), m = r.cdnS ? r.cdnS.m : (() => { if (!r.cdnP) return {}; const [, , , g, n] = r.cdnP.split(':'); return { ...(g !== 't' ? { gtgt: +n } : {}), ...(g !== 'g' ? { mtt: +n } : {}) }; })(), S = cdnState(), y = r.cdnS ? r.cdnS.y : +(r.cdnP || '').split(':')[2], o = [['best', 'Lợi nhất cho KH (tự chọn)'], ['dn', 'Mã DN mới: giảm 40% cả combo']];
+  if (!S.old) { const fd = thr(cfg.feeDisc, y); [10, 20, 30].forEach(p => o.push(['f' + p, `Giảm ${p}% phí duy trì${p === fd ? ' (theo chính sách)' : ''}`])); }
+  if (m.gtgt >= 20000) o.push(['inv20', 'Giảm 20% gói HĐ GTGT (từ 20.000 số)']);
+  if (m.gtgt >= 10000) o.push(['alt25', 'Giảm 25% tổng đơn HĐ GTGT (từ 10.000 số)']);
+  if (m.mtt) { const u = cfg.subs.find(x => x.key === 'mtt'); o.push(['mtt', `Giảm ${thr(u.qtyDisc, m.mtt)}% tổng đơn HĐ MTT (theo mốc)`]); }
+  o.push(['none', 'Không giảm phần hóa đơn']); return { o, gOk: m.gtgt >= 300 && m.gtgt <= 10000 }; }
+var cdnVMap = v => ({ gtgt: 'f30', cks: 'none' })[v] || v;
+var CDN_VN = { f10: 'giảm 10% phí duy trì', f20: 'giảm 20% phí duy trì', f30: 'giảm 30% phí duy trì', inv20: 'giảm 20% gói GTGT', alt25: 'giảm 25% tổng đơn GTGT', mtt: 'giảm tổng đơn MTT theo mốc', none: 'không có mức giảm' };
+function cdnRecalc(S, r) { let c = null; r.cdnV = cdnVMap(r.cdnV || 'dn'); const vk = r.cdnV, X = { vk, vc: r.cdnC || 'pol', vg: r.cdnG == null ? 1 : r.cdnG };
+  if (r.cdnP) { const [, ck, y, g, n] = r.cdnP.split(':'); c = cdnCalc({ ...S, ck, y: +y, cy: +y, mon: 'pol', ...X }, g === 'g' ? { gtgt: +n } : g === 'm' ? { gtgt: +n, mtt: +n } : { mtt: +n }); }
+  else if (r.cdnS) c = cdnCalc({ ...S, ...r.cdnS, gift: S.gift, old: S.old, ...X }, r.cdnS.m);
+  if (c && !c.err) { r.custom = { ...r.custom, name: c.name, price: c.list, promo: c.promo, total: c.total, desc: c.desc }; r.cdnBest = vk === 'best' ? c.vk : ''; } return c; }
 var CDN_PN = [300, 500, 1000, 2000, 3000, 5000], CDN_PG = [['g', 'Mein thường'], ['t', 'Mein máy tính tiền'], ['m', 'Mein thường + máy tính tiền']];
 var cdnPKey = (ck, y, g, n) => ['p', ck, y, g, n].join(':');
-function cdnPCalc(S, ck, y, g, n, vk) { return cdnCalc({ ...S, ck, y, cy: y, mon: 'pol', vk: vk || 'dn' }, g === 'm' ? { gtgt: n, mtt: n } : g === 't' ? { mtt: n } : { gtgt: n }); }
+function cdnPCalc(S, ck, y, g, n, vk) { return cdnCalc({ ...S, ck, y, cy: y, mon: 'pol', vk: vk || (S.seg === 'old' ? 'best' : 'dn') }, g === 'm' ? { gtgt: n, mtt: n } : g === 't' ? { mtt: n } : { gtgt: n }); }
 function cdnPresetHtml(S) { const P = S.ps || {}, q = Q.secs.find(x => x.id === 'combo_dn'), have = new Set((q ? q.rows : []).map(r => r.cdnP).filter(Boolean));
   const cnt = [...have].length;
   let h = `<div class="cdnPre"><div class="hint">Chọn loại hóa đơn, chữ ký số, số năm rồi tích gói. Mỗi gói tích là 1 dòng trên báo giá.</div>
@@ -3150,10 +3166,10 @@ function cdnPresetHtml(S) { const P = S.ps || {}, q = Q.secs.find(x => x.id === 
   return h + '</div>'; }
 function cdnPToggle(S, k, on) { const q = Q.secs.find(x => x.id === 'combo_dn'); if (!q) return; q.rows = q.rows.filter(r => r.cdnP !== k); if (!on) return;
   const [, ck, y, g, n] = k.split(':'), c = cdnPCalc(S, ck, +y, g, +n); if (c.err) return toast(c.err);
-  q.rows.push({ ...newQR('cdnp_' + k.replace(/:/g, '_')), cdnK: 1, cdnP: k, custom: { name: c.name, sub: '', price: c.list, promo: c.promo, total: c.total, desc: c.desc, best: false }, gift: '' }); }
+  q.rows.push({ ...newQR('cdnp_' + k.replace(/:/g, '_')), cdnK: 1, cdnP: k, cdnV: S.seg === 'old' ? 'best' : 'dn', cdnBest: S.seg === 'old' ? c.vk : '', custom: { name: c.name, sub: '', price: c.list, promo: c.promo, total: c.total, desc: c.desc, best: false }, gift: '' }); }
 var cdnChange = () => { cdnSync(); save(); refresh(); };
 $('cdnBox').addEventListener('change', e => { const S = cdnState(), a = e.target.dataset.cd, k = e.target.dataset.cp;
-  if (e.target.dataset.cdv != null) { const q = Q.secs.find(x => x.id === 'combo_dn'), r = q && q.rows.filter(x => x.cdnK)[+e.target.dataset.cdv]; if (r) { r.cdnV = e.target.value; const c = cdnRecalc(S, r); if (c && !c.err && !c.off && r.cdnV !== 'none') toast('Chính sách này không có mức giảm cho combo này'); } return cdnChange(); }
+  { const d = e.target.dataset, ix = d.cdv ?? d.cdc ?? d.cdg; if (ix != null) { const q = Q.secs.find(x => x.id === 'combo_dn'), r = q && q.rows.filter(x => x.cdnK)[+ix]; if (r) { if (d.cdv != null) r.cdnV = e.target.value; else if (d.cdc != null) r.cdnC = e.target.value; else r.cdnG = e.target.checked ? 1 : 0; cdnRecalc(S, r); } return cdnChange(); } }
   if (e.target.dataset.pcb) { cdnPToggle(S, e.target.dataset.pcb, e.target.checked); return cdnChange(); }
   if (k) { const n = +e.target.value, multi = cdnOnTypes(S).some(x => x !== k); if (multi && e.target.checked) cdnOnTypes(S).forEach(x => { if (x !== k) S.pk[x] = (S.pk[x] || []).slice(0, 1); }); S.t[k] = S.t[k] || {}; S.t[k].on = true; let pk = S.pk[k] || []; pk = e.target.checked ? (multi ? [n] : [...new Set([...pk, n])]) : pk.filter(x => x !== n); S.pk[k] = pk; return cdnChange(); }
   if (!a) return; if (a === 'y') S.y = +e.target.value; else if (a === 'cy') S.cy = +e.target.value; else if (a === 'mon') S.mon = e.target.value === 'pol' ? 'pol' : +e.target.value; else if (a === 'pct') S.pct = Math.min(100, parseFloat(String(e.target.value).replace(',', '.')) || 0); else return;
@@ -3161,11 +3177,13 @@ $('cdnBox').addEventListener('change', e => { const S = cdnState(), a = e.target
 $('cdnBox').addEventListener('click', e => { const S = cdnState();
   { const q = Q.secs.find(x => x.id === 'combo_dn'); const kb = e.target.closest('[data-cdk],[data-cdm],[data-cdd]');
     const cm = e.target.closest('[data-cmode]'); if (cm) { S.mode = cm.dataset.cmode; return cdnChange(); }
+    const sg = e.target.closest('[data-cseg]'); if (sg) { S.seg = sg.dataset.cseg; save(); renderCdn(); return; }
+    const co = e.target.closest('[data-cold]'); if (co) { S.old = co.checked ? 1 : 0; if (q) q.rows.forEach(r => { if (!r.auto) cdnRecalc(S, r); }); toast(S.old ? 'KH cũ: đã bỏ phí duy trì ở các combo' : 'Đã tính lại phí duy trì ở các combo'); return cdnChange(); }
     const cg = e.target.closest('[data-cg]'); if (cg) { S.gift = cg.type === 'checkbox' ? (cg.checked ? 1 : 0) : +cg.dataset.cg; if (q) q.rows.forEach(r => { if (!r.auto) cdnRecalc(S, r); });
       toast(S.gift ? 'Đã bật tặng thời gian chữ ký số cho các combo' : 'Đã bỏ tặng thời gian chữ ký số ở các combo'); return cdnChange(); }
     const pb = e.target.closest('[data-pck],[data-py],[data-pg]'); if (pb) { S.ps = S.ps || {}; if (pb.dataset.pg) S.ps.g = S.ps.g === pb.dataset.pg ? '' : pb.dataset.pg; else if (pb.dataset.pck) { S.ps.ck = S.ps.ck === pb.dataset.pck ? '' : pb.dataset.pck; if (!S.ps.ck) S.ps.y = 0; } else S.ps.y = +S.ps.y === +pb.dataset.py ? 0 : +pb.dataset.py; save(); renderCdn(); return; }
     if (kb && q) { const kept = q.rows.filter(r => r.cdnK);
-      if (kb.dataset.cdk) { let n = 0; q.rows.forEach(r => { if (r.auto) { delete r.auto; r.cdnK = 1; r.id = 'cdnk_' + Date.now().toString(36) + (n++); } }); if (n) toast('Đã giữ ' + n + ' combo. Đổi gói để ghép combo tiếp theo.'); }
+      if (kb.dataset.cdk) { let n = 0; q.rows.forEach(r => { if (r.auto) { delete r.auto; r.cdnK = 1; r.cdnV = cdnState().seg === 'old' ? 'best' : 'dn'; cdnRecalc(cdnState(), r); r.id = 'cdnk_' + Date.now().toString(36) + (n++); } }); if (n) toast('Đã giữ ' + n + ' combo. Đổi gói để ghép combo tiếp theo.'); }
       else if (kb.dataset.cdd != null) { const r = kept[+kb.dataset.cdd]; q.rows = q.rows.filter(x => x !== r); }
       else { const i = +kb.dataset.cdm, j = i + +kb.dataset.d, a = kept[i], b = kept[j]; if (a && b) { const ia = q.rows.indexOf(a), ib = q.rows.indexOf(b); q.rows[ia] = b; q.rows[ib] = a; q.manual = true; } }
       return cdnChange(); } }
