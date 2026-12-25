@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="90">
+<meta charset="utf-8"><meta name="app-ver" content="91">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -189,7 +189,7 @@ main{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;pad
 .sub.on{border-color:var(--blue);background:#f5f9ff}
 .sub .chk{margin:0;font-weight:700}
 .sub input.sq{margin-top:5px}
-.sub small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.sub small{display:block;color:#1f2d3d;font-size:13.5px;font-weight:700;margin-top:4px}.sub small b{color:#d32f2f;font-size:14.5px}
 .calc-out .warn{color:#b45309;font-size:12.5px}
 .actions{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding-top:10px}
 .actions .card{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -356,12 +356,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v90 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v91 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v90 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v91 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v90</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v91</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -2116,7 +2116,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 90;
+var APPV = 91;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); } catch (e) {}
@@ -2599,7 +2599,7 @@ function calcMulti(cfg, y, noFee, disc) {
   $('cSubs').querySelectorAll('.sub').forEach(d => { const u = cfg.subs[+d.dataset.k], on = d.querySelector('[data-u=on]').checked, inp = d.querySelector('[data-u=n]'), o = d.querySelector('[data-u=o]'), od = $('cSubOff').querySelector(`.subo[data-k="${d.dataset.k}"]`), vs = od.querySelector('[data-u=v]');
     const nmI = d.querySelector('[data-u=nm]'); d.classList.toggle('on', on); inp.hidden = !on; od.hidden = !on; if (nmI) nmI.hidden = !on; o.textContent = ''; if (vs) vs.hidden = true;
     if (!on) return; const n = num(inp.value), cb = combo(u.tiers, n); if (!cb) { o.textContent = 'Nhập số lượng'; return; }
-    o.textContent = cb.parts.map(p => (p.x > 1 ? p.x + ' × ' : '') + u.tierName + '-' + money(p.size)).join(' + ') + ' = ' + money(cb.cost) + (cb.qty > n ? ' (ghép được ' + money(cb.qty) + ')' : '');
+    o.innerHTML = esc(cb.parts.map(p => (p.x > 1 ? p.x + ' × ' : '') + u.tierName + '-' + money(p.size)).join(' + ')) + ' = <b>' + money(cb.cost) + 'đ</b>' + (cb.qty > n ? ' (ghép được ' + money(cb.qty) + ')' : '');
     if (nmI) nmI.placeholder = String(u.name).replaceAll('{n}', money(cb.qty)).replaceAll('{y}', y) + ' (sửa được)';
     items.push({ u, n, qty: cb.qty, cost: cb.cost, parts: cb.parts, d, od, vs, nm: nmI ? nmI.value.trim() : '' }); });
   if (!items.length) { calcRes = null; $('cOut').innerHTML = '<span class="hint">Tích loại hóa đơn khách mua và nhập số lượng.</span>'; if (!cPriceManual) $('cPrice').value = ''; return; }
