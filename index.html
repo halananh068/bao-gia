@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="83">
+<meta charset="utf-8"><meta name="app-ver" content="84">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -352,12 +352,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v83 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v84 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v83 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v84 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v83</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v84</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -1395,7 +1395,7 @@ var DAU_RA = { id: 'dau_ra', sec: 'hd_gtgt', chip: 'Đầu ra (meInvoice)', titl
     quick: MTT_Q, feeRule: 'none', gift: '', invDisc: '', qtyDisc: '0:10, 10000:20, 100000:30', fixDisc: '10, 20, 30',
     name: 'Gói {n} hóa đơn khởi tạo từ máy tính tiền trong {y} năm', desc: 'Hóa đơn điện tử khởi tạo từ máy tính tiền – số lượng {n} hóa đơn' },
   { key: 'xd', label: 'HĐ xăng dầu (xuất theo từng lần bán)', sec: 'hd_xd', tierName: 'MEIXD', tiers: [[50000,3750000],[100000,6500000],[300000,16500000],[500000,22500000],[1000000,43000000],[3000000,120000000]],
-    quick: '50000, 100000, 300000, 500000, 1000000, 3000000', feeRule: 'no', gift: '', invDisc: '', qtyDisc: '300000:15, 1000000:20',
+    quick: '50000, 100000, 300000, 500000, 1000000, 3000000', feeRule: 'no', gift: '', invDisc: '', qtyDisc: '300000:15, 1000000:20', fixDisc: '15, 20',
     name: 'Gói {n} hóa đơn xăng dầu trong {y} năm', desc: 'Hóa đơn điện tử xăng dầu – số lượng {n} hóa đơn' }] };
 var WESIGN = { id: 'wesign_calc', sec: 'wesign', chip: 'WeSign', title: 'AMIS WeSign (tài liệu thường, hợp đồng lao động)', unit: 'tài liệu', yearly: 1000000,
   disc: '1:0, 2:15', codes: 'Mã hội thảo: 20', orderDisc: true, extras: ['wesign_cks', 'wesign_addon'], noFeeLabel: 'KH đã đóng phí duy trì (không tính phí năm)',
@@ -1496,6 +1496,8 @@ function fixCatalog() {
     const dv = catalog.calc.find(x => x.id === 'dau_vao'); if (dv) dv.quick = [...new Set([...String(dv.quick || '').split(/[,;\s]+/).map(x => +x.replace(/\./g, '')).filter(x => x > 0), 6000, 7000, 8000, 9000, 15000, 25000, 30000, 35000, 40000, 60000, 70000, 80000, 90000])].sort((a, b) => a - b).join(', ');
     const bh = catalog.sections.find(x => x.id === 'bankhub'); if (bh) { bh.notes = BH_NOTE; bh.noDesc = true; bh.rows.forEach(r => { if (/^Gói BankHub BH 500 trong 5 năm$/.test(r.name)) r.name = 'Gói MISA BankHub 2.500 giao dịch trong 5 năm'; r.desc = ''; }); }
     catalog.v25 = true; }
+  if (!catalog.v27) { // 25/12 chị: mua nhiều loại mein, xăng dầu cũng chọn được mức voucher theo chính sách (15%, 20% tổng đơn)
+    const c = catalog.calc.find(x => x.id === 'dau_ra'), x = c && (c.subs || []).find(u => u.key === 'xd'); if (x && !x.fixDisc) x.fixDisc = '15, 20'; catalog.v27 = true; }
   if (!catalog.v26) { // 24/12 chị: WeSign thêm gói nổi 2.000–9.000 (ghép gói có sẵn) cho tài liệu thường và HĐLĐ
     const ws = catalog.calc.find(x => x.id === 'wesign_calc'); if (ws && ws.subs) ws.subs.forEach(u => { if (u.key === 'tl' || u.key === 'hdld') u.quick = [...new Set([...String(u.quick || '').split(/[,;\s]+/).map(x => +x.replace(/\./g, '')).filter(x => x > 0), 2000, 3000, 4000, 6000, 7000, 8000, 9000])].sort((a, b) => a - b).join(', '); });
     catalog.v26 = true; }
@@ -2088,7 +2090,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 83;
+var APPV = 84;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); } catch (e) {}
@@ -2287,7 +2289,7 @@ function quickSub(cfg, u, qty, y, noFee, o) { // one output-invoice package boug
     if (qp) { const q = Math.round(base * qp / 100); A('qty', `Tổng đơn: giảm ${qp}% theo số lượng (−${money(q)})`, q, `Tặng Voucher giảm ${qp}% tổng đơn`); }
     if (ap) { const q = Math.round(base * ap / 100); A('alt', `Tổng đơn: giảm ${ap}% (mein thường từ ${money(+String(u.altDisc).split(':')[0])} số), không tặng số (−${money(q)})`, q, `Tặng Voucher giảm ${ap}% tổng đơn`); }
     const F = fee, fl = F ? '' : ' (phí đã tính ở gói khác / miễn phí)';
-    if (u.feeRule !== 'none') { [30, 10].forEach(p => { const f = Math.round(F * p / 100); A('f' + p, `Phí duy trì: giảm ${p}%${F ? ` (−${money(f)})` : fl}`, f, f ? `Tặng Voucher giảm ${money(f)}đ (${p}% phí duy trì)` : ''); });
+    if (u.feeRule !== 'none' && F) { [30, 20, 10].forEach(p => { const f = Math.round(F * p / 100); A('f' + p, `Phí duy trì: giảm ${p}%${F ? ` (−${money(f)})` : fl}`, f, f ? `Tặng Voucher giảm ${money(f)}đ (${p}% phí duy trì)` : ''); });
     const fpP = Math.min(100, num(o.pct)), fpV = Math.round(F * fpP / 100); A('fp', 'Phí duy trì: tự điền %…', fpV, fpV ? `Tặng Voucher giảm ${money(fpV)}đ (${fpP}% phí duy trì)` : '');
     const faV = Math.min(num(o.amt), F); A('famt', 'Phí duy trì: tự điền số tiền…', faV, faV ? `Tặng Voucher giảm ${money(faV)}đ phí duy trì` : ''); }
     codesOf(cfg).forEach((c, i) => { const q = Math.round(base * c[1] / 100); A('code' + i, `Tổng đơn: ${c[0]} giảm ${c[1]}%, không tặng số (−${money(q)})`, q, `Tặng Voucher giảm ${c[1]}% tổng đơn (${c[0]})`); });
@@ -3086,11 +3088,11 @@ function cdnCalc(S, map) { const cfg = catalog.calc.find(c => c.id === 'dau_ra')
     if (fp) return Math.round(fee * +fp[1] / 100);
     if (k === 'inv20' && g && g.cb.qty >= 20000) return Math.round(g.cb.cost * 20 / 100);
     if (k === 'alt25' && g && g.cb.qty >= 10000) return Math.round((g.cb.cost + fee) * 25 / 100);
-    if (k === 'mtt' && t) { const u = cfg.subs.find(x => x.key === 'mtt'); return Math.round((t.cb.cost + (g ? 0 : fee)) * thr(u.qtyDisc, t.cb.qty) / 100); } return 0; };
+    const tm = /^(mtt|xd)(\d*)$/.exec(k); if (tm) { const p = parts.find(x => x.k === tm[1]); if (!p) return 0; const u = cfg.subs.find(x => x.key === tm[1]), pc = tm[2] ? +tm[2] : thr(u.qtyDisc, p.cb.qty); return Math.round((p.cb.cost + (parts[0].k === tm[1] ? fee : 0)) * pc / 100); } return 0; };
   // DN cũ (chị 25/12): mặc định tự chọn voucher phần mein giảm nhiều tiền nhất theo chính sách (phí duy trì theo số năm, 20% gói GTGT từ 20k, 25% tổng đơn GTGT từ 10k, MTT theo mốc); tặng số cộng thêm nên không đưa vào so sánh
   const gOk = g && (S.vg == null || +S.vg) && g.cb.qty >= 300 && g.cb.qty <= 10000;
   // chị 25/12: GTGT 10.000 số chỉ được 1 trong 2: giảm 25% tổng đơn HOẶC tặng số; tự chọn lợi nhất thì giữ tặng số (bỏ 25%)
-  let vk = vk0; if (vk === 'best') { const fd = thr(cfg.feeDisc, S.y); vk = ['f' + fd, 'inv20', 'alt25', 'mtt'].filter(k => k !== 'f0' && !(k === 'alt25' && gOk)).reduce((b, k) => mOf(k) > mOf(b) ? k : b, 'none'); }
+  let vk = vk0; if (vk === 'best') { const fd = thr(cfg.feeDisc, S.y); vk = ['f' + fd, 'inv20', 'alt25', 'mtt', 'xd'].filter(k => k !== 'f0' && !(k === 'alt25' && gOk)).reduce((b, k) => mOf(k) > mOf(b) ? k : b, 'none'); }
   let pct = vk === 'dn' ? Math.min(100, +S.pct || 0) : 0, off = Math.round(list * pct / 100), mOff = 0, cOff = 0, gq = 0, cp = 0;
   if (vk !== 'dn') { mOff = mOf(vk);
     if (row && (S.vc || 'pol') === 'pol') { cp = +((/giảm\s+(\d+)%/i.exec(row.promo || '') || [])[1] || 0); cOff = Math.round(ckP * cp / 100); }
@@ -3148,10 +3150,10 @@ function cdnVOpts(r) { const cfg = catalog.calc.find(c => c.id === 'dau_ra'), m 
   if (!S.old) { const fd = thr(cfg.feeDisc, y); [10, 20, 30].forEach(p => o.push(['f' + p, `Giảm ${p}% phí duy trì${p === fd ? ' (theo chính sách)' : ''}`])); }
   if (m.gtgt >= 20000) o.push(['inv20', 'Giảm 20% gói HĐ GTGT (từ 20.000 số)']);
   if (m.gtgt >= 10000) o.push(['alt25', 'Giảm 25% tổng đơn HĐ GTGT (từ 10.000 số)']);
-  if (m.mtt) { const u = cfg.subs.find(x => x.key === 'mtt'); o.push(['mtt', `Giảm ${thr(u.qtyDisc, m.mtt)}% tổng đơn HĐ MTT (theo mốc)`]); }
+  [['mtt', 'HĐ MTT'], ['xd', 'HĐ xăng dầu']].forEach(([k, nm]) => { if (!m[k]) return; const u = cfg.subs.find(x => x.key === k), qp = thr(u.qtyDisc, m[k]); if (qp) o.push([k, `Giảm ${qp}% tổng đơn ${nm} (theo mốc)`]); fixOf(u).filter(p => p !== qp).forEach(p => o.push([k + p, `Giảm ${p}% tổng đơn ${nm}`])); });
   o.push(['none', 'Không giảm phần hóa đơn']); return { o, gOk: m.gtgt >= 300 && m.gtgt <= 10000 }; }
 var cdnVMap = v => ({ gtgt: 'f30', cks: 'none' })[v] || v;
-var CDN_VN = { f10: 'giảm 10% phí duy trì', f20: 'giảm 20% phí duy trì', f30: 'giảm 30% phí duy trì', inv20: 'giảm 20% gói GTGT', alt25: 'giảm 25% tổng đơn GTGT', mtt: 'giảm tổng đơn MTT theo mốc', none: 'không có mức giảm' };
+var CDN_VN = { f10: 'giảm 10% phí duy trì', f20: 'giảm 20% phí duy trì', f30: 'giảm 30% phí duy trì', inv20: 'giảm 20% gói GTGT', alt25: 'giảm 25% tổng đơn GTGT', mtt: 'giảm tổng đơn MTT theo mốc', xd: 'giảm tổng đơn xăng dầu theo mốc', none: 'không có mức giảm' };
 function cdnRecalc(S, r) { let c = null; r.cdnV = cdnVMap(r.cdnV || 'dn'); const vk = r.cdnV, X = { vk, vc: r.cdnC || 'pol', vg: r.cdnG == null ? 1 : r.cdnG };
   if (r.cdnP) { const [, ck, y, g, n] = r.cdnP.split(':'); c = cdnCalc({ ...S, ck, y: +y, cy: +y, mon: 'pol', ...X }, g === 'g' ? { gtgt: +n } : g === 'm' ? { gtgt: +n, mtt: +n } : { mtt: +n }); }
   else if (r.cdnS) c = cdnCalc({ ...S, ...r.cdnS, gift: S.gift, old: S.old, ...X }, r.cdnS.m);
