@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="89">
+<meta charset="utf-8"><meta name="app-ver" content="90">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -181,7 +181,11 @@ main{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;pad
 .opt small em{font-style:normal;color:var(--red);font-weight:700;font-size:12.5px}
 .opt:has(input:checked){border-color:var(--blue);background:var(--blue-l);box-shadow:0 0 0 1px var(--blue) inset}
 .subs{display:flex;flex-direction:column;gap:6px;margin-top:8px}
-.sub{border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff}@media(min-width:981px){#moreBox.combo .sub{padding:4px 8px}#moreBox.combo .qchips{gap:4px;margin:4px 0 2px}#moreBox.combo .qchips button{min-height:24px!important;padding:1px 7px!important;font-size:11.5px!important}#moreBox.combo .subs{gap:6px}#moreBox.combo .sub .chk{margin:0;font-size:13px}}
+.sub{border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff}.polRow{display:flex;flex-wrap:wrap;gap:6px 10px;margin:6px 0 4px}.polRow>div:not([hidden]){display:flex;align-items:center;gap:8px;border-radius:10px;padding:4px 6px 4px 10px}
+#giftPolBox{background:#fff4e5;border:1px solid #f3c27e}#feePolBox{background:#f2edfd;border:1px solid #c9b6f3}.polRow .lt{margin:0!important;font-size:13px;font-weight:700;color:#333}.polRow .lt small{font-weight:400;color:#666}
+.polRow .seg{margin:0!important;padding:2px!important;gap:3px!important;flex-wrap:nowrap;background:#fff!important}.polRow .seg button{flex:0 0 auto!important;min-height:26px!important;padding:2px 12px!important;font-size:12.5px!important}
+#giftPol button.on{background:#e67e22!important;border-color:#e67e22!important;color:#fff!important}#feePol button.on{background:#7e57c2!important;border-color:#7e57c2!important;color:#fff!important}
+#raSeg button.on{background:#0b3d6e!important;border-color:#0b3d6e!important;color:#fff!important}#raSeg button{font-weight:800}@media(min-width:981px){#moreBox.combo .sub{padding:4px 8px}#moreBox.combo .qchips{gap:4px;margin:4px 0 2px}#moreBox.combo .qchips button{min-height:24px!important;padding:1px 7px!important;font-size:11.5px!important}#moreBox.combo .subs{gap:6px}#moreBox.combo .sub .chk{margin:0;font-size:13px}}
 .sub.on{border-color:var(--blue);background:#f5f9ff}
 .sub .chk{margin:0;font-weight:700}
 .sub input.sq{margin-top:5px}
@@ -352,12 +356,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v89 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v90 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v89 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v90 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v89</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v90</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -398,17 +402,17 @@ window.__errs = []; (function () { var nb = document.getElementById('nojs');
       <p id="pickHint" class="hint">Bấm chọn sản phẩm cần báo giá để hiện các gói.</p>
       <div id="cnBox" hidden><span class="lt">Loại chữ ký số cá nhân trong tổ chức</span><div class="seg" id="cnSeg"><button type="button" data-v="s:cks_token_cn">USB Token</button><button type="button" data-v="s:cks_remote_cn">Từ xa</button></div></div>
       <select id="cProd" hidden></select>
+      <div class="seg" id="raSeg" hidden style="margin:6px 0 10px"><button type="button" data-v="1">Mua 1 loại</button><button type="button" data-v="m">Mua nhiều loại</button></div>
       <div id="cCommon" class="g2" style="align-items:end">
         <div id="cYearsBox"><label for="cYears">Số năm thuê bao</label><select id="cYears"></select><label class="chk" style="margin:6px 0 0;font-size:13px"><input type="checkbox" class="multiY"> Cùng 1 gói, báo nhiều năm để khách so sánh</label><div id="myBox"></div></div>
         <div id="qVouBox"><label for="qVou">Voucher</label><select id="qVou"></select><input id="qVouVal" inputmode="decimal" hidden style="margin-top:6px"></div>
         <label class="chk" style="margin:0 0 8px;grid-column:1/-1"><input type="checkbox" id="cNoFee"> <span id="cNoFeeL">KH đã đóng phí duy trì (không tính phí năm)</span></label>
         
       </div>
-      <div id="giftPolBox" hidden><span class="lt" style="margin-top:8px">Tặng số theo chính sách (HĐ GTGT 300–10.000 số: mua 1 tặng 1)</span><div class="seg" id="giftPol"><button type="button" data-v="1">Có tặng số</button><button type="button" data-v="0">Không tặng số</button></div></div>
-      <div id="feePolBox" hidden><span class="lt" style="margin-top:8px">Giảm phí duy trì (phí thuê bao) theo chính sách <small>(chỉ bỏ phần giảm phí duy trì, tặng số và giảm khác giữ nguyên)</small></span><div class="seg" id="feePol"><button type="button" data-v="1">Có giảm phí duy trì</button><button type="button" data-v="0">Không giảm phí duy trì</button></div></div>
+      <div class="polRow"><div id="giftPolBox" hidden><span class="lt">🎁 Tặng số <small>(GTGT 300–10.000: mua 1 tặng 1)</small></span><div class="seg" id="giftPol"><button type="button" data-v="1">Có</button><button type="button" data-v="0">Không</button></div></div>
+      <div id="feePolBox" hidden><span class="lt">💲 Giảm phí duy trì <small>(theo chính sách)</small></span><div class="seg" id="feePol"><button type="button" data-v="1">Có</button><button type="button" data-v="0">Không</button></div></div></div>
       <label class="chk" id="cTYBox" style="margin:6px 0 4px" hidden><input type="checkbox" id="cTY"> Hiện năm thuê bao ở tiêu đề bảng (tên gói và mô tả không ghi năm nữa) <small class="hint">· máy này nhớ riêng từng sản phẩm; bảng có nhiều số năm khác nhau thì năm vẫn ghi trong từng gói</small></label>
       <div id="cdnBox" hidden></div>
-      <div class="seg" id="raSeg" hidden style="margin:4px 0 8px"><button type="button" data-v="1">Mua 1 loại</button><button type="button" data-v="m">Mua nhiều loại</button></div>
       <div id="quick"></div>
       <div id="comboHint" class="hint" hidden style="margin:6px 0">Mua nhiều loại: tick số lượng từng loại khách mua (GTGT, máy tính tiền, xăng dầu), mỗi loại tự áp voucher theo chính sách của loại đó (đổi được), rồi bấm "Xong gói này" để ghép gói tiếp. Các gói gộp thành 1 phương án, phí duy trì chỉ tính 1 lần; tích "KH cũ" ở trên để miễn phí.</div>
       <details class="more" id="moreBox"><summary>＋ Tự setup gói khác <small>số lượng lẻ, mua kèm nhiều loại, ưu đãi riêng</small></summary>
@@ -2112,7 +2116,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 89;
+var APPV = 90;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); } catch (e) {}
