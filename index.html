@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="107">
+<meta charset="utf-8"><meta name="app-ver" content="108">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -368,12 +368,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v107 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v108 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v107 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v108 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v107</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v108</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -581,6 +581,8 @@ const LD_OLD = { tncn: [[30,1,240000,0],[30,2,480000,24000],[30,3,720000,48000],
      [200,1,1600000,160000],[200,2,3200000,464000],[200,3,4800000,768000],[300,1,2400000,360000],[400,1,3200000,480000],[300,2,4800000,924000],[300,3,7200000,1488000],[300,5,12000000,2616000],[400,5,16000000,3488000],[500,1,4000000,600000],[500,3,12000000,2480000,1],[500,5,20000000,4360000]], bhxh: [[30,1,240000,0],[30,2,480000,24000],[30,3,720000,48000],[50,3,1200000,80000],[60,3,1440000,96000],[80,3,1920000,128000],[100,3,2400000,272000],
      [30,4,960000,72000],[30,5,1200000,96000],[40,5,1600000,128000],[50,5,2000000,160000],[60,5,2400000,192000],[80,5,3200000,256000],[100,5,4000000,504000],[110,5,4400000,554400],[120,5,4800000,604800],
      [200,1,1600000,160000],[200,2,3200000,464000],[200,3,4800000,768000],[500,1,4000000,600000],[500,2,8000000,1540000],[500,3,12000000,2480000],[800,3,19200000,3968000],[900,3,21600000,4464000],[1000,3,24000000,4960000]] };
+// Gói lớn dùng chung cho Thuế TNCN và BHXH (chị 26/12: giá như nhau) = hợp 2 danh sách cũ, giá theo LDP
+const LD_BIG = (() => { const m = new Map(); [...LD_OLD.tncn, ...LD_OLD.bhxh].forEach(([n, y, p, dd, b]) => { const k = n + ':' + y; if (!m.has(k)) m.set(k, [n, y, 0]); if (b) m.get(k)[2] = 1; }); return [...m.values()].sort((a, b) => a[1] - b[1] || a[0] - b[0]); })();
 const LD_SET = [[30,1],[30,2],[30,3],[30,5],[40,1],[40,2],[40,3],[40,4],[40,5],[50,1],[50,2],[50,3],[50,4],[50,5]];
 
 const DEFAULT_CATALOG = {
@@ -654,13 +656,13 @@ TỰ ĐỘNG HẠCH TOÁN VÀO PHẦN MỀM KẾ TOÁN: Tự động hạch toá
 • Số lượng người truy cập không giới hạn. Không giới hạn số lượng chứng từ khấu trừ thuế TNCN
 • Chi phí mua thêm 10 người dùng là 80.000đ/năm
 • Link chi tiết: https://helpamis.misa.vn/amis-thue-tncn/video/`, rows: [...LD_SET.map(([n,y]) => { const x = LDP(n, y); return [`Gói cho ${n} lao động trong ${y} năm`,'',x.price,LD_PROMO(x.d),x.total,LD(n,y)]; }),
-    ...LD_OLD.tncn.filter(([n,y]) => !LD_SET.some(a => a[0] === n && a[1] === y)).map(([n,y,p,d,b]) => [`Gói cho ${n} lao động trong ${y} năm`,'',p,d?nf(d):'',p-d,LD(n,y),b||0,1])]},
+    ...LD_BIG.filter(([n,y]) => !LD_SET.some(a => a[0] === n && a[1] === y)).map(([n,y,b]) => { const x = LDP(n, y); return [`Gói cho ${n} lao động trong ${y} năm`,'',x.price,x.d?nf(x.d):'',x.total,LD(n,y),b||0,1]; })]},
   { id: 'bhxh', group: 'main', title: 'Báo giá phần mềm AMIS BHXH', head: ['Gói dịch vụ','Nguyên giá','Ưu đãi','Thành tiền','Mô tả chi tiết'], notes: `- Điện tử hóa hoàn toàn 19 thủ tục kê khai, điều chỉnh BHXH
 - Số lao động được thực hiện thủ tục AMIS BHXH tối đa theo từng gói nhân sự
 - Thuê bao sử dụng 5 năm liên tiếp không phát sinh phí duy trì hàng năm
 • Chi phí mua thêm 10 người dùng là 80.000đ/năm
 Chi tiết KH xem thêm tại link sản phẩm: https://helpamis.misa.vn/amis-bhxh/video/`, rows: [...LD_SET.map(([n,y]) => { const x = LDP(n, y); return [`Gói cho ${n} lao động sử dụng ${y} năm`,'',x.price,LD_PROMO(x.d),x.total,LD(n,y)]; }),
-    ...LD_OLD.bhxh.filter(([n,y]) => !LD_SET.some(a => a[0] === n && a[1] === y)).map(([n,y,p,d]) => [`Gói cho ${n} lao động sử dụng ${y} năm`,'',p,d?nf(d):'',p-d,LD(n,y),0,1])]},
+    ...LD_BIG.filter(([n,y]) => !LD_SET.some(a => a[0] === n && a[1] === y)).map(([n,y]) => { const x = LDP(n, y); return [`Gói cho ${n} lao động sử dụng ${y} năm`,'',x.price,x.d?nf(x.d):'',x.total,LD(n,y),0,1]; })]},
   { id: 'wesign', group: 'main', title: 'Báo giá AMIS WeSign – Gói tài liệu điện tử thông thường', head: ['Gói dịch vụ','Nguyên giá','Khuyến mại','Thành tiền','Mô tả chi tiết'], notes: `Mô tả:
 - Ký số điện tử mọi lúc, mọi nơi trên web/mobile, không cần USB Token
 - Tự động hóa quy trình ký: gửi – nhắc – theo dõi trạng thái hợp đồng
@@ -718,7 +720,7 @@ Tòa nhà Technosoft – Ngõ 15 Duy Tân, Quận Cầu Giấy, Hà Nội`
 };
 // convert compact rows to objects with stable ids
 DEFAULT_CATALOG.sections.forEach(s => {
-  s.rows = s.rows.map((r, i) => ({ id: s.id + '_' + i, name: r[0], sub: r[1], price: r[2], promo: r[3], total: r[4], desc: r[5], best: !!r[6], ...(r[7] ? { big: 1 } : {}) }));
+  s.rows = s.rows.map((r, i) => ({ id: r[7] && /lao động/.test(r[0]) ? s.id + '_L' + (String(r[0]).match(/\d+/g) || []).join('_') : s.id + '_' + i, name: r[0], sub: r[1], price: r[2], promo: r[3], total: r[4], desc: r[5], best: !!r[6], ...(r[7] ? { big: 1 } : {}) }));
 });
 </script>
 <script>/* Song ngữ cho tờ báo giá: tr(text, 'en'|'zh') -> bản dịch hoặc null (không có thì chỉ in tiếng Việt) */
@@ -1537,6 +1539,7 @@ function fixCatalog() {
     const rows = G.map(([y, g], k) => { const p = cksPol('cks_remote', y), price = 500000 + g, total = Math.round(price * (100 - p.d) / 100), mon = y < 2 ? 0 : p.mon;
       return { id: 'cks_remote_cn_' + k, name: y + ' năm', sub: 'Chữ ký số từ xa cá nhân trong tổ chức', price, promo: [p.d ? `Tặng Voucher giảm ${p.d}%` : '', mon ? `Tặng ${mon} tháng sử dụng miễn phí` : ''].filter(Boolean).join('\n'), total, desc: durTxt(y * 12 + mon) + `\n(Khởi tạo 500.000 + phí gói ${money(g)})`, best: false }; });
     catalog.sections.splice(ri < 0 ? catalog.sections.length : ri + 1, 0, { id: 'cks_remote_cn', group: 'main', title: 'Báo giá dịch vụ Chữ ký số từ xa MISA eSign – Cá nhân trong tổ chức', head: ['Gói dịch vụ', 'Nguyên giá', 'Khuyến mại', 'Thành tiền', 'Thời gian sử dụng'], notes: CN_NOTE_REMOTE, rows }); }
+  if (!catalog.v28) { ['tncn', 'bhxh'].forEach(id => { const c = catalog.sections.find(x => x.id === id), d = DEFAULT_CATALOG.sections.find(x => x.id === id); if (c && d) c.rows = clone(d.rows); }); catalog.v28 = true; } // BHXH có đủ gói lớn như TNCN (chị 26/12)
   if (!catalog.v20) { ['tncn', 'bhxh'].forEach(id => { const c = catalog.sections.find(x => x.id === id), d = DEFAULT_CATALOG.sections.find(x => x.id === id); if (c && d) { c.rows = clone(d.rows); c.notes = d.notes; } }); catalog.v20 = catalog.v14 = catalog.v13 = true; }
   if (!catalog.v15) { // WeSign: priced by formula (1tr/year fee + document package), extras inside WeSign
     if (!catalog.calc.some(c => c.id === 'wesign_calc')) catalog.calc.push(clone(WESIGN));
@@ -2148,7 +2151,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 107;
+var APPV = 108;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); } catch (e) {}
