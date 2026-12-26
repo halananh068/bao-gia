@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="113">
+<meta charset="utf-8"><meta name="app-ver" content="114">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -369,12 +369,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v113 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v114 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v113 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v114 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v113</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v114</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -426,6 +426,7 @@ window.__errs = []; (function () { var nb = document.getElementById('nojs');
       </div>
       <div class="polRow"><div id="giftPolBox" hidden><span class="lt">🎁 Tặng số <small>(GTGT 300–10.000: mua 1 tặng 1)</small></span><div class="seg" id="giftPol"><button type="button" data-v="1">Có</button><button type="button" data-v="0">Không</button></div></div>
       <div id="feePolBox" hidden><span class="lt">💲 Giảm phí duy trì <small>(theo chính sách)</small></span><div class="seg" id="feePol"><button type="button" data-v="1">Có</button><button type="button" data-v="0">Không</button></div></div></div>
+      <label class="chk" id="cDvBuyBox" style="margin:6px 0 4px" hidden><input type="checkbox" id="cDvBuy"> Thêm lưu ý "KH mua trước nhiều hóa đơn, dùng nhiều năm, gia hạn 500.000 VNĐ/năm" dưới bảng <small class="hint">· máy này nhớ lựa chọn</small></label>
       <label class="chk" id="cTYBox" style="margin:6px 0 4px" hidden><input type="checkbox" id="cTY"> Hiện năm thuê bao ở tiêu đề bảng (tên gói và mô tả không ghi năm nữa) <small class="hint">· máy này nhớ riêng từng sản phẩm; bảng có nhiều số năm khác nhau thì năm vẫn ghi trong từng gói</small></label>
       <div id="cdnBox" hidden></div>
       <div id="quick"></div>
@@ -771,6 +772,7 @@ const T = {
   'Lưu ý:': ['Note:', '注意：'],
   '• Không giới hạn số lượng người dùng': ['• Unlimited number of users', '• 用户数量不限'],
   '• Phần mềm và dịch vụ của MISA không thuộc đối tượng chịu thuế GTGT': ['• MISA software and services are not subject to VAT', '• MISA软件及服务不属于增值税征税对象'],
+  '• Khách hàng có thể mua trước nhiều hóa đơn, sử dụng trong nhiều năm, số lượng hóa đơn chưa sử dụng hết trong thời gian thuê bao sẽ được tiếp tục sử dụng sau khi khách hàng gia hạn thuê bao 500.000 VNĐ/năm': ['• Customers may prepay for more invoices and use them over several years; unused invoices remain available after the subscription is renewed at VND 500,000/year', '• 客户可预购多张发票并分多年使用；订阅期内未用完的发票在续订（500,000越南盾/年）后可继续使用'],
   '• Khách hàng có thể mua trước nhiều hóa đơn, sử dụng trong nhiều năm, số lượng hóa đơn chưa sử dụng hết trong thời gian thuê bao sẽ được tiếp tục sử dụng sau khi khách hàng gia hạn thuê bao': ['• Customers may prepay for more invoices and use them over several years; unused invoices remain available after the subscription is renewed', '• 客户可预购多张发票并分多年使用；订阅期内未用完的发票在续订后可继续使用'],
   'TỰ ĐỘNG HÓA 90% CÔNG VIỆC XỬ LÝ HÓA ĐƠN ĐẦU VÀO': ['AUTOMATES 90% OF INPUT INVOICE PROCESSING', '自动化90%的进项发票处理工作'],
   'TỰ ĐỘNG KIỂM TRA THUẾ SUẤT: Phần mềm tự động kiểm tra thuế suất có đúng theo NQ 44 hay không, hoặc tự kiểm tra theo mặt hàng mong muốn': ['AUTOMATIC TAX RATE CHECK: verifies tax rates against Resolution 44 or by the items you choose', '自动检查税率：自动核对税率是否符合第44号决议，或按指定商品检查'],
@@ -1929,9 +1931,9 @@ function hdTotal(r, E, sec, typed) { const m = /số lượng ([\d.]+) hóa đơ
 
 // mua từ 2 loại mein: gộp thành 1 gói/1 dòng như combo DN (chị chốt 23/12). Đúng 1 loại có nhiều gói thì mỗi gói là 1 phương án gộp với gói các loại kia.
 var HD_TL = { hd_gtgt: 'GTGT', hd_mtt: 'máy tính tiền', hd_mtt_old: 'máy tính tiền', hd_xd: 'xăng dầu' }, HD_ORD = ['hd_gtgt', 'hd_mtt', 'hd_mtt_old', 'hd_xd'];
-function hdCombine(rows) { // gói ghép ở màn "Mua nhiều loại" (cùng mg) luôn gộp thành 1 dòng; các gói khác theo quy tắc cũ
-  if (rows.some(r => r._mg)) { const out = [], seen = {}, rest = rows.filter(r => !r._mg), rc = rest.length ? hdCombine(rest) : {};
-    rows.forEach(r => { if (!r._mg) return; if (seen[r._mg]) return; seen[r._mg] = 1; const g = rows.filter(x => x._mg === r._mg); out.push(g.length > 1 ? hdCombine(g.map(x => ({ ...x, _mg: '' }))).rows[0] : r); });
+function hdCombine(rows, tyOn) { // gói ghép ở màn "Mua nhiều loại" (cùng mg) luôn gộp thành 1 dòng; các gói khác theo quy tắc cũ
+  if (rows.some(r => r._mg)) { const out = [], seen = {}, rest = rows.filter(r => !r._mg), rc = rest.length ? hdCombine(rest, tyOn) : {};
+    rows.forEach(r => { if (!r._mg) return; if (seen[r._mg]) return; seen[r._mg] = 1; const g = rows.filter(x => x._mg === r._mg); out.push(g.length > 1 ? hdCombine(g.map(x => ({ ...x, _mg: '' })), tyOn).rows[0] : r); });
     return { rows: [...out, ...(rc.rows || rest)], warn: rc.warn }; }
   const by = {}; rows.forEach(r => (by[r._sec] = by[r._sec] || []).push(r)); const ks = HD_ORD.filter(k => by[k]); if (ks.length < 2) return {};
   const many = ks.filter(k => by[k].length > 1); if (many.length > 1) return { warn: 'Báo giá đang có nhiều gói ở từ 2 loại hóa đơn nên chưa gộp thành gói combo. Mỗi loại chỉ để 1 gói, hoặc chỉ 1 loại có nhiều gói để so sánh.' };
@@ -1939,13 +1941,15 @@ function hdCombine(rows) { // gói ghép ở màn "Mua nhiều loại" (cùng mg
   return { rows: base.map(b => { const comp = ks.map(k => k === (many[0] || ks[0]) ? b : by[k][0]);
     const ys = [...new Set(comp.map(c => c._o[1]).filter(Boolean))], oneY = ys.length === 1 ? ys[0] : 0, nf = comp.some(c => !c._o[1]);
     const ln = comp.map((c, i) => `${i ? '+ ' : 'Gói '}${money(c._o[0])} hóa đơn ${HD_TL[c._sec]}${!oneY && c._o[1] ? ' trong ' + c._o[1] + ' năm' : ''}`);
-    const name = ln.join('\n') + (oneY && !nf ? '\ntrong ' + oneY + ' năm' : '');
+    const name = ln.join('\n') + (oneY && !nf && !(tyOn && +tyOn === oneY) ? '\ntrong ' + oneY + ' năm' : ''); /* chị 26/12: tiêu đề đã ghi năm thì gói gộp không ghi lại */
     // ưu đãi: voucher ghi rõ áp trên loại nào; cùng 1 mã cho mọi loại (VD 40% cả đơn) thì ghi 1 lần
     const vl = comp.map(c => String(c.promo || '').split('\n').filter(l => l && !/^Tặng [\d.]+ hóa đơn/.test(l) && l !== 'x')), gl = comp.map(c => String(c.promo || '').split('\n').filter(l => /^Tặng [\d.]+ hóa đơn/.test(l)));
     const vu = [...new Set(vl.flat())], same = vu.length === 1 && vl.every(v => v.length === 1 && v[0] === vu[0]);
     // chị 25/12 (chốt): gộp nhiều loại mein thì cột ưu đãi ghi rõ từng loại giảm bao nhiêu tiền + số HĐ tặng; loại không giảm không ghi
     const promo = [...(same ? vu : comp.map(c => (+c.price || 0) - (+c.total || 0) > 0 ? `Giảm ${money((+c.price || 0) - (+c.total || 0))}đ HĐ ${HD_TL[c._sec]}` : '').filter(Boolean)), ...comp.flatMap((c, i) => gl[i].map(l => l.replace(/ hóa đơn$/, ' HĐ') + ` ${HD_TL[c._sec]}`))].join('\n');
     return { ...b, name, sub: '', best: comp.some(c => c.best), price: comp.reduce((a, c) => a + (+c.price || 0), 0), total: comp.reduce((a, c) => a + (+c.total || 0), 0), promo, sd: comp.map(c => hdTotal(c._r, c._E, c._sec, true)).filter(Boolean).join('\n'), _rid: comp.map(c => c._rid).join('+') }; }) }; }
+var DV_BUY = 'Khách hàng có thể mua trước nhiều hóa đơn, sử dụng trong nhiều năm, số lượng hóa đơn chưa sử dụng hết trong thời gian thuê bao sẽ được tiếp tục sử dụng sau khi khách hàng gia hạn thuê bao 500.000 VNĐ/năm';
+var dvBuyNote = n => { n = String(n || ''); if (n.includes('mua trước nhiều hóa đơn')) return n; const L = n.split('\n'), i = L.findIndex(l => /^Lưu ý/i.test(l.trim())); if (i >= 0) { L.splice(i + 1, 0, '• ' + DV_BUY); return L.join('\n'); } return 'Lưu ý:\n• ' + DV_BUY + (n ? '\n' + n : ''); }; // chị 26/12: ô tích, mặc định tắt
 var descOn = id => /^cks_/.test(id) || id === 'combo_dn';
 var tyGet = k => { const v = ls.get('mi_titleY_' + k, null); return v == null ? ((k === 'dau_vao' || k === 'dau_ra') && ls.get('mi_titleY', false) === true) : v === true; };
 function yearsTxt(name, desc, tyOn, nameY) {
@@ -2014,12 +2018,12 @@ function renderPaper() { renderSheetBar(); $('cust2').value !== (Q.cust || '') &
       html += `<table class="qt sumt"><colgroup><col style="width:68%"><col style="width:32%"></colgroup><tbody><tr><td class="sl">${BL('TỔNG TIỀN KHÁCH HÀNG PHẢI THANH TOÁN')}</td><td class="tt">${money(v)} đ</td></tr></tbody></table>${String(Q.sumNote || '').trim() ? `<div class="nt">${BL(Q.sumNote.trim())}</div>` : ''}`; }
     function itNotes(it) { return it.qs.length === 1 ? secOf(it.qs[0].id).notes : [...new Set(it.qs.flatMap(q => String(secOf(q.id).notes || '').split('\n')).map(l => l.trimEnd()).filter(Boolean))].join('\n'); }
     function renderSec(q, k, M) {
-      const s0 = secOf(q.id), s1 = M ? { ...s0, title: M.title, notes: M.notes } : s0, s = { ...s1, ...(q.id === 'combo_dn' && !q.rows.filter(keep).some(r => (r.cdnV || 'dn') === 'dn') ? { title: 'Báo giá Combo Hóa đơn điện tử MISA meInvoice và Chữ ký số MISA eSign' } : {}), notes: q.id === 'combo_dn' ? cdnNotes(q.rows.filter(keep)) : q.id === 'cks_remote' && list.some(x => /^hd_/.test(x.id)) ? remShort(s1.notes) : fN(s1.notes) }; // chị bỏ dòng này 23/12
+      const s0 = secOf(q.id), s1 = M ? { ...s0, title: M.title, notes: M.notes } : s0, s = { ...s1, ...(q.id === 'combo_dn' && !q.rows.filter(keep).some(r => (r.cdnV || 'dn') === 'dn') ? { title: 'Báo giá Combo Hóa đơn điện tử MISA meInvoice và Chữ ký số MISA eSign' } : {}), notes: q.id === 'dau_vao' && ls.get('mi_dvBuy', false) === true ? dvBuyNote(fN(s1.notes)) : q.id === 'combo_dn' ? cdnNotes(q.rows.filter(keep)) : q.id === 'cks_remote' && list.some(x => /^hd_/.test(x.id)) ? remShort(s1.notes) : fN(s1.notes) }; // chị bỏ dòng này 23/12
       const tySec = TY_SECS.includes(q.id), ty = /^cks_/.test(q.id) || tySec ? null : (Q.secYears || {})[q.id];
       let tyOn = ty && ty.on && ty.y; const anyNf = [q, ...(M ? M.extra : [])].some(qq => qq.rows.filter(keep).some(qr => nfRow(qr, rdata(secOf(qq.id), qr))));
       if (anyNf) tyOn = 0;
       if (tySec && tyGet(TYK(q.id))) { const ys = [...new Set([q, ...(M ? M.extra : [])].flatMap(qq => qq.rows.filter(keep).map(qr => { const k = String(qr.qp || '').split(':'); if (k.length >= 4 && +k[3]) return +k[3]; const m = String(rdata(secOf(qq.id), qr).name || '').match(YRE); return m ? +m[1] : 0; })).filter(Boolean))]; if (ys.length === 1 && !anyNf) tyOn = ys[0]; }
-      const rows = [q, ...(M ? M.extra : [])].flatMap(qq => qq.rows.filter(keep).map(qr => { const sq = secOf(qq.id), r = qr.nm ? { ...rdata(sq, qr), name: qr.nm } : rdata(sq, qr); const E = eff(r, qr); const nf = nfRow(qr, { desc: E.desc }); const [name, desc] = yearsTxt(r.name, E.desc, tyOn || nf, /* KH cũ miễn phí duy trì: chỉ ghi số lượng, không ghi năm (chị chốt 24/12) */ tySec || s.noDesc || Q.nameY !== false); return { ...r, ...E, sd: shortDesc(qq.id, r, E), promo: promoShort(promoAmt(E.promo, (+E.price || +r.price || 0) - (+E.total || 0))), name, desc: desc.replace(/Miễn phí duy trì \(khách hàng cũ mua trong năm \d{4}\)/g, 'Miễn phí duy trì'), _rid: qr.id, _mg: qr.mg || '', _o: rOrd(qr, r), _sec: qq.id, _r: r, _E: E, _qp: qr.qp || '' }; }));
+      const rows = [q, ...(M ? M.extra : [])].flatMap(qq => qq.rows.filter(keep).map(qr => { const sq = secOf(qq.id), r = qr.nm ? (() => { const r0 = rdata(sq, qr), y0 = (String(qr.qp || '').split(':').length >= 5 && +String(qr.qp).split(':')[3]) || (String(r0.name || '').match(YRE) || [])[1]; /* tên sửa tay còn năm cũ (đã chuyển năm) thì ghi theo năm thật của gói */ return { ...r0, name: y0 ? String(qr.nm).replace(/(trong|sử dụng)\s+\d+\s*năm/i, '$1 ' + y0 + ' năm') : qr.nm }; })() : rdata(sq, qr); const E = eff(r, qr); const nf = nfRow(qr, { desc: E.desc }); const [name, desc] = yearsTxt(r.name, E.desc, tyOn || nf, /* KH cũ miễn phí duy trì: chỉ ghi số lượng, không ghi năm (chị chốt 24/12) */ tySec || s.noDesc || Q.nameY !== false); return { ...r, ...E, sd: shortDesc(qq.id, r, E), promo: promoShort(promoAmt(E.promo, (+E.price || +r.price || 0) - (+E.total || 0))), name, desc: desc.replace(/Miễn phí duy trì \(khách hàng cũ mua trong năm \d{4}\)/g, 'Miễn phí duy trì'), _rid: qr.id, _mg: qr.mg || '', _o: rOrd(qr, r), _sec: qq.id, _r: r, _E: E, _qp: qr.qp || '' }; }));
       if (q.group !== 'addon') { const mx = {}; rows.forEach(r => { mx[r._sec] = Math.max(mx[r._sec] || 0, r._o[0]); }); if (false) rows.sort((a, b) => (mx[b._sec] - mx[a._sec]) || b._o[0] - a._o[0]); } /* 24/12: không xếp ở đây nữa, theo thứ tự trong 'Gói đã thêm' (autoOrd hoặc KD tự đổi) */ // gộp theo loại (loại có gói lớn nhất lên trước), trong loại số lượng giảm dần // chị chốt 23/12: gói số lượng lớn nhất lên đầu, cùng SL thì nhiều năm trước
       if (/^hd_/.test(q.id)) { const multiT = new Set(rows.map(r => r._sec)).size > 1; if (multiT || rows.some(r => r.sd)) rows.forEach(r => { r.sd = hdTotal(r._r, r._E, r._sec, multiT) || r.sd; }); } // nhiều loại mein: luôn có cột mô tả, ghi tổng tài nguyên
       if (q.id === 'bankhub' && false) rows.forEach(r => { const k = r._qp.split(':'); let n = 0, y = 0; // gói sẵn: mô tả = giao dịch/năm × số năm; tự setup thì không có cột này (chị chốt 23/12)
@@ -2027,7 +2031,7 @@ function renderPaper() { renderSheetBar(); $('cust2').value !== (Q.cust || '') &
         r.sd = n && y ? `Tổng ${money(n * y)} giao dịch trong ${y} năm` : ''; });
       if (q.id === 'bankhub') rows.forEach(r => { r.sd = ''; r.desc = ''; }); // chị chốt 24/12: BankHub bỏ cột mô tả (tên gói đã ghi tổng giao dịch)
       if (q.id === 'bankhub' && false && rows.some(r => r.sd)) rows.forEach(r => { if (r.sd) return; const m = /([\d.]+) giao dịch(?:,)? (?:trong|sử dụng) (\d+) năm/.exec((r._r.name || '') + ' ' + (r.desc || '')); r.sd = m ? `Tổng ${m[1]} giao dịch trong ${m[2]} năm` : String(r.desc || '').split('\n')[0]; }); // có cả gói sẵn + tự setup: dòng tự setup cũng ghi tổng (chị chốt 23/12)
-      let cw = ''; if (/^hd_/.test(q.id)) { const cb = hdCombine(rows); if (cb.rows) rows.splice(0, rows.length, ...cb.rows); if (cb.warn) cw = cb.warn; }
+      let cw = ''; if (/^hd_/.test(q.id)) { const cb = hdCombine(rows, tyOn); if (cb.rows) rows.splice(0, rows.length, ...cb.rows); if (cb.warn) cw = cb.warn; }
       const nd = !(descOn(q.id) || rows.some(r => r.sd)), cwH = cw ? `<div class="noprint cbwarn">⚠ ${esc(cw)}</div>` : '';
       const pend0 = pend; pend = '';
       if (q.group === 'main') { sumA += rows.reduce((a, r) => a + (+r.total || 0), 0); if (rows.length > 1) multi.push(shortT(s.title)); }
@@ -2157,7 +2161,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 113;
+var APPV = 114;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); } catch (e) {}
@@ -2527,7 +2531,7 @@ function renderCalcSetup() {
   { const v = $('cProd').value, on = Q.pick && cnOn() && (v === CN_T || v === CN_R); $('cnBox').hidden = !on; $('cnSeg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); }
   const cid = calc ? cfgCur().id : '', topOn = ['dau_vao', 'dau_ra', 'wesign_calc'].includes(cid), ldY = isLd();
   const cksY = !calc && /^cks_/.test((secCur() || {}).id || ''); $('cYearsBox').hidden = cksY;
-  $('cCommon').hidden = !(topOn || ldY || cksY); const tyk = { dau_vao: 'dau_vao', dau_ra: 'dau_ra', wesign_calc: 'wesign', bh_calc: 'bankhub' }[cid] || (!calc && ['tncn', 'bhxh'].includes((secCur() || {}).id) ? secCur().id : ''); window.__tyk = tyk; $('cTYBox').hidden = !tyk; $('cTY').checked = tyk ? tyGet(tyk) : false; if (['dau_vao', 'dau_ra'].includes(cid)) $('cNameYBox').hidden = true; $('qVouBox').hidden = !(topOn || cksY);
+  $('cCommon').hidden = !(topOn || ldY || cksY); const tyk = { dau_vao: 'dau_vao', dau_ra: 'dau_ra', wesign_calc: 'wesign', bh_calc: 'bankhub' }[cid] || (!calc && ['tncn', 'bhxh'].includes((secCur() || {}).id) ? secCur().id : ''); window.__tyk = tyk; $('cTYBox').hidden = !tyk; $('cDvBuyBox').hidden = tyk !== 'dau_vao'; $('cDvBuy').checked = ls.get('mi_dvBuy', false) === true; $('cTY').checked = tyk ? tyGet(tyk) : false; if (['dau_vao', 'dau_ra'].includes(cid)) $('cNameYBox').hidden = true; $('qVouBox').hidden = !(topOn || cksY);
   if (cksY) { const L = [['pol', 'Theo chính sách (theo bảng giá)'], ...codesOf({ codes: catalog.cksCodes }).map((c, i) => ['code' + i, `${c[0]}: giảm ${c[1]}% tổng đơn`]), ['none', 'Không giảm']]; if (!L.some(o => o[0] === (Q.qv || 'pol'))) Q.qv = 'pol'; $('qVou').innerHTML = L.map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join(''); $('qVou').value = Q.qv || 'pol'; $('qVouVal').hidden = true; } $('cNoFee').closest('label').hidden = !topOn; if (cid === 'wesign_calc') $('cNoFeeL').textContent = 'KH cũ đã có phí duy trì (không tính phí năm)';
   $('cYears').querySelectorAll('option').forEach(o => o.hidden = false); // TNCN/BHXH: chọn 1–10 năm, cùng công thức (chị chốt 24/12)
   if (cmb) $('quick').innerHTML = ''; else renderQuick(); syncQChips();
@@ -2838,6 +2842,7 @@ function setTY(e) { const d = e.target.closest('.tyrow'); if (!d) return; const 
   Q.secYears[id] = { on, y }; inp.disabled = !on; focusT = { sec: id }; save(); renderPaper(); }
 $('tyList').addEventListener('change', e => { if (e.target.dataset.t === 'on') setTY(e); });
 $('tyList').addEventListener('input', e => { if (e.target.dataset.t === 'y') setTY(e); });
+$('cDvBuy').onchange = () => { ls.set('mi_dvBuy', $('cDvBuy').checked); focusT = null; renderPaper(); };
 $('cTY').onchange = () => { if (window.__tyk) ls.set('mi_titleY_' + window.__tyk, $('cTY').checked); focusT = null; renderPaper(); };
 $('cNameY').onchange = () => { Q.nameY = $('cNameY').checked; focusT = null; save(); renderPaper(); };
 $('raSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; Q.raMulti = b.dataset.v === 'm'; save(); refresh(); };
