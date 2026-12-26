@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="112">
+<meta charset="utf-8"><meta name="app-ver" content="113">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -292,7 +292,7 @@ header.top h1{font-size:clamp(24px,3.2vw,38px);font-weight:800;line-height:1.1;t
 header.top .ht p{margin:6px 0 0;font-weight:600;color:#effeff;max-width:70ch}
 header.top .tabs button{border-radius:999px;font-weight:700;background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.5)}
 header.top .tabs button.on{background:#fff;color:#075e6e}
-header.top .tabs button:not(.on),header.top .tabs #tabHD{background:#075e6e!important;color:#fff!important;font-weight:800!important;border:1.5px solid #fff!important;opacity:1!important;text-shadow:none} /* chữ nút đậm, rõ trên nền xanh (chị 24/12) */
+header.top .tabs button:not(.on),header.top .tabs #tabHD,header.top .tabs .hdl{background:#075e6e!important;color:#fff!important;font-weight:800!important;border:1.5px solid #fff!important;opacity:1!important;text-shadow:none} /* chữ nút đậm, rõ trên nền xanh (chị 24/12) */
 main{margin-top:-44px;position:relative;z-index:2}
 .card{border-radius:22px;padding:18px 20px;box-shadow:0 14px 40px -18px rgba(7,94,110,.35);border-color:var(--line)}
 .card>h3{font-size:16.5px;font-weight:800;color:var(--blue-d)}
@@ -363,21 +363,24 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 .paper thead{display:table-header-group}
 .paper .sumt,.paper .signbox,.paper .foot{break-inside:avoid;page-break-inside:avoid}
 </style>
+<style>@media(max-width:640px){header.top .tabs{display:grid!important;grid-template-columns:1fr 1fr;gap:6px!important;width:100%}header.top .tabs>*{white-space:nowrap!important;font-size:13px!important;min-height:36px!important;justify-content:center!important;text-align:center;padding:0 8px!important;border-radius:999px!important;display:inline-flex;align-items:center}header.top .tabs #tabH{grid-column:1/-1;min-height:26px!important;order:9}header.top .tabs [hidden]{display:none!important}}</style>
 </head>
 <body><div id="nojs" style="position:sticky;top:0;z-index:9999;background:#fff3cd;color:#7a4b00;border-bottom:2px solid #d97706;padding:12px 14px;font:700 15px/1.5 system-ui,-apple-system,sans-serif">⚠ Công cụ chưa chạy trên màn hình này nên chưa chọn được gói.<br>• Máy tính: mở file bằng Chrome, Edge hoặc Safari.<br>• Android: trong Zalo bấm ⋯ → Mở bằng ứng dụng khác → Chrome.<br>• iPhone: màn xem trước của Zalo/Tệp (có nút "Xong") không chạy được file này. Mở bản online bằng Safari: <a href="https://halananh068.github.io/bao-gia/" style="color:#0b57d0">halananh068.github.io/bao-gia</a><br>• Nếu vẫn thấy dòng này, chụp màn hình gửi người phụ trách công cụ.</div>
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v112 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v113 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v112 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v113 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v112</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v113</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
     <a id="tabHD" href="hop-dong.html" hidden style="display:none;align-items:center;text-decoration:none;border-radius:999px;font-weight:700;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);padding:0 14px;min-height:34px">📝 Hợp đồng</a>
+    <a id="tabDN" class="hdl" href="hop-dong.html?doc=dn" hidden style="display:none;align-items:center;text-decoration:none;border-radius:999px;font-weight:700;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);padding:0 14px;min-height:34px">💳 Đề nghị thanh toán</a>
+    <a id="tabHT" class="hdl" href="hop-dong.html?doc=ht" hidden style="display:none;align-items:center;text-decoration:none;border-radius:999px;font-weight:700;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);padding:0 14px;min-height:34px">🛠 Phiếu hỗ trợ</a>
   </div>
 </header>
 
@@ -2154,7 +2157,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 112;
+var APPV = 113;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); } catch (e) {}
@@ -3345,7 +3348,7 @@ async function histOpen() {
   m.hidden = false; m.innerHTML = `<div class="hbox"><div class="hhd"><b>🕘 Lịch sử báo giá</b><input id="hQ" placeholder="🔎 Tìm theo tên khách (gõ không dấu cũng được), sản phẩm, ngày"><button type="button" data-h="exp">Xuất lịch sử</button><label class="btn" style="margin:0;cursor:pointer"><input type="file" id="hImp" accept=".json,application/json" hidden><span class="lnk">Nhập lịch sử</span></label><button type="button" data-h="close">✕ Đóng</button></div><div class="hbody" id="hBody"></div></div>`;
   $('hQ').focus(); histList(); }
 async function histList() { const q = noAcc($('hQ') ? $('hQ').value.trim() : ''), all = (await histAll()).sort((a, b) => b.t - a.t);
-  const L = all.filter(e => !q || noAcc([e.cust, e.sheet, (e.items || []).join(' '), dt(e.t)].join(' ')).includes(q));
+  const qw = q.split(/\s+/).filter(Boolean), L = all.filter(e => { const t = noAcc([e.cust, e.sheet, (e.items || []).join(' '), dt(e.t)].join(' ')); return qw.every(w => t.includes(w)); }); // tìm theo từng từ khóa, không dấu (chị 26/12)
   $('hBody').innerHTML = `<p class="hint" style="margin:0 0 6px">Tự lưu mỗi lần bấm Tải PDF, Tải Word, In hoặc Sao chép. Lưu trên máy này (${all.length} báo giá, giữ tối đa ${money(HIST_MAX)}). Đổi máy: bấm "Xuất lịch sử" rồi "Nhập lịch sử" ở máy mới.</p>`
     + (L.length ? `<p class="hint" style="margin:0 0 6px">${q ? `Tìm thấy ${L.length} / ${all.length} báo giá` : `Tất cả ${all.length} báo giá, mới nhất ở trên`}</p>` + L.map(e => `<div class="hit" data-id="${e.id}"><div class="hm"><b>${esc(e.cust || '(Không ghi tên khách)')}</b><small>${dt(e.t)} · ${esc(e.how || '')}${e.lang && e.lang !== 'vi' ? ' · song ngữ ' + (e.lang === 'en' ? 'Anh' : 'Trung') : ''} · ${esc((e.items || []).join('; ') || e.sheet)}</small></div><button type="button" data-h="view">Xem</button><button type="button" data-h="use">Dùng tiếp</button><button type="button" class="lnk" data-h="del">Xóa</button></div>`).join('')  : '<p class="hint">Chưa có báo giá nào' + (q ? ' khớp tìm kiếm' : '') + '.</p>'); }
 async function histGet(id) { return (await histAll()).find(e => e.id === id); }
@@ -3363,7 +3366,7 @@ async function histClick(ev) { const b = ev.target.closest('[data-h]'); if (!b) 
 async function histImport(ev) { if (ev.target.id !== 'hImp') return; const f = ev.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()), items = Array.isArray(d) ? d : d.items; if (!Array.isArray(items)) throw 0;
   const have = new Set((await histAll()).map(e => e.id)); const add = items.filter(e => e && e.id && e.html && !have.has(e.id)); await histTx('readwrite', st => add.forEach(e => st.put(e))); toast('Đã nhập ' + add.length + ' báo giá'); histList(); } catch { toast('File không đúng định dạng lịch sử báo giá'); } ev.target.value = ''; }
 $('histBtn').onclick = histOpen; $('tabH').onclick = histOpen;
-if (Q.dateOn) Q.qdate = today(); syncQuote(); /* mở lại trang: giữ sản phẩm và báo giá đang làm gần nhất (chị 24/12) */ { if (!$('cProd').options.length) renderCalcSetup(); const lp = Q.lastProd, ok = lp && [...$('cProd').options].some(o => o.value === lp); if (ok) { $('cProd').value = lp; Q.pick = true; if (Q.lastY && $('cYears').querySelector(`option[value="${Q.lastY}"]`)) { $('cYears').value = String(Q.lastY); $('cYears2').value = String(Q.lastY); } $('calcCard').classList.remove('noprod'); } else { Q.pick = false; $('calcCard').classList.add('noprod'); } } renderPresets(); loadFields(); refresh(); calcUpdate(); window.__appOK = 1; checkNew(); upDone(); if (/^https?:/.test(location.protocol)) fetch('hop-dong.html', { method: 'HEAD', cache: 'no-store' }).then(r => { if (r.ok) { const t = $('tabHD'); t.hidden = false; t.style.display = 'inline-flex'; } }).catch(() => {}); /* nút sang công cụ hợp đồng khi trang có hop-dong.html (24/12) */ { const nb = document.getElementById('nojs'); if (nb && !window.__errs.length) nb.remove(); }
+if (Q.dateOn) Q.qdate = today(); syncQuote(); /* mở lại trang: giữ sản phẩm và báo giá đang làm gần nhất (chị 24/12) */ { if (!$('cProd').options.length) renderCalcSetup(); const lp = Q.lastProd, ok = lp && [...$('cProd').options].some(o => o.value === lp); if (ok) { $('cProd').value = lp; Q.pick = true; if (Q.lastY && $('cYears').querySelector(`option[value="${Q.lastY}"]`)) { $('cYears').value = String(Q.lastY); $('cYears2').value = String(Q.lastY); } $('calcCard').classList.remove('noprod'); } else { Q.pick = false; $('calcCard').classList.add('noprod'); } } renderPresets(); loadFields(); refresh(); calcUpdate(); window.__appOK = 1; checkNew(); upDone(); if (/^https?:/.test(location.protocol)) fetch('hop-dong.html', { method: 'HEAD', cache: 'no-store' }).then(r => { if (r.ok) { ['tabHD', 'tabDN', 'tabHT'].forEach(k => { const t = $(k); t.hidden = false; t.style.display = 'inline-flex'; }); } }).catch(() => {}); /* nút sang công cụ hợp đồng khi trang có hop-dong.html (24/12) */ { const nb = document.getElementById('nojs'); if (nb && !window.__errs.length) nb.remove(); }
 })();
 </script>
 </body>
