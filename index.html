@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="106">
+<meta charset="utf-8"><meta name="app-ver" content="107">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -368,12 +368,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v106 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v107 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v106 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v107 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v106</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v107</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -572,7 +572,9 @@ const DV_DESC = (n, y) => `Lưu trữ tối đa ${n} hóa đơn trong ${y} năm\
 const LD = (n, y) => `- Không giới hạn tính năng\n- Không giới hạn số lượng chứng từ\n- Số lao động tối đa: ${n} lao động/năm\n- Thời gian sử dụng: ${y} năm`;
 const nf = n => n.toLocaleString('vi-VN');
 // AMIS Thuế TNCN / AMIS BHXH: 240.000/năm cho 30 người, thêm 80.000/10 người/năm; từ năm thứ 2 giảm 10% (giá mặc định, không cần voucher)
-const LDP = (n, y) => { const P = 240000 + Math.ceil(Math.max(0, n - 30) / 10) * 80000, d = Math.round(P * 0.1 * (y - 1)); return { P, price: P * y, d, total: P * y - d }; };
+// Chiết khấu số lượng lớn AMIS BHXH / Thuế TNCN (chính sách chị gửi 26/12): 100–199 người 5%, 200–299 10%, từ 300 15%; tính sau mức giảm 10% từ năm thứ 2 (khớp đúng bảng giá cũ)
+const LDCK = n => n >= 300 ? 15 : n >= 200 ? 10 : n >= 100 ? 5 : 0;
+const LDP = (n, y) => { const P = 240000 + Math.ceil(Math.max(0, n - 30) / 10) * 80000, d0 = Math.round(P * 0.1 * (y - 1)), ck = LDCK(n), total = Math.round((P * y - d0) * (100 - ck) / 100); return { P, price: P * y, d: P * y - total, total, ck }; };
 const LD_PROMO = d => d ? 'Tặng Voucher giảm ' + nf(d) + 'đ' : '';
 const LD_OLD = { tncn: [[30,1,240000,0],[30,2,480000,24000],[30,3,720000,48000],[40,2,640000,32000],[40,3,960000,64000],[50,3,1200000,80000],[100,3,2400000,272000],[150,3,3600000,408000],
      [30,5,1200000,96000],[40,5,1600000,128000],[50,5,2000000,160000],[60,5,2400000,192000],[70,5,2800000,224000],[80,5,3200000,256000],[90,5,3600000,288000],[100,5,4000000,504000],[110,5,4400000,554400],[120,5,4800000,604800],[150,5,6000000,756000],[200,5,8000000,1376000],
@@ -2146,7 +2148,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 106;
+var APPV = 107;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); } catch (e) {}
@@ -2551,7 +2553,7 @@ function cksAdj(r, mon, total) {
 }
 var isLd = () => !isCalc() && ['tncn', 'bhxh'].includes((secCur() || {}).id);
 var ldNY = r => { const m = /(\d+) lao động\D+(\d+) năm/.exec(r.name || ''); return m ? [+m[1], +m[2]] : [0, 0]; };
-var ldState = () => { if (!isLd()) return ''; const n = num($('cLdN').value), y = num($('cLdY').value); if (!n || !y) return ''; return secCur().rows.find(r => { const a = ldNY(r); return a[0] === n && a[1] === y; }) ? 'table' : n >= 100 ? 'big' : 'formula'; };
+var ldState = () => { if (!isLd()) return ''; const n = num($('cLdN').value), y = num($('cLdY').value); if (!n || !y) return ''; return secCur().rows.find(r => { const a = ldNY(r); return a[0] === n && a[1] === y; }) ? 'table' : 'formula'; };
 var pickRow = () => { if (isLd()) { const n = num($('cLdN').value), y = num($('cLdY').value); const hit = n && y && secCur().rows.find(r => { const a = ldNY(r); return a[0] === n && a[1] === y; }); if (hit) return hit;
   if (n && y) { const x = LDP(n, y), s = secCur();
     return { id: 'ld', name: s.id === 'bhxh' ? `Gói cho ${n} lao động sử dụng ${y} năm` : `Gói cho ${n} lao động trong ${y} năm`, sub: '', price: x.price, promo: LD_PROMO(x.d), total: x.total, desc: LD(n, y), best: false }; } }
@@ -2739,7 +2741,7 @@ $('cMon').onchange = () => { $('cMon').dataset.user = 1; calcUpdate(); if ($('cM
 $('cMonN').addEventListener('input', () => calcUpdate());
 function ldUI() { const ld = isLd(), st = ldState(), big = st === 'big'; $('cDiscSel').hidden = ld && !big; document.querySelector('label[for=cDiscSel]').hidden = ld && !big;
   if (ld && !big && $('cDiscSel').value !== 'auto') { $('cDiscSel').value = 'auto'; $('cDisc').hidden = true; }
-  $('ldMsg').innerHTML = st === 'table' ? '✓ Có trong bảng giá: lấy đúng giá bảng' : st === 'formula' ? 'Tính theo công thức (giảm 10% từ năm thứ 2)' : big ? '<b style="color:#c0392b">⚠ Từ 100 người, không có trong bảng giá: đang tính theo công thức, kiểm tra lại chính sách giảm cho nhiều người dùng. Có thể tự điền tiền giảm ở ô Voucher.</b>' : ''; }
+  $('ldMsg').innerHTML = st === 'table' ? '✓ Có trong bảng giá: lấy đúng giá bảng' : st === 'formula' ? (() => { const n = num($('cLdN').value), ck = LDCK(n); return 'Tính theo chính sách: giảm 10% từ năm thứ 2' + (ck ? ` + chiết khấu ${ck}% số lượng lớn (${n >= 300 ? 'từ 300' : n >= 200 ? '200–299' : '100–199'} người)` : ''); })() : big ? '<b style="color:#c0392b">⚠ Từ 100 người, không có trong bảng giá: đang tính theo công thức, kiểm tra lại chính sách giảm cho nhiều người dùng. Có thể tự điền tiền giảm ở ô Voucher.</b>' : ''; }
 ['cLdN', 'cLdY'].forEach(id => $(id).addEventListener('input', () => { cNameManual = false; cPriceManual = false; ldUI(); calcUpdate(); }));
 $('giftPol').onclick = e => { const b = e.target.closest('button'); if (!b) return; Q.giftPol = b.dataset.v === '1'; save(); $('giftPol').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
   $('cSubOff').querySelectorAll('[data-u=g]').forEach(i => { delete i.dataset.user; delete i.dataset.q; }); renderQuick(); cPriceManual = false; calcUpdate(); refresh(); };
