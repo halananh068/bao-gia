@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="108">
+<meta charset="utf-8"><meta name="app-ver" content="109">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -33,7 +33,7 @@ header.top h1 small{font-weight:400;opacity:.8;font-size:13px;margin-left:8px}
 .tabs button{background:transparent;color:#fff;border:0;min-height:34px}
 .tabs button.on{background:#fff;color:var(--blue);font-weight:600}
 main{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;padding:18px;align-items:start;max-width:2200px;margin:0 auto}
-.pzoom{zoom:var(--pz,1)}body.nozoom .pzoom{zoom:1}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.pzoom{width:210mm;transform:scale(var(--pz,1));transform-origin:0 0}body.nozoom .pzoom{transform:none}/* thu nhỏ xem trước bằng transform thay cho zoom: Safari/iPhone (Zalo) vẽ zoom lệch chữ đè dòng kẻ (chị 26/12) */
 @media(min-width:981px){.side .opts{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.side .opt{padding:6px 9px;gap:6px}.side .opt input{width:16px;height:16px}.side .opt b{font-size:14.5px}.side .opt small{font-size:12px;line-height:1.3}.side .opt small em{font-size:13.5px}.side label,.side select,.side input,.side button{font-size:15px}.side .card>h3{font-size:17px}.ad{font-size:15px}}
 /* gói hóa đơn đầu ra: chữ nhỏ hơn để hiện nhiều gói (chị yêu cầu 23/12) */
 .qsm .opts{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))!important;gap:6px!important}.qsm .opt{padding:6px 8px!important;gap:5px!important}.qsm .opt b{font-size:13px!important}.qsm .opt small{font-size:11.5px!important;line-height:1.3!important}.qsm .opt small em{font-size:12px!important}.qsm .opt input{width:15px!important;height:15px!important}
@@ -275,7 +275,7 @@ label[for=qVou],label[for=cDiscSel],label[for=sV]{color:#c62828!important}
   main{display:block;padding:0}
   .paper{box-shadow:none;width:auto;padding:0;margin:0}
   .paperwrap{overflow:visible}
-  .pzoom{zoom:1!important}
+  .pzoom{zoom:1!important;transform:none!important;width:auto!important;margin:0!important}
   .part{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .paper th,.paper .sum td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
@@ -368,12 +368,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v108 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v109 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v108 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v109 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v108</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v109</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -2048,7 +2048,7 @@ function renderPaper() { renderSheetBar(); $('cust2').value !== (Q.cust || '') &
   if (Q.signBox) html += `<div class="signbox"><div>${BL('ĐẠI DIỆN CÔNG TY CỔ PHẦN MISA\n(Ký, ghi rõ họ tên và đóng dấu)')}</div></div>`;
   html += `<div class="sign">${BL((ls.get('mi_office', '') === 'hcm' ? OFFICE_HCM : catalog.office) + '\nNgười liên hệ: ' + (seller.sname || '……………') + (seller.stitle ? ' – ' + seller.stitle : '') + '\nMobile: ' + (seller.sphone || '……………') + '\n' + (Q.dateOn && Q.qdate ? 'Ngày báo giá: ' + vnDate(Q.qdate) + '\n' : '') + 'Xin chân thành cảm ơn sự hợp tác của Quý khách!')}</div>`;
   if (DC) html += `<div class="deco deco-b"><img class="dimg" src="${DC.b}" alt="Trang trí"></div>`;
-  $('paper').innerHTML = html; { const P = $('paper'), on = ls.get('mi_deco', '') === 'tet2'; P.classList.toggle('dwm', on); P.style.backgroundImage = on ? `url(${TET2_WMT}),url(${TET2_WMB})` : ''; } fitKm($('paper')); sumUI(sumA, multi); accUI();
+  $('paper').innerHTML = html; fitLater(); { const P = $('paper'), on = ls.get('mi_deco', '') === 'tet2'; P.classList.toggle('dwm', on); P.style.backgroundImage = on ? `url(${TET2_WMT}),url(${TET2_WMB})` : ''; } fitKm($('paper')); sumUI(sumA, multi); accUI();
   if (focusT) { const f = focusT; focusT = null;
     const el = (f.row && $('paper').querySelector(`tr[data-r="${CSS.escape(f.row)}"]`)) || $('paper').querySelector(`h4[data-s="${CSS.escape(f.sec)}"]`) || (f.plan && $('paper').querySelector('.plan-h'));
     if (el && matchMedia('(min-width:981px)').matches) {
@@ -2151,7 +2151,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 108;
+var APPV = 109;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); } catch (e) {}
@@ -2174,7 +2174,7 @@ setInterval(() => { if (upPend) upTry(false); }, 15000); setInterval(() => { if 
 function upDone() { let u = null; try { u = JSON.parse(sessionStorage.getItem('mq_upd') || 'null'); sessionStorage.removeItem('mq_upd'); } catch (e) {} if (!u || APPV < u.v) return;
   setTimeout(() => { const sd = document.querySelector('.side'); if (sd) sd.scrollTop = u.side || 0; scrollTo(0, u.win || 0); toast('Đã cập nhật bản mới v' + APPV); }, 700); }
 function saveBlob(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
-function fitPaper() { const w = document.querySelector('.paperwrap'), pz = document.querySelector('.pzoom'); if (!w || !pz) return; const need = 794 + 4, z = document.body.classList.contains('pbig') ? 1 : Math.min(1, Math.max(.3, (w.clientWidth - 4) / need)); const v = z.toFixed(3); if (pz.style.getPropertyValue('--pz') !== v) pz.style.setProperty('--pz', v); }
+function fitPaper() { const w = document.querySelector('.paperwrap'), pz = document.querySelector('.pzoom'); if (!w || !pz) return; const need = 794 + 4, z = document.body.classList.contains('pbig') ? 1 : Math.min(1, Math.max(.3, (w.clientWidth - 4) / need)); const v = z.toFixed(3); if (pz.style.getPropertyValue('--pz') !== v) pz.style.setProperty('--pz', v); const pw = pz.offsetWidth || 794, ph = pz.offsetHeight; pz.style.marginRight = (-(pw * (1 - z))).toFixed(1) + 'px'; pz.style.marginBottom = (-(ph * (1 - z))).toFixed(1) + 'px'; }
 var fitT; const fitLater = () => { cancelAnimationFrame(fitT); fitT = requestAnimationFrame(fitPaper); }; addEventListener('resize', fitLater); addEventListener('load', fitLater); setTimeout(fitPaper);
 function pdfStage() { pdfStageClear(); const box = document.createElement('div'); box.id = 'pdfStage';
   box.style.cssText = 'position:absolute;left:0;top:0;width:194mm;background:#fff;z-index:-1;pointer-events:none';
