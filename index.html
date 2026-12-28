@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="129">
+<meta charset="utf-8"><meta name="app-ver" content="130">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -390,12 +390,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v129 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v130 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v129 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v130 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v129</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v130</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -909,6 +909,7 @@ const T = {
 };
 const yr = (y, l) => l ? y + (+y === 1 ? ' year' : ' years') : y + '年';
 const P = [
+  [/^Phí thuê bao phần mềm meInvoice(?: (\d+) năm)?$/, m => [`MISA meInvoice subscription fee${m[1] ? ' for ' + yr(m[1], 1) : ''}`, `MISA meInvoice${m[1] ? m[1] + '年' : ''}订阅费`]],
   [/^Phí duy trì phần mềm hóa đơn(?: (\d+) năm)?$/, m => [`Invoice software maintenance fee${m[1] ? ' for ' + yr(m[1], 1) : ''}`, `发票软件${m[1] ? m[1] + '年' : ''}维护费`]],
   [/^Phí duy trì phần mềm AMIS WeSign(?: (\d+) năm)?$/, m => [`AMIS WeSign maintenance fee${m[1] ? ' for ' + yr(m[1], 1) : ''}`, `AMIS WeSign${m[1] ? m[1] + '年' : ''}维护费`]],
   [/^Tính 1 lần cho cả (gói|combo)(?: \((\d+) năm\))?$/, m => [`Charged once for the whole ${m[1] === 'combo' ? 'combo' : 'package'}${m[2] ? ' (' + yr(m[2], 1) + ')' : ''}`, `整个${m[1] === 'combo' ? '组合' : '套餐'}只收一次${m[2] ? '（' + m[2] + '年）' : ''}`]],
@@ -1978,7 +1979,7 @@ function splitRows(g, ws, tyOn) { const out = [], f0 = g.find(c => +c.fee > 0), 
       const L = String(c.promo || '').split('\n').filter(Boolean), gifts = L.filter(l => GIFT.test(l)), vl = L.filter(l => !GIFT.test(l)), pc = vl.length && vl.every(l => PCT.test(l)) && !/phí duy trì|phần hóa đơn/i.test(vl.join(' '));
       r.price = P - F; r.total = T - (F - fo); const io = D - fo;
       r.promo = [...(io ? (pc && fo ? vl : pc ? vl : [`Giảm ${money(io)}đ`]) : []), ...gifts].join('\n');
-      feeRow = { ...c, _mg: '', _sp: sp, _fee: 1, best: false, sub: '', name: ws ? `Phí duy trì phần mềm AMIS WeSign${y && !(tyOn && +tyOn === +y) ? ' ' + y + ' năm' : ''}` : `Phí duy trì phần mềm hóa đơn${y && !(tyOn && +tyOn === +y) ? ' ' + y + ' năm' : ''}`,
+      feeRow = { ...c, _mg: '', _sp: sp, _fee: 1, best: false, sub: '', name: ws ? `Phí duy trì phần mềm AMIS WeSign${y && !(tyOn && +tyOn === +y) ? ' ' + y + ' năm' : ''}` : `Phí thuê bao phần mềm meInvoice${y && !(tyOn && +tyOn === +y) ? ' ' + y + ' năm' : ''}`,
         price: F, total: F - fo, promo: fo ? (pc && io ? vl.join('\n') : pc && !io ? vl.join('\n') : `Giảm ${money(fo)}đ`) : '', desc: `Tính 1 lần cho cả gói${y ? ' (' + y + ' năm)' : ''}`, sd: '', _rid: c._rid + '+fee' }; }
     out.push(r); });
   if (feeRow) out.push(feeRow);
@@ -2250,7 +2251,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 129;
+var APPV = 130;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); } catch (e) {}
@@ -3341,8 +3342,14 @@ function cdnCalc(S, map) { const cfg = catalog.calc.find(c => c.id === 'dau_ra')
   const L = S.ld || {}, ldp = [['tn', 'Thuế TNCN'], ['bh', 'BHXH']].filter(([k]) => +L[k]).map(([k, lab]) => { const ln = ldN(L, k), x = LDP(ln, +L[k]); return { k, lab, y: +L[k], n: ln, price: x.price, off: x.d, total: x.total }; });
   const hdB = inv + fee, hdOff = vk === 'dn' ? Math.round(hdB * pct / 100) : mOff, ckOff = off - hdOff, dur = durTxt(+S.cy * 12 + mon);
   const ckDs = S.ck === 'cks_combo' ? `${dur} chữ ký số từ xa\n+ ${dur} sử dụng USB Token` : S.ck === 'cks_token' ? `${dur} sử dụng USB Token` : `${dur} chữ ký số từ xa`;
+  // chị 28/12 "Hiện chi tiết": thành tiền riêng từng loại HĐ và phí thuê bao (giá gói HĐ không cộng phí)
+  const pOff = {}; let feeO = 0;
+  if (vk === 'dn') { parts.forEach(p => { pOff[p.k] = Math.round(p.cb.cost * pct / 100); }); feeO = hdOff - parts.reduce((a, p) => a + pOff[p.k], 0); }
+  else parts.forEach(p => { const sel = vt[p.k] || 'pol', o = (tL.find(t => t[0] === p) || [])[1] || 0, F = parts[0].k === p.k ? fee : 0; let fo = 0;
+    if (F && o) fo = /^f\d+$/.test(sel) ? o : sel === 'inv20' ? 0 : p.k === 'gtgt' && !['alt25', 'tp', 'amt'].includes(sel) && !/^t\d/.test(sel) ? Math.min(o, Math.round(F * fdP / 100)) : Math.round(o * F / (p.cb.cost + F));
+    pOff[p.k] = o - fo; feeO += fo; });
   const grp = [{ name: parts.map(p => `Gói ${money(p.cb.qty)} ${HNm[p.k]}`).join('\n+ ') + (fee ? ` – ${S.y} năm phí thuê bao` : ` – ${S.y} năm`), price: hdB, promo: [pct ? `Giảm ${pct}% combo hóa đơn + chữ ký số` : vLine, row && mon ? `Tặng thêm ${mon} tháng sử dụng chữ ký số` : ''].filter(Boolean).join('\n'), total: hdB - hdOff, desc: parts.map(p => `Tổng ${money(p.cb.qty + (gq && p.k === 'gtgt' ? gq : 0))} số ${HNm[p.k]}`).join('\n+ ') + (fee ? ` + ${S.y} năm phí thuê bao` : ''),
-      parts: parts.map(p => ({ name: `Gói ${money(p.cb.qty)} ${HNm[p.k]}`, price: p.cb.cost, desc: `Tổng ${money(p.cb.qty + (gq && p.k === 'gtgt' ? gq : 0))} số ${HNm[p.k]}${gq && p.k === 'gtgt' ? ` (mua ${money(p.cb.qty)} + tặng ${money(gq)})` : ''}` })), fee, y: S.y },
+      parts: parts.map(p => ({ name: `Gói ${money(p.cb.qty)} ${HNm[p.k]}`, price: p.cb.cost, total: p.cb.cost - (pOff[p.k] || 0), desc: `Tổng ${money(p.cb.qty + (gq && p.k === 'gtgt' ? gq : 0))} số ${HNm[p.k]}${gq && p.k === 'gtgt' ? ` (mua ${money(p.cb.qty)} + tặng ${money(gq)})` : ''}` })), fee, feeT: fee - feeO, y: S.y },
     ...(row ? [{ name: `Gói ${S.cy} năm chữ ký số ${S.ck === 'cks_combo' ? 'từ xa + USB Token' : S.ck === 'cks_token' ? 'USB Token' : 'từ xa'}`, price: ckP, promo: '', total: ckP - ckOff, desc: ckDs }] : []),
     ...ldp.map(x => ({ ld: 1, name: `${x.lab} gói ${x.n} nhân sự`, price: x.price, promo: x.off ? `Giảm ${money(x.off)}đ` : '', total: x.total, desc: `${x.y} năm sử dụng phần mềm ${x.lab === 'BHXH' ? 'BHXH' : 'Thuế TNCN'}` }))];
   if (!ldp.length) return { parts, inv, fee, ckP, ckN, polMon, mon, list, pct, off, mOff, cOff, gq, vk, vk0, total, name, desc, promo, row, grp };
@@ -3416,9 +3423,9 @@ function cdnGrpHtml(r, rows, nd) { const G = rows.filter(x => x.grp && x.grp.len
   const hdPro = [r.grp[0].promo, ck ? r.grp[1].promo : ''].filter(Boolean).join('\n');
   // chị 28/12 "Hiện chi tiết": từng loại hóa đơn + phí duy trì mỗi thứ 1 dòng giá riêng; ưu đãi chung HĐ + CKS, thành tiền phần hóa đơn gộp 1 ô
   const g0 = r.grp[0], dt = splitOn('cdn') && g0.parts && (g0.parts.length > 1 || +g0.fee > 0);
-  const dtRows = () => { const H = [...g0.parts.map(p => ({ name: `${p.name} ${g0.y} năm`, price: p.price, desc: p.desc })), ...(+g0.fee > 0 ? [{ name: `Phí duy trì phần mềm hóa đơn ${g0.y} năm`, price: +g0.fee, desc: 'Tính 1 lần cho cả combo' }] : [])], nh = H.length;
+  const dtRows = () => { const H = [...g0.parts.map(p => ({ name: `${p.name} ${g0.y} năm`, price: p.price, total: p.total, desc: p.desc })), ...(+g0.fee > 0 ? [{ name: `Phí thuê bao phần mềm meInvoice ${g0.y} năm`, price: +g0.fee, total: g0.feeT, desc: 'Tính 1 lần cho cả combo' }] : [])], nh = H.length, own = H.every(g => g.total != null);
     const ds = g => nd ? '' : `<td class="ds" style="white-space:normal">${BL(g.desc).replace(/\n/g, '<br>')}</td>`, nm = (g, j) => `<td class="nm">${j === 0 && G.length > 1 ? `<span class="noprint ordb"><i class="drg" draggable="true" title="Kéo thả để đổi chỗ combo">⠿</i></span>` : ''}${BL(g.name).replace(/\n/g, '<br>')}</td><td class="pr">${money(g.price)}</td>`;
-    return H.map((g, j) => `<tr class="cgrp" data-r="${rid}">${nm(g, j)}${j === 0 ? `<td class="km" rowspan="${nh + (ck ? 1 : 0)}">${hdPro ? KM(hdPro) : ''}</td><td class="tt" rowspan="${nh}">${money(g0.total)}</td>` : ''}${ds(g)}</tr>`).join('')
+    return H.map((g, j) => `<tr class="cgrp" data-r="${rid}">${nm(g, j)}${j === 0 ? `<td class="km" rowspan="${nh + (ck ? 1 : 0)}">${hdPro ? KM(hdPro) : ''}</td>` : ''}${own ? `<td class="tt">${money(g.total)}</td>` : j === 0 ? `<td class="tt" rowspan="${nh}">${money(g0.total)}</td>` : ''}${ds(g)}</tr>`).join('')
       + r.grp.slice(1).map((g, j) => `<tr class="cgrp" data-r="${rid}">${nm(g, 1)}${j === 0 && ck ? '' : `<td class="km">${g.promo ? KM(g.promo) : ''}</td>`}<td class="tt">${money(g.total)}</td>${ds(g)}</tr>`).join(''); };
   const td = (g, j) => `<td class="nm">${j === 0 && G.length > 1 ? `<span class="noprint ordb"><i class="drg" draggable="true" title="Kéo thả để đổi chỗ combo">⠿</i></span>` : ''}${BL(g.name).replace(/\n/g, '<br>')}</td><td class="pr">${money(g.price)}</td>`
     + (j === 0 ? `<td class="km"${ck ? ' rowspan="2"' : ''}>${hdPro ? KM(hdPro) : ''}</td>` : j === 1 && ck ? '' : `<td class="km">${g.promo ? KM(g.promo) : ''}</td>`)
