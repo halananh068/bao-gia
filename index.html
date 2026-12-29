@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="143">
+<meta charset="utf-8"><meta name="app-ver" content="144">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -38,7 +38,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.pzoom{width:210mm;tran
 /* gói hóa đơn đầu ra: chữ nhỏ hơn để hiện nhiều gói (chị yêu cầu 23/12) */
 .qsm .opts{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))!important;gap:6px!important}.qsm .opt{padding:6px 8px!important;gap:5px!important}.qsm .opt b{font-size:13px!important}.qsm .opt small{font-size:11.5px!important;line-height:1.3!important}.qsm .opt small em{font-size:12px!important}.qsm .opt input{width:15px!important;height:15px!important}
 .tmtt{font-style:normal;display:inline-block;margin-left:4px;padding:0 4px;border-radius:4px;background:#fde7d4;color:#9a3412;font-size:10px;line-height:15px;vertical-align:2px;white-space:nowrap}.paper .nw{white-space:nowrap}.qcnt{display:inline-block;margin-left:4px;padding:0 6px;border-radius:9px;background:#075e6e;color:#fff;font-size:11px;line-height:17px}.on .qcnt{background:#fff;color:#075e6e}.paper .cbwarn{border:1px dashed #d97706;color:#b45309;background:#fff8eb;padding:6px 10px;margin:8px 0;font-size:12.5px}.paper.pdfmode .cbwarn{display:none}.addl.adx{max-height:460px}.adx .axr{border-bottom:1px solid var(--line);padding:6px 0}.adx .axh{display:flex;align-items:center;gap:6px}.adx .axm{display:flex;flex-direction:column}.adx .axm .lnk{font-size:11px;line-height:12px;padding:0 3px}.adx .axn{flex:1;min-width:0;font-size:13px;padding:4px 6px}.adx .axe{display:flex;flex-wrap:wrap;align-items:end;gap:6px;margin:4px 0 0 26px;font-size:12px}.adx .axe label{display:flex;flex-direction:column;font-size:11.5px}.adx .axe input,.adx .axe select{width:110px;font-size:13px;padding:3px 5px}.adx .axd{display:flex;gap:4px}.adx .axd input{width:80px}.adx .axe b{color:var(--red);margin-left:auto;font-size:13px}.bhy{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 8px;font-size:13.5px}.bhy button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-weight:700;color:inherit;cursor:pointer}.bhy button.on{background:#0b8fb3;border-color:#0b8fb3;color:#fff}.myrow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:6px 0 2px;font-size:13px}.myrow button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font:inherit;font-weight:700;color:inherit;cursor:pointer;min-height:32px}.myrow button.on{background:#0b8fb3;border-color:#0b8fb3;color:#fff}.paper .deco{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:2px 0 4px}.paper .deco .dc{height:44px;width:auto;flex:none}.paper .deco.tet .dc,.deco.tet2 .dc{height:54px}.deco.tet2 .dgreet{font-size:14.5px}
-.paper.dwm{background-repeat:no-repeat,no-repeat;background-size:100% auto,100% auto;background-position:top center,bottom center;-webkit-print-color-adjust:exact;print-color-adjust:exact}.paper .deco.tet .dgreet{font-size:14.5px}.paper .deco .dimg{width:100%;height:auto;display:block}.paper .deco-b{margin-top:6px;line-height:0}.paper .dgreet{flex:1;text-align:center;margin:0;font-size:13px;line-height:1.4}.cdnN{white-space:pre-line;line-height:1.4}.paper table.cdnT td.ds{white-space:pre;font-size:10.5px}.cdnKept .red{color:var(--red)}.cdnMode button{font-weight:800}.cdnPre{border:1px solid #b9dfe8;background:#f5fbfd;border-radius:10px;padding:6px 8px;margin:0 0 8px}.cdnPre .qf{margin-top:6px;padding:4px 8px 8px}.cdnDraft{position:sticky;bottom:8px;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.15);border:2px dashed #f0a500;background:#fffbea;border-radius:10px;padding:8px 10px;margin:10px 0;font-size:13.5px;line-height:1.5}.cdnKept{border:1px solid #9fd3c7;background:#f0faf7;border-radius:10px;padding:8px 10px;margin:0 0 10px;font-size:13.5px}.cdnKept .ck1{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 0;border-top:1px dashed #cfe8e1}.cdnKept .ckb{display:flex;gap:4px;flex:none}.qwarn{font-style:normal;color:#b45309;font-size:11.5px}.qbig>summary{cursor:pointer;color:#075e6e;font-size:13px;padding:4px 0}@media(min-width:981px){.qsm .opts{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))!important}.qsm .opt b{font-size:14px!important}.qsm .opt small{font-size:12.5px!important}.qsm .opt small em{font-size:13px!important}}
+.paper.dwm{background-repeat:no-repeat,no-repeat;background-size:100% auto,100% auto;background-position:top center,bottom center;-webkit-print-color-adjust:exact;print-color-adjust:exact}.paper .deco.tet .dgreet{font-size:14.5px}.paper .deco .dimg{width:100%;height:auto;display:block}.paper .deco-b{margin-top:6px;line-height:0}.paper .dgreet{flex:1;text-align:center;margin:0;font-size:13px;line-height:1.4}.cdnN{white-space:pre-line;line-height:1.4}.paper table.cdnT td.ds{white-space:pre-line;font-size:12px}.cdnKept .red{color:var(--red)}.cdnMode button{font-weight:800}.cdnPre{border:1px solid #b9dfe8;background:#f5fbfd;border-radius:10px;padding:6px 8px;margin:0 0 8px}.cdnPre .qf{margin-top:6px;padding:4px 8px 8px}.cdnDraft{position:sticky;bottom:8px;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.15);border:2px dashed #f0a500;background:#fffbea;border-radius:10px;padding:8px 10px;margin:10px 0;font-size:13.5px;line-height:1.5}.cdnKept{border:1px solid #9fd3c7;background:#f0faf7;border-radius:10px;padding:8px 10px;margin:0 0 10px;font-size:13.5px}.cdnKept .ck1{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 0;border-top:1px dashed #cfe8e1}.cdnKept .ckb{display:flex;gap:4px;flex:none}.qwarn{font-style:normal;color:#b45309;font-size:11.5px}.qbig>summary{cursor:pointer;color:#075e6e;font-size:13px;padding:4px 0}@media(min-width:981px){.qsm .opts{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))!important}.qsm .opt b{font-size:14px!important}.qsm .opt small{font-size:12.5px!important}.qsm .opt small em{font-size:13px!important}}
 .side{display:flex;flex-direction:column;gap:12px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding-bottom:4px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
 .card>h3{margin:0 0 6px;font-size:15px;display:flex;align-items:center;gap:9px}
@@ -379,7 +379,7 @@ details.more[open]>summary{margin-bottom:6px}
 body *:not(.paper):not(.paper *){font-weight:700!important}
 .paper .signbox{display:flex;justify-content:flex-end;margin:14px 0 4px}
 .paper .signbox div{width:46%;text-align:center;font-weight:700;min-height:120px;white-space:pre-line}
-.paper .secblk{break-inside:avoid;page-break-inside:avoid}
+.paper .secblk{break-inside:avoid;page-break-inside:avoid}.paper .secblk.brk{break-inside:auto;page-break-inside:auto}
 .paper h4,.paper .part{break-after:avoid;page-break-after:avoid}
 .paper thead{display:table-header-group}
 .paper .sumt,.paper .signbox,.paper .foot{break-inside:avoid;page-break-inside:avoid}
@@ -396,12 +396,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v143 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v144 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v143 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v144 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v143</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v144</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -2291,7 +2291,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 143;
+var APPV = 144;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); } catch (e) {}
@@ -2319,12 +2319,15 @@ var fitT; const fitLater = () => { cancelAnimationFrame(fitT); fitT = requestAni
 function pdfStage() { pdfStageClear(); const box = document.createElement('div'); box.id = 'pdfStage';
   box.style.cssText = 'position:absolute;left:0;top:0;width:194mm;background:#fff;z-index:-1;pointer-events:none';
   const el = $('paper').cloneNode(true); el.id = 'paperPdf'; el.classList.add('pdfmode'); el.style.cssText = 'width:194mm;max-width:none;margin:0;padding:2mm 3mm;box-shadow:none;border-radius:0;box-sizing:border-box'; el.querySelectorAll('.noprint,.drg,.ords,input').forEach(n => n.remove()); if (el.classList.contains('dwm')) el.style.backgroundImage = `url(${TET2_WMT}),url(${TET2_WMB})`;
-  box.appendChild(el); document.body.appendChild(box); return el; }
+  box.appendChild(el); document.body.appendChild(box);
+  /* chị 29/12: khối bảng cao hơn nửa trang thì cho ngắt giữa các dòng, không đẩy cả khối sang trang sau (trang 1 bị trắng) */
+  const pgH = el.getBoundingClientRect().width * (279 / 194); el.querySelectorAll('.secblk').forEach(b => { if (b.getBoundingClientRect().height > pgH * 0.45) b.classList.add('brk'); });
+  return el; }
 function pdfStageClear() { const b = document.getElementById('pdfStage'); if (b) b.remove(); }
 function pdfWorker() {
   const el = pdfStage(), sx = scrollX, sy = scrollY; scrollTo(0, 0);
   return html2pdf().set({ margin: [8, 8, 10, 8], filename: fileBase() + '.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 3, useCORS: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0, x: 0, y: 0, windowWidth: el.scrollWidth, width: el.scrollWidth, onclone: () => setTimeout(() => scrollTo(sx, sy)) },
-    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }, pagebreak: { mode: ['css', 'legacy'], avoid: ['.secblk', 'tr', 'h4', '.nbox', '.part', '.sign', 'li', '.nt', '.sumt', '.signbox', '.fbox', '.foot span.ln', '.foot i.tr'] } }).from(el);
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }, pagebreak: { mode: ['css', 'legacy'], avoid: ['.secblk:not(.brk)', 'tr', 'h4', '.nbox', '.part', '.sign', 'li', '.nt', '.sumt', '.signbox', '.fbox', '.foot span.ln', '.foot i.tr'] } }).from(el);
 }
 
 // PDF chữ thật (vector, bôi đen chọn được chữ), chị yêu cầu 23/12 vì PDF dạng ảnh bị nhờ.
@@ -2342,10 +2345,14 @@ async function vecPdf() {
   const rel = r => ({ x: r.left - R0.left, y: r.top - R0.top, w: r.width, h: r.height });
   // ngắt trang: khối nào không vừa phần còn lại của trang thì đẩy sang trang sau
   const shifts = [], offAt = y => shifts.reduce((a, s) => a + (y >= s[0] - 0.5 ? s[1] : 0), 0);
-  const AT = '.ph,h2,.to,.lead,.part,h4,.secblk,tr,.nt,.sumt,.signbox,.sign,.fbox,.deadline,.foot span.ln,.foot i.tr,span.ln,i.tr,.plan-h,li,img';
+  const AT = '.ph,h2,.to,.lead,.part,h4,.secblk:not(.brk),tr,.nt,.sumt,.signbox,.sign,.fbox,.deadline,.foot span.ln,.foot i.tr,span.ln,i.tr,.plan-h,li,img';
   const whole = new Set();
-  el.querySelectorAll(AT).forEach(a => { if (!vis(a)) return; for (let p = a.parentElement; p && p !== el; p = p.parentElement) if (whole.has(p)) return;
-    const r = rel(a.getBoundingClientRect()); if (r.h <= 0) return; if (r.h > H - 4) return; whole.add(a);
+  /* chị 29/12: mỗi GÓI COMBO (dải tiêu đề → dòng TỔNG) giữ trọn 1 trang nếu vừa, không cắt đôi ô Ưu đãi gộp */
+  const gEnd = new Map(), gSkip = new Set();
+  el.querySelectorAll('tr.ghead').forEach(h => { let n = h.nextElementSibling, last = h; while (n && !n.classList.contains('ghead')) { last = n; if (n.classList.contains('gsum')) break; n = n.nextElementSibling; } if (last !== h) gEnd.set(h, last); });
+  el.querySelectorAll(AT).forEach(a => { if (!vis(a) || gSkip.has(a)) return; for (let p = a.parentElement; p && p !== el; p = p.parentElement) if (whole.has(p)) return;
+    let r = rel(a.getBoundingClientRect()); if (r.h <= 0) return;
+    if (gEnd.has(a)) { const e = rel(gEnd.get(a).getBoundingClientRect()), gh = e.y + e.h - r.y; if (gh <= H * 0.6) { r = { x: r.x, y: r.y, w: r.w, h: gh }; for (let n = a.nextElementSibling; n; n = n.nextElementSibling) { gSkip.add(n); if (n === gEnd.get(a)) break; } } } if (r.h > H - 4) return; whole.add(a);
     const t = r.y + offAt(r.y), b = t + r.h, pg = Math.floor(t / H); if (b > (pg + 1) * H + 0.5) shifts.push([r.y, (pg + 1) * H - t + 2]); });
   const ppos = y => { const yy = y + offAt(y), pg = Math.floor(yy / H); return { pg, y: Y0 + (yy - pg * H) * k }; };
   const wmOn = el.classList.contains('dwm'), wm = () => { if (wmOn) try { doc.addImage(TET2_WM, 'PNG', 0, 0, 595.28, 841.89, 'tet2wm', 'FAST'); } catch (e) { console.warn(e); } }; wm(); /* hoa đào chìm: vẽ đầu mỗi trang, nằm dưới chữ */
