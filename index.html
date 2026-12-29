@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="153">
+<meta charset="utf-8"><meta name="app-ver" content="154">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -396,12 +396,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v153 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v154 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v153 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v154 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v153</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v154</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -454,7 +454,7 @@ window.__errs = []; (function () { var nb = document.getElementById('nojs');
       </div>
       <div class="polRow"><div id="giftPolBox" hidden><span class="lt">🎁 Tặng số <small>(GTGT 300–10.000: mua 1 tặng 1)</small></span><div class="seg" id="giftPol"><button type="button" data-v="1">Có</button><button type="button" data-v="0">Không</button></div></div>
       <div id="feePolBox" hidden><span class="lt">💲 Giảm phí duy trì <small>(theo chính sách)</small></span><div class="seg" id="feePol"><button type="button" data-v="1">Có</button><button type="button" data-v="0">Không</button></div></div></div>
-      <label class="chk" id="cXdCpdBox" style="margin:6px 0 4px" hidden><input type="checkbox" id="cXdCpd"> Hiện chi phí trên 1 hóa đơn xăng dầu ở cột Mô tả chi tiết (VD: "Chi phí chỉ 51đ/hóa đơn") <small class="hint">· mặc định tắt, máy này nhớ</small></label>
+      <label class="chk" id="cXdCpdBox" style="margin:6px 0 4px" hidden><input type="checkbox" id="cXdCpd"> Hiện chi phí trên 1 hóa đơn xăng dầu ở cột Mô tả chi tiết (VD: "(Chi phí ~ 54đ/hóa đơn)") <small class="hint">· mặc định tắt, máy này nhớ</small></label>
       <label class="chk" id="cWsCpdBox" style="margin:6px 0 4px" hidden><input type="checkbox" id="cWsCpd"> Hiện chi phí trên 1 tài liệu ở từng gói (VD: "Chi phí chỉ 9.917đ/tài liệu") <small class="hint">· mặc định tắt, máy này nhớ</small></label>
       <label class="chk" id="cWsCalcBox" style="margin:6px 0 4px" hidden><input type="checkbox" id="cWsCalc"> Hiện dòng "Cách tính tài liệu" trong mô tả dưới bảng <small class="hint">· mặc định ẩn, máy này nhớ lựa chọn</small></label>
       <div id="cSplitBox" class="splitBox" hidden><b>Cách hiện gói mua nhiều loại trên báo giá:</b> <span class="seg" id="cSplit"><button type="button" data-sp="0">Gộp chung</button><button type="button" data-sp="1">Hiện chi tiết</button></span><small class="hint" style="display:block">Gộp chung: cả gói 1 dòng (phí duy trì đã gồm). Hiện chi tiết: mỗi loại 1 dòng giá riêng, phí duy trì 1 dòng riêng, có dòng tổng. Máy này nhớ lựa chọn.</small></div>
@@ -1015,7 +1015,7 @@ const P = [
   [/^Mobile: (.+)$/, m => [`Mobile: ${m[1]}`, `手机：${m[1]}`]],
   [/^Email: (.+)$/, m => [`Email: ${m[1]}`, `邮箱：${m[1]}`]],
   [/^• (.+) chỉ tích hợp với chữ ký số USB Token hoặc chữ ký số từ xa của MISA$/, m => [`• ${m[1].replace('AMIS Thuế TNCN', 'AMIS PIT').replace('AMIS BHXH', 'AMIS Social Insurance')} only integrates with MISA USB Token or MISA remote digital signatures`, `• ${m[1].replace('AMIS Thuế TNCN', 'AMIS个税').replace('AMIS BHXH', 'AMIS社保')}仅支持MISA USB Token数字签名或MISA远程数字签名`]],
-  [/^Chi phí chỉ ([\d.]+)đ\/hóa đơn$/, m => [`Only ${m[1]} VND/invoice`, `每张发票仅${m[1]}越南盾`]],
+  [/^\(Chi phí ~ ([\d.]+)đ\/hóa đơn\)$/, m => [`(Cost ~ ${m[1]} VND/invoice)`, `（每张发票约${m[1]}越南盾）`]],
   [/^Chi phí chỉ ([\d.]+)đ\/tài liệu$/, m => [`Only ${m[1]} VND/document`, `每份文档仅${m[1]}越南盾`]],
   [/^Gói ([\d.]+) tin nhắn SMS$/, m => [`${m[1]} SMS package`, `${m[1]}条短信套餐`]],
   [/^Gói ([\d.]+) lượt xác thực eKYC$/, m => [`${m[1]} eKYC verifications package`, `${m[1]}次eKYC验证套餐`]],
@@ -2164,7 +2164,7 @@ function renderPaper() { window.__cdnOn = 0; renderSheetBar(); $('cust2').value 
         r.sd = n && y ? `Tổng ${money(n * y)} giao dịch trong ${y} năm` : ''; });
       if (q.id === 'bankhub') rows.forEach(r => { r.sd = ''; r.desc = ''; }); // chị chốt 24/12: BankHub bỏ cột mô tả (tên gói đã ghi tổng giao dịch)
       if (/^hd_/.test(q.id) && ls.get('mi_xdCpd', false) === true) rows.forEach(r => { if (r._sec !== 'hd_xd' || r._gh || r._tot || !(r.total > 0)) return; /* chị 29/12: HĐ xăng dầu ghi chi phí trên 1 hóa đơn ở Mô tả (ô tích, mặc định tắt) */
-        const t = hdTotal(r._r, r._E, r._sec, false), n = num((/Tổng ([\d.]+)/.exec(t) || [])[1] || 0); if (!n) return; r.sd = (r.sd || t) + '\nChi phí chỉ ' + money(Math.round(r.total / n)) + 'đ/hóa đơn'; });
+        const t = hdTotal(r._r, r._E, r._sec, false), n = num((/Tổng ([\d.]+)/.exec(t) || [])[1] || 0); if (!n) return; r.sd = (r.sd || t) + '\n(Chi phí ~ ' + money(Math.round(r.total / n)) + 'đ/hóa đơn)'; });
       if (q.id === 'bankhub' && false && rows.some(r => r.sd)) rows.forEach(r => { if (r.sd) return; const m = /([\d.]+) giao dịch(?:,)? (?:trong|sử dụng) (\d+) năm/.exec((r._r.name || '') + ' ' + (r.desc || '')); r.sd = m ? `Tổng ${m[1]} giao dịch trong ${m[2]} năm` : String(r.desc || '').split('\n')[0]; }); // có cả gói sẵn + tự setup: dòng tự setup cũng ghi tổng (chị chốt 23/12)
       let cw = ''; if (/^wesign/.test(q.id)) { const xs = [...new Set(rows.filter(r => r._xs).map(r => cksBase(r._xs)))]; if (xs.length) s.notes = [s.notes, ...xs.map(id => fN((secOf(id) || {}).notes || ''))].filter(Boolean).join('\n'); } if (/^wesign/.test(q.id)) rows.forEach(r => { r.name = String(r.name || '').replace(/HĐLĐ\*/g, 'HĐLĐ'); }); if (/^wesign/.test(q.id)) rows.forEach(r => { if (!r._mg && !r._xk && /^wesign(_hdld)?$/.test(r._sec) && r._o && r._o[0]) r._cpd = Math.round((+r.total || 0) / r._o[0]); }); if (/^wesign/.test(q.id) && rows.some(r => r._mg)) { const cb = wsCombine(rows, tyOn); rows.splice(0, rows.length, ...cb); } if (/^hd_/.test(q.id)) { const cb = hdCombine(rows, tyOn); if (cb.rows) rows.splice(0, rows.length, ...cb.rows); if (cb.warn) cw = cb.warn; }
       const spL = [...new Set(rows.filter(r => r._sp).map(r => r._sp))], spN = r => spL.indexOf(r._sp) + 1;
@@ -2300,7 +2300,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 153;
+var APPV = 154;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); } catch (e) {}
