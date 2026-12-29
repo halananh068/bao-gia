@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="145">
+<meta charset="utf-8"><meta name="app-ver" content="146">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -197,11 +197,11 @@ label[for=qVou],label[for=cDiscSel],label[for=sV]{color:#c62828!important}
 .polRow .seg{margin:0!important;padding:2px!important;gap:3px!important;flex-wrap:nowrap;background:#fff!important}.polRow .seg button{flex:0 0 auto!important;min-height:26px!important;padding:2px 12px!important;font-size:12.5px!important}
 #giftPol button.on{background:#e67e22!important;border-color:#e67e22!important;color:#fff!important}#feePol button.on{background:#7e57c2!important;border-color:#7e57c2!important;color:#fff!important}
 /* combo kèm TNCN/BHXH: dòng TỔNG GÓI */
-.paper .qt tr.ghead td{background:#e3eefc!important;border-left:5px solid #0b5394!important;color:#0b3d6e!important;font-weight:800;text-align:left;padding:6px 10px;font-size:13.5px;letter-spacing:.3px}.paper .qt tr.ghead .gn,.paper .qt tr.ghead .gn .ln{color:#0b3d6e!important}.paper .qt tr.ghead .gt,.paper .qt tr.ghead .gt .ln{color:#0b3d6e!important;font-weight:700}.paper .qt tr.ghead .ga,.paper .qt tr.ghead .ga .ln{color:#d0021b!important;font-size:15px;font-weight:900}.paper .qt tr.ghead .gk{display:inline-block;margin-left:10px;background:#fff!important;color:#d0021b!important;border:1.5px solid #d0021b;border-radius:4px;padding:0 8px;font-size:12.5px;font-weight:900}.paper .qt tr.ghead .gk .ln{color:#d0021b!important}.paper .qt tr.cgrp td.km[rowspan]{vertical-align:middle}.paper .qt tr.gsum td{background:#d9e4f5!important;font-weight:800;text-align:center}.paper .qt tr.gsum td.tt{color:#c62828}.paper .qt tr.gsum td.km{color:#c62828}.paper .qt tr.cgrp td.km,.paper .qt tr.gsum{break-inside:avoid}
+.paper .qt tr.ghead td{background:#e3eefc!important;border-left:1px solid #999!important;color:#0b3d6e!important;font-weight:800;text-align:left;padding:6px 10px;font-size:13.5px;letter-spacing:.3px}.paper .qt tr.ghead .gn,.paper .qt tr.ghead .gn .ln{color:#0b3d6e!important}.paper .qt tr.ghead .gt,.paper .qt tr.ghead .gt .ln{color:#0b3d6e!important;font-weight:700}.paper .qt tr.ghead .ga,.paper .qt tr.ghead .ga .ln{color:#d0021b!important;font-size:15px;font-weight:900}.paper .qt tr.ghead .gk{display:inline-block;margin-left:10px;background:#fff!important;color:#d0021b!important;border:1.5px solid #d0021b;border-radius:4px;padding:0 8px;font-size:12.5px;font-weight:900}.paper .qt tr.ghead .gk .ln{color:#d0021b!important}.paper .qt tr.cgrp td.km[rowspan]{vertical-align:middle}.paper .qt tr.gsum td{background:#d9e4f5!important;font-weight:800;text-align:center}.paper .qt tr.gsum td.tt{color:#c62828}.paper .qt tr.gsum td.km{color:#c62828}.paper .qt tr.cgrp td.km,.paper .qt tr.gsum{break-inside:avoid}
 /* chị 28/12: màu bảng combo tông xanh (thử): tiêu đề cột xanh đậm chữ trắng, dải Combo xanh đậm hơn, Thành tiền chữ đen */
 .paper .cdnT th,.paper .tblue th{background:#2b7fd4!important;color:#fff!important;border-color:#2b7fd4!important}.paper .cdnT th *,.paper .tblue th *:not(.colrst){color:#fff!important}
 .paper .cdnT td.tt,.paper .cdnT tr.gsum td.tt,.paper .cdnT td.tt .ln,.paper .tblue td.tt,.paper .tblue td.tt .ln{color:#111!important}
-.paper .cdnT tr.ghead td{background:#d6e8fb!important;border-left:6px solid #2b7fd4!important}.paper .cdnT tr.ghead .gn,.paper .cdnT tr.ghead .gn .ln,.paper .cdnT tr.ghead .gt,.paper .cdnT tr.ghead .gt .ln{color:#08305a!important}.paper .cdnT tr.ghead .ga,.paper .cdnT tr.ghead .ga .ln{color:#c8001a!important}
+.paper .cdnT tr.ghead td{background:#d6e8fb!important;border-left:1px solid #999!important}.paper .cdnT tr.ghead .gn,.paper .cdnT tr.ghead .gn .ln,.paper .cdnT tr.ghead .gt,.paper .cdnT tr.ghead .gt .ln{color:#08305a!important}.paper .cdnT tr.ghead .ga,.paper .cdnT tr.ghead .ga .ln{color:#c8001a!important}
 .paper .cdnT tr.gsum td{background:#eef5fd!important}.paper .cdnT tr.gsum td.nm{color:#0b3d6e}.paper .cdnT tr.gsum td.tt{font-size:14px}
 .paper .qt tr.cgrp td.tt[rowspan]{vertical-align:middle}
 /* chị 28/12: ô Màu báo giá */
@@ -379,7 +379,7 @@ details.more[open]>summary{margin-bottom:6px}
 body *:not(.paper):not(.paper *){font-weight:700!important}
 .paper .signbox{display:flex;justify-content:flex-end;margin:14px 0 4px}
 .paper .signbox div{width:46%;text-align:center;font-weight:700;min-height:120px;white-space:pre-line}
-.paper .secblk{break-inside:avoid;page-break-inside:avoid}.paper .secblk.brk{break-inside:auto;page-break-inside:auto}
+.paper .secblk{break-inside:avoid;page-break-inside:avoid}.paper .secblk.brk{break-inside:auto;page-break-inside:auto}.paper .qt tr.ghead~tr:not(.ghead):not(.gsum) td{border-top-color:#d3d9e3!important;border-bottom-color:#d3d9e3!important}.paper .qt tr.ghead~tr:not(.ghead):not(.gsum):has(+tr.gsum) td,.paper .qt tr.ghead~tr:not(.ghead):not(.gsum):has(+tr.ghead) td{border-bottom-color:#999!important}.paper .qt tr.ghead td{border-bottom-color:#999!important} /* chị 29/12: kẻ dòng trong gói combo nhạt hơn, ranh giới combo rõ */
 .paper h4,.paper .part{break-after:avoid;page-break-after:avoid}
 .paper thead{display:table-header-group}
 .paper .sumt,.paper .signbox,.paper .foot{break-inside:avoid;page-break-inside:avoid}
@@ -396,12 +396,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v145 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v146 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v145 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v146 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v145</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v146</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -2291,7 +2291,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 145;
+var APPV = 146;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); } catch (e) {}
@@ -3005,7 +3005,7 @@ var thDark = h => { const m = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(h
 function thCss() { const t = thGet(); if (t.p === 'goc') return ''; const C = thCols(t), tx = h => thDark(h) ? '#ffffff' : '#111111';
   return `.paper .part{background:${C.part}!important;color:${tx(C.part)}!important}.paper .part *,.paper .part i.tr{color:${tx(C.part)}!important}`
     + `.paper th,.paper .cdnT th{background:${C.head}!important;color:${tx(C.head)}!important;border-color:${thDark(C.head) ? C.head : '#999'}!important}.paper th *:not(.colrst){color:${tx(C.head)}!important}`
-    + `.paper .qt tr.ghead td,.paper .cdnT tr.ghead td{background:${C.ghead}!important;border-left-color:${C.part}!important;color:${tx(C.ghead)}!important}.paper .qt tr.ghead .gn,.paper .qt tr.ghead .gn .ln,.paper .qt tr.ghead .gt,.paper .qt tr.ghead .gt .ln,.paper .cdnT tr.ghead .gn,.paper .cdnT tr.ghead .gn .ln,.paper .cdnT tr.ghead .gt,.paper .cdnT tr.ghead .gt .ln{color:${tx(C.ghead)}!important}`
+    + `.paper .qt tr.ghead td,.paper .cdnT tr.ghead td{background:${C.ghead}!important;color:${tx(C.ghead)}!important}.paper .qt tr.ghead .gn,.paper .qt tr.ghead .gn .ln,.paper .qt tr.ghead .gt,.paper .qt tr.ghead .gt .ln,.paper .cdnT tr.ghead .gn,.paper .cdnT tr.ghead .gn .ln,.paper .cdnT tr.ghead .gt,.paper .cdnT tr.ghead .gt .ln{color:${tx(C.ghead)}!important}`
     + `.paper .qt tr.ghead .ga,.paper .qt tr.ghead .ga .ln,.paper .cdnT tr.ghead .ga,.paper .cdnT tr.ghead .ga .ln{color:${thDark(C.ghead) ? '#ffe066' : '#c8001a'}!important}`
     + `.paper .qt tr.gsum td,.paper .cdnT tr.gsum td,.paper .sum td{background:${C.sum}!important;color:${tx(C.sum)}}.paper .qt tr.gsum td.km{color:${thDark(C.sum) ? '#ffe066' : C.promo}!important}`
     + `.paper td.tt,.paper td.tt .ln,.paper .cdnT td.tt,.paper .cdnT td.tt .ln,.paper .qt tr.gsum td.tt,.paper .cdnT tr.gsum td.tt{color:${thDark(C.sum) && 0 ? '#fff' : C.money}!important}`
