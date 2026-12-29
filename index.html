@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="155">
+<meta charset="utf-8"><meta name="app-ver" content="156">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -396,12 +396,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v155 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v156 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v155 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v156 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v155</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v156</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -454,7 +454,7 @@ window.__errs = []; (function () { var nb = document.getElementById('nojs');
       </div>
       <div class="polRow"><div id="giftPolBox" hidden><span class="lt">🎁 Tặng số <small>(GTGT 300–10.000: mua 1 tặng 1)</small></span><div class="seg" id="giftPol"><button type="button" data-v="1">Có</button><button type="button" data-v="0">Không</button></div></div>
       <div id="feePolBox" hidden><span class="lt">💲 Giảm phí duy trì <small>(theo chính sách)</small></span><div class="seg" id="feePol"><button type="button" data-v="1">Có</button><button type="button" data-v="0">Không</button></div></div></div>
-      <label class="chk" id="cXdCpdBox" style="margin:6px 0 4px" hidden><input type="checkbox" id="cXdCpd"> Hiện chi phí trên 1 hóa đơn xăng dầu ở cột Mô tả chi tiết (VD: "(Chi phí ~ 54đ/hóa đơn)") <small class="hint">· mặc định tắt, máy này nhớ</small></label>
+      <label class="chk" id="cXdCpdBox" style="margin:6px 0 4px" hidden><input type="checkbox" id="cXdCpd"> Hiện chi phí trên 1 hóa đơn xăng dầu ở cột Mô tả chi tiết (VD: "(Chi phí ~ 54đ/hóa đơn)") <small class="hint">· mặc định bật, ai không cần thì bỏ tích</small></label>
       <label class="chk" id="cWsCpdBox" style="margin:6px 0 4px" hidden><input type="checkbox" id="cWsCpd"> Hiện chi phí trên 1 tài liệu ở từng gói (VD: "Chi phí chỉ 9.917đ/tài liệu") <small class="hint">· mặc định tắt, máy này nhớ</small></label>
       <label class="chk" id="cWsCalcBox" style="margin:6px 0 4px" hidden><input type="checkbox" id="cWsCalc"> Hiện dòng "Cách tính tài liệu" trong mô tả dưới bảng <small class="hint">· mặc định ẩn, máy này nhớ lựa chọn</small></label>
       <div id="cSplitBox" class="splitBox" hidden><b>Cách hiện gói mua nhiều loại trên báo giá:</b> <span class="seg" id="cSplit"><button type="button" data-sp="0">Gộp chung</button><button type="button" data-sp="1">Hiện chi tiết</button></span><small class="hint" style="display:block">Gộp chung: cả gói 1 dòng (phí duy trì đã gồm). Hiện chi tiết: mỗi loại 1 dòng giá riêng, phí duy trì 1 dòng riêng, có dòng tổng. Máy này nhớ lựa chọn.</small></div>
@@ -2163,7 +2163,7 @@ function renderPaper() { window.__cdnOn = 0; renderSheetBar(); $('cust2').value 
         if (k[0] === 'bh_calc' && k.length >= 4) { n = +k[2]; y = +k[3]; } else if (/^s:bankhub:/.test(r._qp)) { const m = /BH[- ]?([\d.]+)/.exec(r._r.name || ''), m2 = /(\d+)\s*năm/.exec(r._r.name || ''); if (m && m2) { n = num(m[1]); y = +m2[1]; } }
         r.sd = n && y ? `Tổng ${money(n * y)} giao dịch trong ${y} năm` : ''; });
       if (q.id === 'bankhub') rows.forEach(r => { r.sd = ''; r.desc = ''; }); // chị chốt 24/12: BankHub bỏ cột mô tả (tên gói đã ghi tổng giao dịch)
-      if (/^hd_/.test(q.id) && ls.get('mi_xdCpd', false) === true) rows.forEach(r => { if (r._sec !== 'hd_xd' || r._gh || r._tot || !(r.total > 0)) return; /* chị 29/12: HĐ xăng dầu ghi chi phí trên 1 hóa đơn ở Mô tả (ô tích, mặc định tắt) */
+      if (/^hd_/.test(q.id) && ls.get('mi_xdCpd2', true) !== false) rows.forEach(r => { if (r._sec !== 'hd_xd' || r._gh || r._tot || !(r.total > 0) || /\+/.test(String((r._r || {}).name || r.name || ''))) return; /* dòng gộp nhiều loại HĐ thì không chia (tiền gồm cả loại khác) */ /* chị 29/12: HĐ xăng dầu ghi chi phí trên 1 hóa đơn ở Mô tả (ô tích, mặc định tắt) */
         const t = hdTotal(r._r, r._E, r._sec, false), n = num((/Tổng ([\d.]+)/.exec(t) || [])[1] || 0); if (!n) return; r.sd = r.sd || t; r._cpdx = '(Chi phí ~ ' + money(Math.round(r.total / n)) + 'đ/hóa đơn)'; });
       if (q.id === 'bankhub' && false && rows.some(r => r.sd)) rows.forEach(r => { if (r.sd) return; const m = /([\d.]+) giao dịch(?:,)? (?:trong|sử dụng) (\d+) năm/.exec((r._r.name || '') + ' ' + (r.desc || '')); r.sd = m ? `Tổng ${m[1]} giao dịch trong ${m[2]} năm` : String(r.desc || '').split('\n')[0]; }); // có cả gói sẵn + tự setup: dòng tự setup cũng ghi tổng (chị chốt 23/12)
       let cw = ''; if (/^wesign/.test(q.id)) { const xs = [...new Set(rows.filter(r => r._xs).map(r => cksBase(r._xs)))]; if (xs.length) s.notes = [s.notes, ...xs.map(id => fN((secOf(id) || {}).notes || ''))].filter(Boolean).join('\n'); } if (/^wesign/.test(q.id)) rows.forEach(r => { r.name = String(r.name || '').replace(/HĐLĐ\*/g, 'HĐLĐ'); }); if (/^wesign/.test(q.id)) rows.forEach(r => { if (!r._mg && !r._xk && /^wesign(_hdld)?$/.test(r._sec) && r._o && r._o[0]) r._cpd = Math.round((+r.total || 0) / r._o[0]); }); if (/^wesign/.test(q.id) && rows.some(r => r._mg)) { const cb = wsCombine(rows, tyOn); rows.splice(0, rows.length, ...cb); } if (/^hd_/.test(q.id)) { const cb = hdCombine(rows, tyOn); if (cb.rows) rows.splice(0, rows.length, ...cb.rows); if (cb.warn) cw = cb.warn; }
@@ -2300,7 +2300,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 155;
+var APPV = 156;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); } catch (e) {}
@@ -2685,7 +2685,7 @@ function renderCalcSetup() {
   { const v = $('cProd').value, on = Q.pick && cnOn() && (v === CN_T || v === CN_R); $('cnBox').hidden = !on; $('cnSeg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); }
   const cid = calc ? cfgCur().id : '', topOn = ['dau_vao', 'dau_ra', 'wesign_calc'].includes(cid), ldY = isLd();
   const cksY = !calc && /^cks_/.test((secCur() || {}).id || ''); $('cYearsBox').hidden = cksY;
-  $('cCommon').hidden = !(topOn || ldY || cksY); const tyk = { dau_vao: 'dau_vao', dau_ra: 'dau_ra', wesign_calc: 'wesign', bh_calc: 'bankhub' }[cid] || (!calc && ['tncn', 'bhxh'].includes((secCur() || {}).id) ? secCur().id : ''); window.__tyk = tyk; $('cTYBox').hidden = !tyk; $('cDvBuyBox').hidden = tyk !== 'dau_vao'; $('cThBox').hidden = tyk !== 'dau_ra'; $('cWsCalcBox').hidden = tyk !== 'wesign'; $('cWsCpdBox').hidden = tyk !== 'wesign'; $('cXdCpdBox').hidden = tyk !== 'dau_ra'; $('cXdCpd').checked = ls.get('mi_xdCpd', false) === true; $('cWsCpd').checked = ls.get('mi_wsCpd', false) === true; splitUi(); $('cWsCalc').checked = ls.get('mi_wsCalc', false) === true; $('cDvBuy').checked = ls.get('mi_dvBuy', false) === true; $('cTY').checked = tyk ? tyGet(tyk) : false; if (['dau_vao', 'dau_ra', 'wesign_calc'].includes(cid)) $('cNameYBox').hidden = true; $('qVouBox').hidden = !(topOn || cksY);
+  $('cCommon').hidden = !(topOn || ldY || cksY); const tyk = { dau_vao: 'dau_vao', dau_ra: 'dau_ra', wesign_calc: 'wesign', bh_calc: 'bankhub' }[cid] || (!calc && ['tncn', 'bhxh'].includes((secCur() || {}).id) ? secCur().id : ''); window.__tyk = tyk; $('cTYBox').hidden = !tyk; $('cDvBuyBox').hidden = tyk !== 'dau_vao'; $('cThBox').hidden = tyk !== 'dau_ra'; $('cWsCalcBox').hidden = tyk !== 'wesign'; $('cWsCpdBox').hidden = tyk !== 'wesign'; $('cXdCpdBox').hidden = tyk !== 'dau_ra'; $('cXdCpd').checked = ls.get('mi_xdCpd2', true) !== false; $('cWsCpd').checked = ls.get('mi_wsCpd', false) === true; splitUi(); $('cWsCalc').checked = ls.get('mi_wsCalc', false) === true; $('cDvBuy').checked = ls.get('mi_dvBuy', false) === true; $('cTY').checked = tyk ? tyGet(tyk) : false; if (['dau_vao', 'dau_ra', 'wesign_calc'].includes(cid)) $('cNameYBox').hidden = true; $('qVouBox').hidden = !(topOn || cksY);
   if (cksY) { const L = [['pol', 'Theo chính sách (theo bảng giá)'], ...codesOf({ codes: catalog.cksCodes }).map((c, i) => ['code' + i, `${c[0]}: giảm ${c[1]}% tổng đơn`]), ['none', 'Không giảm']]; if (!L.some(o => o[0] === (Q.qv || 'pol'))) Q.qv = 'pol'; $('qVou').innerHTML = L.map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join(''); $('qVou').value = Q.qv || 'pol'; $('qVouVal').hidden = true; } $('cNoFee').closest('label').hidden = !topOn; if (cid === 'wesign_calc') $('cNoFeeL').textContent = 'KH cũ đã có phí duy trì (không tính phí năm)';
   $('cYears').querySelectorAll('option').forEach(o => o.hidden = false); // TNCN/BHXH: chọn 1–10 năm, cùng công thức (chị chốt 24/12)
   if (cmb) $('quick').innerHTML = ''; else renderQuick(); syncQChips();
@@ -3052,7 +3052,7 @@ function dOpen(k) { const D = window.DOPEN = window.DOPEN || {}; return ` data-d
 function splitFam() { return isRa() && Q.raMulti ? 'hd' : isWs() && Q.wsBuyM ? 'ws' : ''; }
 function splitUi() { if (!$('cSplitBox')) return; const f = splitFam(); $('cSplitBox').hidden = !f; if (!f) return; const on = splitOn(f); $('cSplit').querySelectorAll('button').forEach(b => b.classList.toggle('on', (b.dataset.sp === '1') === on)); }
 $('cSplit').onclick = e => { const b = e.target.closest('button'), f = splitFam(); if (!b || !f) return; ls.set('mi_split_' + f, b.dataset.sp === '1'); splitUi(); focusT = null; renderPaper(); };
-$('cXdCpd').onchange = () => { ls.set('mi_xdCpd', $('cXdCpd').checked); focusT = null; renderPaper(); };
+$('cXdCpd').onchange = () => { ls.set('mi_xdCpd2', $('cXdCpd').checked); focusT = null; renderPaper(); };
 $('cWsCpd').onchange = () => { ls.set('mi_wsCpd', $('cWsCpd').checked); focusT = null; renderPaper(); };
 $('cWsCalc').onchange = () => { ls.set('mi_wsCalc', $('cWsCalc').checked); focusT = null; renderPaper(); };
 function thOn() { return ls.get('mi_tichHop', false) === true; }
