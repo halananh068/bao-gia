@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="146">
+<meta charset="utf-8"><meta name="app-ver" content="149">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -379,7 +379,7 @@ details.more[open]>summary{margin-bottom:6px}
 body *:not(.paper):not(.paper *){font-weight:700!important}
 .paper .signbox{display:flex;justify-content:flex-end;margin:14px 0 4px}
 .paper .signbox div{width:46%;text-align:center;font-weight:700;min-height:120px;white-space:pre-line}
-.paper .secblk{break-inside:avoid;page-break-inside:avoid}.paper .secblk.brk{break-inside:auto;page-break-inside:auto}.paper .qt tr.ghead~tr:not(.ghead):not(.gsum) td{border-top-color:#d3d9e3!important;border-bottom-color:#d3d9e3!important}.paper .qt tr.ghead~tr:not(.ghead):not(.gsum):has(+tr.gsum) td,.paper .qt tr.ghead~tr:not(.ghead):not(.gsum):has(+tr.ghead) td{border-bottom-color:#999!important}.paper .qt tr.ghead td{border-bottom-color:#999!important} /* chị 29/12: kẻ dòng trong gói combo nhạt hơn, ranh giới combo rõ */
+.paper .secblk{break-inside:avoid;page-break-inside:avoid}.paper .secblk.brk{break-inside:auto;page-break-inside:auto}.paper .qt tr.ghead~tr td{border-color:#d3d9e3!important}.paper .qt tr.ghead td,.paper .qt tr.ghead~tr.ghead td{border:1.5px solid #3f4f66!important;border-bottom:1px solid #9aa6b8!important}.paper .qt tr.ghead~tr td:first-child{border-left:1.5px solid #3f4f66!important}.paper .qt tr.ghead~tr td:last-child{border-right:1.5px solid #3f4f66!important}.paper .qt tr.ghead~tr.gsum td{border-top-color:#9aa6b8!important;border-bottom:1.5px solid #3f4f66!important}.paper .qt tr.ghead~tr.gsum td:first-child{border-left:1.5px solid #3f4f66!important}.paper .qt tr.ghead~tr.gsum td:last-child{border-right:1.5px solid #3f4f66!important}.paper .qt tr.ghead~tr:not(.ghead):has(+tr.ghead) td,.paper .qt tr.ghead~tr:last-child td{border-bottom:1.5px solid #3f4f66!important}/* chị 29/12: trong gói combo kẻ mờ, viền ngoài từng gói đậm */
 .paper h4,.paper .part{break-after:avoid;page-break-after:avoid}
 .paper thead{display:table-header-group}
 .paper .sumt,.paper .signbox,.paper .foot{break-inside:avoid;page-break-inside:avoid}
@@ -396,12 +396,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v146 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v149 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v146 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v149 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v146</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v149</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -524,7 +524,7 @@ window.__errs = []; (function () { var nb = document.getElementById('nojs');
       <label class="chk"><input type="checkbox" id="optSign"> Khung "Đại diện công ty (ký, đóng dấu)" ở cuối báo giá</label>
       <div id="accBox" style="margin:0 0 6px 24px"><span class="hint" style="margin:0">Tài khoản thanh toán hiện trên báo giá:</span> <label class="chk" style="display:inline-flex;margin:0 10px 0 0"><input type="checkbox" data-acc="hn"> Hà Nội</label><label class="chk" style="display:inline-flex;margin:0"><input type="checkbox" data-acc="hcm"> Hồ Chí Minh</label></div>
       <div style="margin:6px 0"><label for="optOffice">Chân báo giá – văn phòng (máy này nhớ lựa chọn)</label><select id="optOffice"><option value="">Hà Nội</option><option value="hcm">Hồ Chí Minh</option></select></div>
-      <div id="themeBox" class="splitBox"><b>🎨 Màu báo giá</b> <small class="hint">(máy này nhớ lựa chọn; không chọn gì là bộ màu mặc định)</small><div class="thChips" id="thChips"></div><div id="thCustom" hidden></div></div>
+      <div id="themeBox" class="splitBox"><b>🎨 Màu báo giá</b> <small class="hint">(máy này nhớ lựa chọn; không chọn gì là bộ màu mặc định)</small><div class="thChips" id="thChips"></div><div id="thCustom" hidden></div><div id="thYear" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;margin-top:4px"><label for="thNs" style="font-weight:700;color:#075e6e">Hoặc nhập năm sinh âm lịch để tự ra mệnh:</label><input id="thNs" inputmode="numeric" maxlength="4" placeholder="VD 1990" style="width:90px"><span id="thNsOut" style="font-weight:700"></span><small class="hint" style="flex-basis:100%;margin:0">Sinh tháng 1, 2 dương lịch trước Tết thì nhập năm trước. Năm sinh chỉ lưu trên máy này, không in ra báo giá.</small></div></div>
       <label class="chk"><input type="checkbox" class="tichHop"> Thêm dòng "Báo giá trên chưa bao gồm chi phí tích hợp" dưới bảng meInvoice <small class="hint">· mặc định tắt, máy này nhớ</small></label>
       <label class="chk"><input type="checkbox" id="optAmt"> Ưu đãi ghi bằng số tiền (voucher % cũng in ra số tiền giảm; máy này nhớ lựa chọn)</label>
       <label class="chk"><input type="checkbox" id="optLogo"> Logo</label>
@@ -2291,7 +2291,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 146;
+var APPV = 149;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); } catch (e) {}
@@ -2360,11 +2360,14 @@ async function vecPdf() {
   const rgb = c => { const m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/.exec(c || ''); return m && (m[4] == null || +m[4] > 0.05) ? [+m[1], +m[2], +m[3]] : null; };
   const all = [el, ...el.querySelectorAll('*')].filter(vis);
   // nền + viền
+  /* chị 29/12: vẽ hết nền trước, rồi viền từ mảnh/nhạt tới dày/đậm, để viền ngoài gói combo không bị nền/viền mờ của ô sau đè */
+  const BL_ = [], lum_ = c => c[0] * .3 + c[1] * .59 + c[2] * .11;
   all.forEach(e => { const c = getComputedStyle(e), r = rel(e.getBoundingClientRect()); if (r.w <= 0 || r.h <= 0) return; const p = ppos(r.y), x = X0 + r.x * k, w = r.w * k, h = r.h * k;
     const bg = rgb(c.backgroundColor); if (bg && !(bg[0] > 250 && bg[1] > 250 && bg[2] > 250)) { page(p.pg); doc.setFillColor(...bg); doc.rect(x, p.y, w, h, 'F'); }
     [['Top', x, p.y, x + w, p.y], ['Bottom', x, p.y + h, x + w, p.y + h], ['Left', x, p.y, x, p.y + h], ['Right', x + w, p.y, x + w, p.y + h]].forEach(([sd, x1, y1, x2, y2]) => {
       const bw = parseFloat(c['border' + sd + 'Width']), st = c['border' + sd + 'Style'], bc = rgb(c['border' + sd + 'Color']); if (!(bw > 0) || st === 'none' || !bc) return;
-      page(p.pg); doc.setDrawColor(...bc); doc.setLineWidth(Math.max(0.4, bw * k)); doc.line(x1, y1, x2, y2); }); });
+      BL_.push([p.pg, bc, bw, x1, y1, x2, y2]); }); });
+  BL_.sort((a, b) => a[2] - b[2] || lum_(b[1]) - lum_(a[1])).forEach(([pg, bc, bw, x1, y1, x2, y2]) => { page(pg); doc.setDrawColor(...bc); doc.setLineWidth(Math.max(0.4, bw * k)); doc.line(x1, y1, x2, y2); });
   // ảnh (logo)
   el.querySelectorAll('img').forEach(im => { if (!vis(im) || !im.naturalWidth) return; const r = rel(im.getBoundingClientRect()), s = Math.min(r.w / im.naturalWidth, r.h / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s, p = ppos(r.y);
     page(p.pg); try { doc.addImage(im.src, 'PNG', X0 + (r.x + (r.w - w) / 2) * k, p.y + (r.h - h) / 2 * k, w * k, h * k, undefined, 'FAST'); } catch (e) { console.warn(e); } });
@@ -2993,7 +2996,7 @@ var TH_P = { goc: ['Mặc định', { part: '#0a5bb5', head: '#fbe3c6', ghead: '
   do: ['Đỏ Tết', { part: '#b71c1c', head: '#c62828', ghead: '#ffd6d6', sum: '#fff0f0', money: '#b71c1c', promo: '#b71c1c' }],
   cam: ['Cam', { part: '#e65100', head: '#ffe0b2', ghead: '#ffcc80', sum: '#fff3e0', money: '#c62828', promo: '#c62828' }],
   xam: ['Xám thanh lịch', { part: '#37474f', head: '#455a64', ghead: '#cfd8dc', sum: '#eceff1', money: '#111111', promo: '#c62828' }],
-  /* chị 29/12: bộ màu theo mệnh (ngũ hành) của khách */
+  /* chị 29/12: bộ màu theo mệnh (ngũ hành) của kinh doanh */
   m_kim: ['Mệnh Kim', { part: '#8a6d1d', head: '#a8862b', ghead: '#f3ead2', sum: '#faf6ea', money: '#b71c1c', promo: '#b71c1c' }, 'trắng, xám, vàng ánh kim'],
   m_moc: ['Mệnh Mộc', { part: '#1b5e20', head: '#388e3c', ghead: '#d7efd8', sum: '#f0f8f0', money: '#c62828', promo: '#c62828' }, 'xanh lá'],
   m_thuy: ['Mệnh Thủy', { part: '#0d2f5e', head: '#1a4f8b', ghead: '#dbe7f6', sum: '#f1f5fb', money: '#c62828', promo: '#c62828' }, 'xanh dương, đen'],
@@ -3013,8 +3016,18 @@ function thCss() { const t = thGet(); if (t.p === 'goc') return ''; const C = th
 function thApply() { let el = document.getElementById('themeCss'); if (!el) { el = document.createElement('style'); el.id = 'themeCss'; document.head.appendChild(el); } el.textContent = thCss(); thUi(); }
 function thUi() { const b = $('thChips'); if (!b) return; const t = thGet(), sw = C => `<span class="sw">${['part', 'head', 'ghead', 'money'].map(k => `<i style="background:${C[k]}"></i>`).join('')}</span>`;
   const chip = ([k, [n, C, g]]) => `<button type="button" data-th="${k}" class="${t.p === k ? 'on' : ''}"${g ? ` title="Màu hợp mệnh: ${g}"` : ''}>${sw(C)}${n}</button>`, EN = Object.entries(TH_P);
-  b.innerHTML = EN.filter(([k]) => !/^m_/.test(k)).map(chip).join('') + `<div class="thMenh" style="flex-basis:100%;font-size:12.5px;font-weight:700;color:#075e6e;margin:4px 0 0">🔮 Theo mệnh của khách (ngũ hành):</div>` + EN.filter(([k]) => /^m_/.test(k)).map(chip).join('') + `<button type="button" data-th="tu" class="${t.p === 'tu' ? 'on' : ''}">✏️ Tự phối màu</button>` + (t.p !== 'goc' ? `<button type="button" data-th="goc">↺ Về màu mặc định</button>` : '');
+  b.innerHTML = EN.filter(([k]) => !/^m_/.test(k)).map(chip).join('') + `<div class="thMenh" style="flex-basis:100%;font-size:12.5px;font-weight:700;color:#075e6e;margin:4px 0 0">🔮 Theo mệnh của bạn (kinh doanh làm báo giá) – chọn 1 lần, máy nhớ cho mọi báo giá sau:</div>` + EN.filter(([k]) => /^m_/.test(k)).map(chip).join('') + `<button type="button" data-th="tu" class="${t.p === 'tu' ? 'on' : ''}">✏️ Tự phối màu</button>` + (t.p !== 'goc' ? `<button type="button" data-th="goc">↺ Về màu mặc định</button>` : '');
   const c = $('thCustom'); c.hidden = t.p !== 'tu'; if (t.p === 'tu') { const C = thCols(t); c.innerHTML = TH_K.map(([k, n]) => `<label><input type="color" data-tc="${k}" value="${C[k]}">${n}</label>`).join(''); } }
+// chị 29/12: KD nhập năm sinh (âm lịch) thì tự ra mệnh theo ngũ hành nạp âm, chọn bộ màu mệnh đó
+var CAN = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'], CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
+function menhOf(y) { const c = (y - 4) % 10, z = (y - 4) % 12; let v = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5][c] + [0, 0, 1, 1, 2, 2, 0, 0, 1, 1, 2, 2][z]; if (v > 5) v -= 5;
+  return { ten: CAN[c] + ' ' + CHI[z], k: ['', 'm_kim', 'm_thuy', 'm_hoa', 'm_tho', 'm_moc'][v], m: ['', 'Kim', 'Thủy', 'Hỏa', 'Thổ', 'Mộc'][v] }; }
+function thNsShow(apply) { const i = $('thNs'), o = $('thNsOut'); if (!i || !o) return; const y = +i.value.trim();
+  if (!/^\d{4}$/.test(i.value.trim()) || y < 1900 || y > 2100) { o.textContent = i.value.trim() ? 'Năm chưa đúng' : ''; o.style.color = '#b45309'; return; }
+  const r = menhOf(y); o.textContent = 'Năm ' + r.ten + ' – mệnh ' + r.m; o.style.color = '#075e6e';
+  if (apply) { ls.set('mi_ns', y); const t = thGet(); ls.set('mi_theme', { p: r.k, c: t.c }); thApply(); focusT = null; renderPaper(); } }
+document.addEventListener('input', e => { if (e.target && e.target.id === 'thNs') { if (!e.target.value.trim()) ls.set('mi_ns', ''); thNsShow(true); } });
+setTimeout(() => { const i = $('thNs'), y = ls.get('mi_ns', ''); if (i && y) { i.value = y; thNsShow(false); } });
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#thChips [data-th]'); if (!b) return; const t = thGet(), k = b.dataset.th; ls.set('mi_theme', { p: k, c: k === 'tu' ? (t.c || { ...thCols(t) }) : t.c }); thApply(); focusT = null; renderPaper(); });
 document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.tc; if (!k) return; const t = thGet(), c = { ...thCols(t), [k]: e.target.value }; ls.set('mi_theme', { p: 'tu', c }); let el = document.getElementById('themeCss'); if (el) el.textContent = thCss(); });
 document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.tc) { focusT = null; renderPaper(); } });
