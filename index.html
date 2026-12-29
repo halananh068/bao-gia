@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="144">
+<meta charset="utf-8"><meta name="app-ver" content="145">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -396,12 +396,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v144 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v145 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v144 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v145 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v144</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v145</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -2291,7 +2291,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 144;
+var APPV = 145;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); } catch (e) {}
@@ -2992,7 +2992,13 @@ var TH_P = { goc: ['Mặc định', { part: '#0a5bb5', head: '#fbe3c6', ghead: '
   la: ['Xanh lá', { part: '#2e7d32', head: '#2e7d32', ghead: '#c8e6c9', sum: '#edf7ee', money: '#c62828', promo: '#c62828' }],
   do: ['Đỏ Tết', { part: '#b71c1c', head: '#c62828', ghead: '#ffd6d6', sum: '#fff0f0', money: '#b71c1c', promo: '#b71c1c' }],
   cam: ['Cam', { part: '#e65100', head: '#ffe0b2', ghead: '#ffcc80', sum: '#fff3e0', money: '#c62828', promo: '#c62828' }],
-  xam: ['Xám thanh lịch', { part: '#37474f', head: '#455a64', ghead: '#cfd8dc', sum: '#eceff1', money: '#111111', promo: '#c62828' }] };
+  xam: ['Xám thanh lịch', { part: '#37474f', head: '#455a64', ghead: '#cfd8dc', sum: '#eceff1', money: '#111111', promo: '#c62828' }],
+  /* chị 29/12: bộ màu theo mệnh (ngũ hành) của khách */
+  m_kim: ['Mệnh Kim', { part: '#8a6d1d', head: '#a8862b', ghead: '#f3ead2', sum: '#faf6ea', money: '#b71c1c', promo: '#b71c1c' }, 'trắng, xám, vàng ánh kim'],
+  m_moc: ['Mệnh Mộc', { part: '#1b5e20', head: '#388e3c', ghead: '#d7efd8', sum: '#f0f8f0', money: '#c62828', promo: '#c62828' }, 'xanh lá'],
+  m_thuy: ['Mệnh Thủy', { part: '#0d2f5e', head: '#1a4f8b', ghead: '#dbe7f6', sum: '#f1f5fb', money: '#c62828', promo: '#c62828' }, 'xanh dương, đen'],
+  m_hoa: ['Mệnh Hỏa', { part: '#a31515', head: '#d32f2f', ghead: '#fde0e0', sum: '#fff4f4', money: '#b71c1c', promo: '#8e1b6e' }, 'đỏ, hồng, tím'],
+  m_tho: ['Mệnh Thổ', { part: '#7a4a1e', head: '#a1662f', ghead: '#f6e6c8', sum: '#fcf5e8', money: '#c62828', promo: '#c62828' }, 'vàng đất, nâu'] };
 var thGet = () => { const t = ls.get('mi_theme', null) || {}; return { p: TH_P[t.p] || t.p === 'tu' ? t.p : 'goc', c: t.c || null }; };
 var thCols = t => t.p === 'tu' && t.c ? { ...TH_P.goc[1], ...t.c } : TH_P[t.p][1];
 var thDark = h => { const m = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(h || ''); if (!m) return false; const [r, g, b] = m.slice(1).map(x => parseInt(x, 16) / 255).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * r + .7152 * g + .0722 * b < .4; };
@@ -3006,7 +3012,8 @@ function thCss() { const t = thGet(); if (t.p === 'goc') return ''; const C = th
     + `.paper td.km,.paper td.km .ln,.paper td.km .kl{color:${C.promo}!important}`; }
 function thApply() { let el = document.getElementById('themeCss'); if (!el) { el = document.createElement('style'); el.id = 'themeCss'; document.head.appendChild(el); } el.textContent = thCss(); thUi(); }
 function thUi() { const b = $('thChips'); if (!b) return; const t = thGet(), sw = C => `<span class="sw">${['part', 'head', 'ghead', 'money'].map(k => `<i style="background:${C[k]}"></i>`).join('')}</span>`;
-  b.innerHTML = Object.entries(TH_P).map(([k, [n, C]]) => `<button type="button" data-th="${k}" class="${t.p === k ? 'on' : ''}">${sw(C)}${n}</button>`).join('') + `<button type="button" data-th="tu" class="${t.p === 'tu' ? 'on' : ''}">✏️ Tự phối màu</button>` + (t.p !== 'goc' ? `<button type="button" data-th="goc">↺ Về màu mặc định</button>` : '');
+  const chip = ([k, [n, C, g]]) => `<button type="button" data-th="${k}" class="${t.p === k ? 'on' : ''}"${g ? ` title="Màu hợp mệnh: ${g}"` : ''}>${sw(C)}${n}</button>`, EN = Object.entries(TH_P);
+  b.innerHTML = EN.filter(([k]) => !/^m_/.test(k)).map(chip).join('') + `<div class="thMenh" style="flex-basis:100%;font-size:12.5px;font-weight:700;color:#075e6e;margin:4px 0 0">🔮 Theo mệnh của khách (ngũ hành):</div>` + EN.filter(([k]) => /^m_/.test(k)).map(chip).join('') + `<button type="button" data-th="tu" class="${t.p === 'tu' ? 'on' : ''}">✏️ Tự phối màu</button>` + (t.p !== 'goc' ? `<button type="button" data-th="goc">↺ Về màu mặc định</button>` : '');
   const c = $('thCustom'); c.hidden = t.p !== 'tu'; if (t.p === 'tu') { const C = thCols(t); c.innerHTML = TH_K.map(([k, n]) => `<label><input type="color" data-tc="${k}" value="${C[k]}">${n}</label>`).join(''); } }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#thChips [data-th]'); if (!b) return; const t = thGet(), k = b.dataset.th; ls.set('mi_theme', { p: k, c: k === 'tu' ? (t.c || { ...thCols(t) }) : t.c }); thApply(); focusT = null; renderPaper(); });
 document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.tc; if (!k) return; const t = thGet(), c = { ...thCols(t), [k]: e.target.value }; ls.set('mi_theme', { p: 'tu', c }); let el = document.getElementById('themeCss'); if (el) el.textContent = thCss(); });
