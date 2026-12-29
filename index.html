@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="154">
+<meta charset="utf-8"><meta name="app-ver" content="155">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -248,7 +248,7 @@ body.colrsing{cursor:col-resize;user-select:none;-webkit-user-select:none}.paper
 .paper td.pr{white-space:nowrap}
 .paper td.km{color:var(--red);font-style:italic;padding-left:4px;padding-right:4px}
 .paper td.km .kl{display:block;white-space:nowrap}.paper table.qt.cwu td,.paper table.qt.cwu td .kl,.paper table.qt.cwu td .ln,.paper table.qt.cwu td small,.paper table.qt.cwu td span{white-space:normal!important}.paper td.km .kl.kw{white-space:normal}.paper td.km i.tr{white-space:normal}
-.paper td.tt{color:var(--red);font-weight:700;white-space:nowrap}
+.paper td.tt{color:#111;font-weight:700;white-space:nowrap} /* chị 29/12: Thành tiền màu đen mọi bảng */.paper .qt tr.gsum td.tt{color:#111!important}.paper table.sumt td.tt{color:var(--red)!important}
 .paper td.ds{text-align:left;font-size:12px;font-weight:700}
 .paper .bs{color:var(--red);font-weight:700}
 .paper .nt{white-space:pre-line;font-size:12px;margin:8px 0 14px;color:#0b1f3a;font-weight:700;border:1px solid #8aa4c8;background:#f5f9ff;padding:9px 12px;border-radius:3px}
@@ -396,12 +396,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v154 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v155 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v154 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v155 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v154</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v155</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -2164,7 +2164,7 @@ function renderPaper() { window.__cdnOn = 0; renderSheetBar(); $('cust2').value 
         r.sd = n && y ? `Tổng ${money(n * y)} giao dịch trong ${y} năm` : ''; });
       if (q.id === 'bankhub') rows.forEach(r => { r.sd = ''; r.desc = ''; }); // chị chốt 24/12: BankHub bỏ cột mô tả (tên gói đã ghi tổng giao dịch)
       if (/^hd_/.test(q.id) && ls.get('mi_xdCpd', false) === true) rows.forEach(r => { if (r._sec !== 'hd_xd' || r._gh || r._tot || !(r.total > 0)) return; /* chị 29/12: HĐ xăng dầu ghi chi phí trên 1 hóa đơn ở Mô tả (ô tích, mặc định tắt) */
-        const t = hdTotal(r._r, r._E, r._sec, false), n = num((/Tổng ([\d.]+)/.exec(t) || [])[1] || 0); if (!n) return; r.sd = (r.sd || t) + '\n(Chi phí ~ ' + money(Math.round(r.total / n)) + 'đ/hóa đơn)'; });
+        const t = hdTotal(r._r, r._E, r._sec, false), n = num((/Tổng ([\d.]+)/.exec(t) || [])[1] || 0); if (!n) return; r.sd = r.sd || t; r._cpdx = '(Chi phí ~ ' + money(Math.round(r.total / n)) + 'đ/hóa đơn)'; });
       if (q.id === 'bankhub' && false && rows.some(r => r.sd)) rows.forEach(r => { if (r.sd) return; const m = /([\d.]+) giao dịch(?:,)? (?:trong|sử dụng) (\d+) năm/.exec((r._r.name || '') + ' ' + (r.desc || '')); r.sd = m ? `Tổng ${m[1]} giao dịch trong ${m[2]} năm` : String(r.desc || '').split('\n')[0]; }); // có cả gói sẵn + tự setup: dòng tự setup cũng ghi tổng (chị chốt 23/12)
       let cw = ''; if (/^wesign/.test(q.id)) { const xs = [...new Set(rows.filter(r => r._xs).map(r => cksBase(r._xs)))]; if (xs.length) s.notes = [s.notes, ...xs.map(id => fN((secOf(id) || {}).notes || ''))].filter(Boolean).join('\n'); } if (/^wesign/.test(q.id)) rows.forEach(r => { r.name = String(r.name || '').replace(/HĐLĐ\*/g, 'HĐLĐ'); }); if (/^wesign/.test(q.id)) rows.forEach(r => { if (!r._mg && !r._xk && /^wesign(_hdld)?$/.test(r._sec) && r._o && r._o[0]) r._cpd = Math.round((+r.total || 0) / r._o[0]); }); if (/^wesign/.test(q.id) && rows.some(r => r._mg)) { const cb = wsCombine(rows, tyOn); rows.splice(0, rows.length, ...cb); } if (/^hd_/.test(q.id)) { const cb = hdCombine(rows, tyOn); if (cb.rows) rows.splice(0, rows.length, ...cb.rows); if (cb.warn) cw = cb.warn; }
       const spL = [...new Set(rows.filter(r => r._sp).map(r => r._sp))], spN = r => spL.indexOf(r._sp) + 1;
@@ -2175,7 +2175,7 @@ function renderPaper() { window.__cdnOn = 0; renderSheetBar(); $('cust2').value 
       if (q.group === 'main') { sumA += rows.reduce((a, r) => a + (r._tot || r._gh ? 0 : +r.total || 0), 0); if (rows.filter(r => !r._sp).length + new Set(rows.filter(r => r._sp).map(r => r._sp)).size > 1) multi.push(shortT(s.title)); }
       html += `<div class="secblk">` + pend0 + (q.group === 'addon' ? '' : `<h4 data-s="${esc(q.id)}">${nMain > 1 ? `<input class="noprint ordn ords" value="${k + 1}" inputmode="numeric" title="Gõ số thứ tự rồi Enter để chuyển cả bảng sản phẩm này tới vị trí đó">` : ''}${BL((nMain > 1 ? (k + 1) + '. ' : '') + s.title + (tyOn ? ` thuê bao ${tyOn} năm` : ''))}</h4>`) + `<table class="qt ${nd ? 'c4' : 'c5'}${q.id === 'combo_dn' || spL.length ? (window.__cdnOn = 1, ' cdnT') : q.group === 'addon' && window.__cdnOn ? ' tblue' : ''}" data-s="${esc(q.id)}">${q.id === 'combo_dn' && !nd ? '<colgroup><col style="width:27%"><col style="width:12%"><col style="width:21%"><col style="width:12%"><col style="width:28%"></colgroup>' : nd ? '<colgroup><col style="width:36%"><col style="width:16%"><col style="width:31%"><col style="width:17%"></colgroup>' : rows.some(r => String(r._rid).includes('+')) ? '<colgroup><col style="width:24%"><col style="width:11%"><col style="width:31%"><col style="width:11%"><col style="width:23%"></colgroup>' : '<colgroup><col style="width:28%"><col style="width:12%"><col style="width:23%"><col style="width:13%"><col style="width:24%"></colgroup>'}<thead><tr>${(s.head || HEAD).slice(0, nd ? 4 : 99).map(h => `<th>${BL(h)}</th>`).join('')}</tr></thead><tbody>
         ${rows.map((r, ri) => r._gh ? `<tr class="ghead" data-r="${esc(r._rid)}"><td colspan="${nd ? 4 : 5}"><span class="gn">${BL('GÓI COMBO ' + spN(r))}</span>${ls.get('mi_cdnAmt', true) !== false ? `<span class="gt">${BL(': Tiền thanh toán ')}</span><span class="ga">${money(r.total)}đ</span>` : ''}${r.best ? ` <span class="gk">★ ${BL('KHUYÊN DÙNG')}</span>` : ''}</td></tr>` : r._tot ? `<tr class="gsum stot" data-r="${esc(r._rid)}"><td class="nm">${BL('TỔNG COMBO ' + spN(r))}${r._cpd && ls.get('mi_wsCpd', false) === true ? `<span class="cpd">${BL('Chi phí chỉ ' + money(r._cpd) + 'đ/tài liệu')}</span>` : ''}</td><td class="pr">${money(r.price)}</td><td class="km">${r.promo ? KM(r.promo) : ''}</td><td class="tt">${money(r.total)}</td>${nd ? '' : '<td class="ds"></td>'}</tr>` : gOn && r.grp && r.grp.length ? cdnGrpHtml(r, rows, nd) : `<tr class="${r.best ? 'best' : ''}" data-r="${esc(r._rid)}"><td class="nm">${q.group !== 'addon' && rows.length > 1 && !r._sp && !String(r._rid).includes('+') ? `<span class="noprint ordb"><i class="drg" draggable="true" title="Kéo thả để đổi chỗ gói">⠿</i></span>` : ''}${(r._sp ? (h => h) : NB)(BL(cdnFmt(r.name + (q.group === 'addon' && r.sub && /^\s*\d+\s*năm\s*$/.test(r.sub) ? ' ' + r.sub.trim() : '')))).replace(/\n/g, '<br>')}${r.sub && !(q.group === 'addon' && /^\s*\d+\s*năm\s*$/.test(r.sub)) ? `<small>${BL(r.sub)}</small>` : ''}${r.best && !r._sp ? '<span class="bs">\n★ Best Seller</span>' : ''}${r._cpd && ls.get('mi_wsCpd', false) === true ? `<span class="cpd">${BL('Chi phí chỉ ' + money(r._cpd) + 'đ/tài liệu')}</span>` : ''}</td>
-          <td class="pr">${money(r.price)}</td><td class="km">${r.promo ? KM(r.promo) : 'x'}</td><td class="tt">${money(r.total)}</td>${nd ? '' : `<td class="ds">${NB(BL(r.sd))}</td>`}</tr>`).join('')}
+          <td class="pr">${money(r.price)}</td><td class="km">${r.promo ? KM(r.promo) : 'x'}</td><td class="tt">${money(r.total)}</td>${nd ? '' : `<td class="ds">${NB(BL(r.sd))}${r._cpdx ? `<span class="cpd">${BL(r._cpdx)}</span>` : ''}</td>`}</tr>`).join('')}
         </tbody></table></div>${Q.notes && sN ? `<div class="nt">${ntH(nt1(sN))}</div>` : ''}${cwH}`;
     }
   });
@@ -2300,7 +2300,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 154;
+var APPV = 155;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); } catch (e) {}
@@ -2998,19 +2998,19 @@ $('tyList').addEventListener('change', e => { if (e.target.dataset.t === 'on') s
 $('tyList').addEventListener('input', e => { if (e.target.dataset.t === 'y') setTY(e); });
 // chị 28/12: ô "Màu báo giá" — bộ màu sẵn (mặc định = màu gốc) + tự phối từng phần; chữ trên nền tự đổi trắng/đen
 var TH_K = [['part', 'Thanh tiêu đề phần'], ['head', 'Hàng tiêu đề bảng'], ['ghead', 'Dải tiêu đề Combo'], ['sum', 'Dòng tổng'], ['money', 'Số tiền Thành tiền'], ['promo', 'Chữ ưu đãi']];
-var TH_P = { goc: ['Mặc định', { part: '#0a5bb5', head: '#fbe3c6', ghead: '#d6e8fb', sum: '#eef5fd', money: '#d71920', promo: '#d71920' }],
+var TH_P = { goc: ['Mặc định', { part: '#0a5bb5', head: '#fbe3c6', ghead: '#d6e8fb', sum: '#eef5fd', money: '#111111', promo: '#d71920' }],
   xanh: ['Xanh MISA', { part: '#0a5bb5', head: '#2b7fd4', ghead: '#d6e8fb', sum: '#eef5fd', money: '#111111', promo: '#d0021b' }],
-  ngoc: ['Xanh ngọc', { part: '#00838f', head: '#00838f', ghead: '#b2ebf2', sum: '#e0f7fa', money: '#c62828', promo: '#c62828' }],
-  la: ['Xanh lá', { part: '#2e7d32', head: '#2e7d32', ghead: '#c8e6c9', sum: '#edf7ee', money: '#c62828', promo: '#c62828' }],
-  do: ['Đỏ Tết', { part: '#b71c1c', head: '#c62828', ghead: '#ffd6d6', sum: '#fff0f0', money: '#b71c1c', promo: '#b71c1c' }],
-  cam: ['Cam', { part: '#e65100', head: '#ffe0b2', ghead: '#ffcc80', sum: '#fff3e0', money: '#c62828', promo: '#c62828' }],
+  ngoc: ['Xanh ngọc', { part: '#00838f', head: '#00838f', ghead: '#b2ebf2', sum: '#e0f7fa', money: '#111111', promo: '#c62828' }],
+  la: ['Xanh lá', { part: '#2e7d32', head: '#2e7d32', ghead: '#c8e6c9', sum: '#edf7ee', money: '#111111', promo: '#c62828' }],
+  do: ['Đỏ Tết', { part: '#b71c1c', head: '#c62828', ghead: '#ffd6d6', sum: '#fff0f0', money: '#111111', promo: '#b71c1c' }],
+  cam: ['Cam', { part: '#e65100', head: '#ffe0b2', ghead: '#ffcc80', sum: '#fff3e0', money: '#111111', promo: '#c62828' }],
   xam: ['Xám thanh lịch', { part: '#37474f', head: '#455a64', ghead: '#cfd8dc', sum: '#eceff1', money: '#111111', promo: '#c62828' }],
   /* chị 29/12: bộ màu theo mệnh (ngũ hành) của kinh doanh */
-  m_kim: ['Mệnh Kim', { part: '#8a6d1d', head: '#a8862b', ghead: '#f3ead2', sum: '#faf6ea', money: '#b71c1c', promo: '#b71c1c' }, 'trắng, xám, vàng ánh kim'],
-  m_moc: ['Mệnh Mộc', { part: '#1b5e20', head: '#388e3c', ghead: '#d7efd8', sum: '#f0f8f0', money: '#c62828', promo: '#c62828' }, 'xanh lá'],
-  m_thuy: ['Mệnh Thủy', { part: '#0d2f5e', head: '#1a4f8b', ghead: '#dbe7f6', sum: '#f1f5fb', money: '#c62828', promo: '#c62828' }, 'xanh dương, đen'],
-  m_hoa: ['Mệnh Hỏa', { part: '#a31515', head: '#d32f2f', ghead: '#fde0e0', sum: '#fff4f4', money: '#b71c1c', promo: '#8e1b6e' }, 'đỏ, hồng, tím'],
-  m_tho: ['Mệnh Thổ', { part: '#7a4a1e', head: '#a1662f', ghead: '#f6e6c8', sum: '#fcf5e8', money: '#c62828', promo: '#c62828' }, 'vàng đất, nâu'] };
+  m_kim: ['Mệnh Kim', { part: '#8a6d1d', head: '#a8862b', ghead: '#f3ead2', sum: '#faf6ea', money: '#111111', promo: '#b71c1c' }, 'trắng, xám, vàng ánh kim'],
+  m_moc: ['Mệnh Mộc', { part: '#1b5e20', head: '#388e3c', ghead: '#d7efd8', sum: '#f0f8f0', money: '#111111', promo: '#c62828' }, 'xanh lá'],
+  m_thuy: ['Mệnh Thủy', { part: '#0d2f5e', head: '#1a4f8b', ghead: '#dbe7f6', sum: '#f1f5fb', money: '#111111', promo: '#c62828' }, 'xanh dương, đen'],
+  m_hoa: ['Mệnh Hỏa', { part: '#a31515', head: '#d32f2f', ghead: '#fde0e0', sum: '#fff4f4', money: '#111111', promo: '#8e1b6e' }, 'đỏ, hồng, tím'],
+  m_tho: ['Mệnh Thổ', { part: '#7a4a1e', head: '#a1662f', ghead: '#f6e6c8', sum: '#fcf5e8', money: '#111111', promo: '#c62828' }, 'vàng đất, nâu'] };
 var thGet = () => { const t = ls.get('mi_theme', null) || {}; return { p: TH_P[t.p] || t.p === 'tu' ? t.p : 'goc', c: t.c || null }; };
 var thCols = t => t.p === 'tu' && t.c ? { ...TH_P.goc[1], ...t.c } : TH_P[t.p][1];
 var thDark = h => { const m = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(h || ''); if (!m) return false; const [r, g, b] = m.slice(1).map(x => parseInt(x, 16) / 255).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * r + .7152 * g + .0722 * b < .4; };
