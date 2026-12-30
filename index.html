@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="156">
+<meta charset="utf-8"><meta name="app-ver" content="157">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -396,12 +396,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v156 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v157 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v156 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v157 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v156</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v157</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -1629,6 +1629,8 @@ function fixCatalog() {
 }
 fixCatalog();
 var vlist = () => String(catalog.vouchers).split(/[,;\s]+/).map(Number).filter(x => x > 0 && x < 100);
+/* chị 30/12: BankHub chỉ có chính sách 10% và mã KH AMIS Kế toán 30%, không có mức chọn sẵn 15/20% */
+var vlistFor = k => /bankhub|bh_calc/.test(String(k || '')) ? [] : vlist();
 
 /* ---------- pricing ---------- */
 function eff(r, qr) {
@@ -1689,7 +1691,7 @@ function vSel(qr, act) {
   return `<select class="vsel ${qr.vt ? 'set' : ''}" data-act="${act}" title="Mức voucher">
     <option value="" ${cur === '' ? 'selected' : ''}>Theo bảng giá</option>
     <option value="p0" ${cur === 'p0' ? 'selected' : ''}>Không giảm</option>
-    ${vlist().map(x => `<option value="p${x}" ${cur === 'p' + x ? 'selected' : ''}>Giảm ${x}%</option>`).join('')}
+    ${vlistFor(qr._secId || '').map(x => `<option value="p${x}" ${cur === 'p' + x ? 'selected' : ''}>Giảm ${x}%</option>`).join('')}
     <option value="pc" ${cur === 'pc' ? 'selected' : ''}>Tự điền %…</option>
     <option value="amt" ${cur === 'amt' ? 'selected' : ''}>Tự điền số tiền…</option></select>`;
 }
@@ -2300,7 +2302,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 156;
+var APPV = 157;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); } catch (e) {}
@@ -2491,7 +2493,7 @@ function qvList(cfg, y) { const qv = []; if (!cfg) return qv;
     codesOf(cfg).forEach((c, i) => qv.push(['code' + i, `Tổng đơn: ${c[0]} giảm ${c[1]}%, không tặng số`]));
     if (has('mtt')) fixOf(vis.find(u => u.key === 'mtt')).filter(p => !codesOf(cfg).some(c => c[1] === p)).forEach(p => qv.push(['t' + p, `${P('mtt')}Tổng đơn: giảm ${p}%`]));
     qv.push(['tp', 'Tổng đơn: tự điền %…'], ['amt', 'Tổng đơn: tự điền số tiền…']);
-  } else { const a = discFor(cfg, y); qv.push(['pol', `Theo chính sách ${y} năm: ${a ? 'giảm ' + a + '%' : 'không giảm'}`]); codesOf(cfg).forEach((c, i) => qv.push(['code' + i, `${c[0]}: giảm ${c[1]}%`])); vlist().filter(v => v !== a && !codesOf(cfg).some(c => c[1] === v)).forEach(v => qv.push(['p' + v, `Giảm ${v}%`])); }
+  } else { const a = discFor(cfg, y); qv.push(['pol', `Theo chính sách ${y} năm: ${a ? 'giảm ' + a + '%' : 'không giảm'}`]); codesOf(cfg).forEach((c, i) => qv.push(['code' + i, `${c[0]}: giảm ${c[1]}%`])); vlistFor(cfg.id + ' ' + (cfg.sec || '')).filter(v => v !== a && !codesOf(cfg).some(c => c[1] === v)).forEach(v => qv.push(['p' + v, `Giảm ${v}%`])); }
   qv.push(['none', 'Không giảm']); return qv; }
 // Chính sách tối đa theo số năm (chị 25/12): mặc định luôn đúng chính sách; ae chọn/tự điền cao hơn thì vẫn cho, chỉ cảnh báo trên màn hình
 var codeMinY = (cfg, c) => !cfg ? 0 : cfg.id === 'dau_vao' && /hội thảo/i.test(c[0]) ? 5 : ['wesign_calc', 'bh_calc'].includes(cfg.id) ? 2 : 0; // WeSign hội thảo 20%, BankHub KH AMIS 30%: từ 2 năm (chị 25/12) // mã hội thảo 30% đầu vào: từ 5 năm
@@ -2732,7 +2734,7 @@ function renderDiscSel() {
   else { const r = pickRow(); first = 'Theo bảng giá: ' + ((r && String(r.promo || '').split('\n')[0]) || 'không giảm'); codes = curCodes(); }
   $('cDiscSel').innerHTML = `<option value="auto">${esc(first)}</option>`
     + codes.map((c, i) => `<option value="code${i}">${esc(c[0])}: giảm ${c[1]}%${feeOnly ? ' trên TỔNG ĐƠN (cả đơn gộp, gồm phí duy trì)' : ''}</option>`).join('')
-    + vlist().filter(x => x !== polP && !codes.some(c => c[1] === x)).map(x => `<option value="p${x}">Giảm ${x}%${feeOnly ? ' – chỉ trên PHÍ DUY TRÌ' : ''}</option>`).join('')
+    + vlistFor(isCalc() ? (cfgCur().id + ' ' + (cfgCur().sec || '')) : ((secCur() || {}).id || '')).filter(x => x !== polP && !codes.some(c => c[1] === x)).map(x => `<option value="p${x}">Giảm ${x}%${feeOnly ? ' – chỉ trên PHÍ DUY TRÌ' : ''}</option>`).join('')
     + `<option value="none">Không giảm</option><option value="custom">Tự điền %${feeOnly ? ' – chỉ trên PHÍ DUY TRÌ' : ''}…</option><option value="amt">Tự điền số tiền giảm…</option>`;
   $('cDiscSel').value = [...$('cDiscSel').options].some(o => o.value === cur) ? cur : /^p\d/.test(cur) && codes.findIndex(c => c[1] === +cur.slice(1)) >= 0 ? 'code' + codes.findIndex(c => c[1] === +cur.slice(1)) : 'auto';
   const vv = $('cDiscSel').value; $('cDisc').hidden = vv !== 'custom' && vv !== 'amt'; $('cDisc').placeholder = vv === 'amt' ? 'Số tiền giảm, VD: 500.000' : '% giảm';
@@ -3201,7 +3203,7 @@ function gvCur(qr) { const pv = qr.pv || {}; if (qr.vsel && /^p\d/.test(qr.vsel)
 function gvEdit(x) { const id = x.qr.xs || x.q.id, qr = x.qr; if (!GV_SECS.includes(id) || qpParse(qr)) return '';
   const pv = qr.pv || { vt: qr.vt || '', vv: qr.vv || 0, vnote: qr.vnote || '' }, polLab = pv.vt === 'pct' ? (pv.vv ? `giảm ${pv.vv}%` : 'không giảm') : pv.vt === 'amt' ? `giảm ${money(pv.vv)}đ` : ((String(x.r.promo || '').split('\n').find(l => /voucher|%|giảm/i.test(l)) || 'không giảm').replace(/^Tặng\s*/i, ''));
   const cur = gvCur(qr), codes = codesForSec(id);
-  const opts = [['pol', 'Theo chính sách: ' + polLab], ...codes.map((c, i) => ['code' + i, `${c[0]}: giảm ${c[1]}% tổng đơn`]), ...vlist().filter(v => v !== (pv.vt === 'pct' ? +pv.vv : pv.vt ? -1 : +((/(\d+)\s*%/.exec(polLab) || [])[1] || -1)) && !codes.some(c => c[1] === v)).map(v => ['p' + v, `Giảm ${v}%`]), ['pct', 'Tự điền %…'], ['amt', 'Tự điền số tiền giảm…'], ['none', 'Không giảm']];
+  const opts = [['pol', 'Theo chính sách: ' + polLab], ...codes.map((c, i) => ['code' + i, `${c[0]}: giảm ${c[1]}% tổng đơn`]), ...vlistFor(id).filter(v => v !== (pv.vt === 'pct' ? +pv.vv : pv.vt ? -1 : +((/(\d+)\s*%/.exec(polLab) || [])[1] || -1)) && !codes.some(c => c[1] === v)).map(v => ['p' + v, `Giảm ${v}%`]), ['pct', 'Tự điền %…'], ['amt', 'Tự điền số tiền giảm…'], ['none', 'Không giảm']];
   let h = `<div class="adx" data-i="${x.i}" data-j="${x.j}" data-g="1"><select data-a="gv" title="Voucher của gói này">${opts.map(o => `<option value="${o[0]}" ${o[0] === cur ? 'selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`;
   if (cur === 'pct') h += `<input data-a="gvp" inputmode="decimal" placeholder="% giảm" value="${qr.vt === 'pct' && qr.vv ? qr.vv : ''}" style="width:80px">`;
   if (cur === 'amt') h += `<input data-a="gva" inputmode="numeric" placeholder="Số tiền giảm" value="${qr.vt === 'amt' && qr.vv ? money(qr.vv) : ''}">`;
