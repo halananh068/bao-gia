@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="159">
+<meta charset="utf-8"><meta name="app-ver" content="160">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -396,12 +396,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v159 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v160 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v159 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v160 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v159</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v160</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -694,7 +694,7 @@ TỰ ĐỘNG HẠCH TOÁN VÀO PHẦN MỀM KẾ TOÁN: Tự động hạch toá
     ['Gói xử lý hóa đơn đầu vào Meiv 10.000','Áp dụng với KH đã có phí duy trì',4490000,'20%',3592000,'Lưu trữ tối đa 10.000 hóa đơn\nĐính kèm file hợp đồng, biên bản bàn giao, chứng từ thanh toán…']]},
   { id: 'tncn', group: 'main', title: 'Báo giá phần mềm AMIS Thuế TNCN (Chứng từ khấu trừ thuế TNCN)', head: ['Gói dịch vụ','Nguyên giá','Ưu đãi','Thành tiền','Mô tả chi tiết'], notes: `Mô tả chi tiết:
 • AMIS Thuế TNCN đáp ứng đầy đủ nghiệp vụ chứng từ khấu trừ thuế TNCN điện tử: Đăng ký sử dụng chứng từ điện tử với CQ Thuế; Phát hành/điều chỉnh chứng từ khấu trừ thuế TNCN
-• Đăng ký MST, người phụ thuộc, đối tượng vãng lai; Ủy quyền đăng ký MST, Thư xác nhận thu nhập…; Quyết toán thuế TNCN định kỳ theo tháng/quý/năm
+• Đăng ký MST, người phụ thuộc, đối tượng vãng lai; Ủy quyền đăng ký MST, Thư xác nhận thu nhập…; Quyết toán thuế TNCN
 • Số lượng người truy cập không giới hạn. Không giới hạn số lượng chứng từ khấu trừ thuế TNCN
 • Chi phí mua thêm 10 người dùng là 80.000đ/năm
 • Link chi tiết: https://helpamis.misa.vn/amis-thue-tncn/video/`, rows: [...LD_SET.map(([n,y]) => { const x = LDP(n, y); return [`Gói cho ${n} lao động trong ${y} năm`,'',x.price,LD_PROMO(x.d),x.total,LD(n,y)]; }),
@@ -848,7 +848,7 @@ const T = {
   'Gói Chữ ký số Combo Mua 1 được 2': ['Digital signature combo buy 1 get 2', '数字签名买一得二套餐'],
   // TNCN, BHXH
   '• AMIS Thuế TNCN đáp ứng đầy đủ nghiệp vụ chứng từ khấu trừ thuế TNCN điện tử: Đăng ký sử dụng chứng từ điện tử với CQ Thuế; Phát hành/điều chỉnh chứng từ khấu trừ thuế TNCN': ['• AMIS PIT fully supports electronic PIT withholding certificates: registration with the tax authority; issuing/adjusting certificates', '• AMIS个税软件全面支持电子个税扣缴凭证业务：向税务机关登记使用；开具/调整扣缴凭证'],
-  '• Đăng ký MST, người phụ thuộc, đối tượng vãng lai; Ủy quyền đăng ký MST, Thư xác nhận thu nhập…; Quyết toán thuế TNCN định kỳ theo tháng/quý/năm': ['• Tax code and dependant registration, casual workers; authorizations for tax code registration, income confirmation letters…; periodic PIT finalization by month/quarter/year', '• 登记税号、赡养人、临时人员；委托登记税号、收入确认函…；按月/季/年定期个税汇算清缴'],
+  '• Đăng ký MST, người phụ thuộc, đối tượng vãng lai; Ủy quyền đăng ký MST, Thư xác nhận thu nhập…; Quyết toán thuế TNCN': ['• Tax code and dependant registration, casual workers; authorizations for tax code registration, income confirmation letters…; PIT finalization', '• 登记税号、赡养人、临时人员；委托登记税号、收入确认函…；个税汇算清缴'],
   '• AMIS Thuế TNCN đáp ứng đầy đủ nghiệp vụ chứng từ khấu trừ thuế TNCN điện tử theo Nghị định 70: Đăng ký sử dụng chứng từ điện tử với CQ Thuế; Phát hành/điều chỉnh chứng từ khấu trừ thuế TNCN': ['• AMIS PIT fully supports electronic PIT withholding certificates under Decree 70: registration with the tax authority; issuing/adjusting certificates', '• AMIS个税软件全面支持第70号议定的电子个税扣缴凭证业务：向税务机关登记使用；开具/调整扣缴凭证'],
   '• Giải pháp toàn diện về quản lý, kê khai thuế TNCN: Đăng ký MST, người phụ thuộc, đối tượng vãng lai; Ủy quyền đăng ký MST, Thư xác nhận thu nhập…; Kê khai, quyết toán thuế TNCN định kỳ theo tháng/quý/năm trực tiếp trên phần mềm': ['• Complete PIT management and filing: tax code and dependant registration, casual workers; authorizations, income confirmation letters…; monthly/quarterly/annual filing and finalization in the software', '• 全面的个税管理与申报方案：登记税号、赡养人、临时人员；授权登记税号、收入确认函等；在软件中按月/季/年申报和汇算'],
   '• Số lượng người truy cập không giới hạn. Không giới hạn số lượng chứng từ khấu trừ thuế TNCN': ['• Unlimited users. Unlimited PIT withholding certificates', '• 访问人数不限，个税扣缴凭证数量不限'],
@@ -1611,6 +1611,7 @@ function fixCatalog() {
     const rows = G.map(([y, g], k) => { const p = cksPol('cks_remote', y), price = 500000 + g, total = Math.round(price * (100 - p.d) / 100), mon = y < 2 ? 0 : p.mon;
       return { id: 'cks_remote_cn_' + k, name: y + ' năm', sub: 'Chữ ký số từ xa cá nhân trong tổ chức', price, promo: [p.d ? `Tặng Voucher giảm ${p.d}%` : '', mon ? `Tặng ${mon} tháng sử dụng miễn phí` : ''].filter(Boolean).join('\n'), total, desc: durTxt(y * 12 + mon) + `\n(Khởi tạo 500.000 + phí gói ${money(g)})`, best: false }; });
     catalog.sections.splice(ri < 0 ? catalog.sections.length : ri + 1, 0, { id: 'cks_remote_cn', group: 'main', title: 'Báo giá dịch vụ Chữ ký số từ xa MISA eSign – Cá nhân trong tổ chức', head: ['Gói dịch vụ', 'Nguyên giá', 'Khuyến mại', 'Thành tiền', 'Thời gian sử dụng'], notes: CN_NOTE_REMOTE, rows }); }
+  if (!catalog.v35) { const c = catalog.sections.find(x => x.id === 'tncn'), d = DEFAULT_CATALOG.sections.find(x => x.id === 'tncn'); if (c && d) c.notes = d.notes; catalog.v35 = catalog.v34 = true; }
   if (!catalog.v34) { const c = catalog.sections.find(x => x.id === 'tncn'), d = DEFAULT_CATALOG.sections.find(x => x.id === 'tncn'); if (c && d) c.notes = d.notes; catalog.v34 = true; } // chị 30/12: rút gọn mô tả TNCN
   if (!catalog.v33) { const bh = catalog.sections.find(x => x.id === 'bankhub'); if (bh) bh.notes = BH_NOTE; catalog.v33 = true; } // chị 30/12: bỏ đoạn quy tắc hạch toán
   if (!catalog.v29) { catalog.sections.forEach(x => { if (x.notes) x.notes = String(x.notes).replace('Được bộ TT&TT cấp phép', 'Được Bộ TT&TT cấp phép'); }); catalog.v29 = true; } // rà chính tả 26/12
@@ -2315,7 +2316,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 159;
+var APPV = 160;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); } catch (e) {}
