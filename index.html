@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="157">
+<meta charset="utf-8"><meta name="app-ver" content="158">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -396,12 +396,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v157 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v158 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v157 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v158 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v157</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v158</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -455,6 +455,7 @@ window.__errs = []; (function () { var nb = document.getElementById('nojs');
       <div class="polRow"><div id="giftPolBox" hidden><span class="lt">🎁 Tặng số <small>(GTGT 300–10.000: mua 1 tặng 1)</small></span><div class="seg" id="giftPol"><button type="button" data-v="1">Có</button><button type="button" data-v="0">Không</button></div></div>
       <div id="feePolBox" hidden><span class="lt">💲 Giảm phí duy trì <small>(theo chính sách)</small></span><div class="seg" id="feePol"><button type="button" data-v="1">Có</button><button type="button" data-v="0">Không</button></div></div></div>
       <label class="chk" id="cXdCpdBox" style="margin:6px 0 4px" hidden><input type="checkbox" id="cXdCpd"> Hiện chi phí trên 1 hóa đơn xăng dầu ở cột Mô tả chi tiết (VD: "(Chi phí ~ 54đ/hóa đơn)") <small class="hint">· mặc định bật, ai không cần thì bỏ tích</small></label>
+      <label class="chk" id="cBhDetBox" style="margin:6px 0 4px" hidden><input type="checkbox" id="cBhDet"> Hiện dòng chi tiết "Hỗ trợ thiết lập quy tắc hạch toán tự động… (chỉ đáp ứng khách dùng AMIS Kế toán)" trong Tính năng dưới bảng <small class="hint">· mặc định ẩn</small></label>
       <label class="chk" id="cWsCpdBox" style="margin:6px 0 4px" hidden><input type="checkbox" id="cWsCpd"> Hiện chi phí trên 1 tài liệu ở từng gói (VD: "Chi phí chỉ 9.917đ/tài liệu") <small class="hint">· mặc định tắt, máy này nhớ</small></label>
       <label class="chk" id="cWsCalcBox" style="margin:6px 0 4px" hidden><input type="checkbox" id="cWsCalc"> Hiện dòng "Cách tính tài liệu" trong mô tả dưới bảng <small class="hint">· mặc định ẩn, máy này nhớ lựa chọn</small></label>
       <div id="cSplitBox" class="splitBox" hidden><b>Cách hiện gói mua nhiều loại trên báo giá:</b> <span class="seg" id="cSplit"><button type="button" data-sp="0">Gộp chung</button><button type="button" data-sp="1">Hiện chi tiết</button></span><small class="hint" style="display:block">Gộp chung: cả gói 1 dòng (phí duy trì đã gồm). Hiện chi tiết: mỗi loại 1 dòng giá riêng, phí duy trì 1 dòng riêng, có dòng tổng. Máy này nhớ lựa chọn.</small></div>
@@ -882,6 +883,8 @@ const T = {
   '• Chuyển tiền trên phần mềm kế toán không cần thông qua giao diện ngân hàng, tiết kiệm 90% thời gian hạch toán/phê duyệt chứng từ': ['• Make transfers from the accounting software without the bank interface, saving 90% of posting/approval time', '• 无需通过银行界面即可在会计软件上转账，节省90%记账/审批时间'],
   '• Tra cứu số dư và lịch sử giao dịch của toàn bộ ngân hàng trên cùng 1 phần mềm, tiết kiệm 50% thời gian tra cứu': ['• View balances and transaction history of all banks in one software, saving 50% lookup time', '• 在同一软件中查询所有银行的余额和交易记录，节省50%查询时间'],
   '• Đối chiếu sổ phụ với sổ tiền gửi để phát hiện chênh lệch và cảnh báo': ['• Reconcile bank statements with the deposit ledger and flag differences', '• 核对银行对账单与存款账簿，发现差异并预警'],
+  '• Nhận biến động số dư': ['• Receive balance change notifications', '• 接收余额变动通知'],
+  '• Hỗ trợ thiết lập các quy tắc hạch toán tự động để từ các biến động số dư đó có thể lập luôn các chứng từ thu và tự động cấn trừ công nợ (áp dụng với những ngân hàng đã đáp ứng lấy biến động số dư – hiện tại tính năng này chỉ đáp ứng với khách sử dụng AMIS Kế toán)': ['• Supports auto-posting rules so that receipts are created directly from balance changes and receivables are offset automatically (for banks that provide balance-change data; currently available only for AMIS Accounting customers)', '• 支持设置自动记账规则，根据余额变动直接生成收款凭证并自动冲抵应收（适用于已提供余额变动数据的银行；目前仅适用于使用 AMIS 会计的客户）'],
   '• Nhận biến động số dư, thiết lập quy tắc hạch toán, lập chứng từ thu và cấn trừ công nợ (với ngân hàng đã đáp ứng)': ['• Receive balance changes, set posting rules, create receipts and offset receivables (supported banks)', '• 接收余额变动，设置记账规则，生成收款凭证并冲抵应收（适用已对接银行）'],
   '• Tự động chuyển tiền trên phần mềm kế toán không cần thông qua giao diện ngân hàng, tiết kiệm 90% thời gian hạch toán/phê duyệt chứng từ': ['• Make transfers from the accounting software without the bank interface, saving 90% of posting/approval time', '• 无需通过银行界面即可在会计软件上转账，节省90%记账/审批时间'],
   '• Tự động tra cứu số dư và lịch sử giao dịch của toàn bộ ngân hàng trên cùng 1 phần mềm, tiết kiệm 50% thời gian tra cứu': ['• View balances and transaction history of all banks in one software, saving 50% lookup time', '• 在同一软件中查询所有银行的余额和交易记录，节省50%查询时间'],
@@ -1499,7 +1502,9 @@ var WESIGN = { id: 'wesign_calc', sec: 'wesign', chip: 'WeSign', title: 'AMIS We
     name: 'Gói AMIS WeSign {n} HĐLĐ trong {y} năm', desc: 'Số lượng {n} hợp đồng lao động điện tử (mỗi hợp đồng gồm CKS từ xa cho người lao động, dấu thời gian, chứng thực dữ liệu, kết nối nền tảng)' }] };
 // MISA BankHub (chị gửi 22/12): phí khởi tạo 1.000.000 (lần đầu) + phí gói năm × số năm + mua thêm 59.000/50 giao dịch cho phần còn thiếu
 // gói BankHub sẵn theo phương án (tổng giao dịch cả thời hạn), chị gửi 24/12
-var BH_NOTE = `Tính năng:\n• Chuyển tiền trên phần mềm kế toán không cần thông qua giao diện ngân hàng, tiết kiệm 90% thời gian hạch toán/phê duyệt chứng từ\n• Tra cứu số dư và lịch sử giao dịch của toàn bộ ngân hàng trên cùng 1 phần mềm, tiết kiệm 50% thời gian tra cứu\n• Đối chiếu sổ phụ với sổ tiền gửi để phát hiện chênh lệch và cảnh báo\n• Nhận biến động số dư, thiết lập quy tắc hạch toán, lập chứng từ thu và cấn trừ công nợ (với ngân hàng đã đáp ứng)`;
+var BH_NOTE = `Tính năng:\n• Chuyển tiền trên phần mềm kế toán không cần thông qua giao diện ngân hàng, tiết kiệm 90% thời gian hạch toán/phê duyệt chứng từ\n• Tra cứu số dư và lịch sử giao dịch của toàn bộ ngân hàng trên cùng 1 phần mềm, tiết kiệm 50% thời gian tra cứu\n• Đối chiếu sổ phụ với sổ tiền gửi để phát hiện chênh lệch và cảnh báo\n• Nhận biến động số dư`;
+/* chị 30/12: dòng chi tiết, mặc định ẩn (ls mi_bhDet) */
+var BH_DET = '• Hỗ trợ thiết lập các quy tắc hạch toán tự động để từ các biến động số dư đó có thể lập luôn các chứng từ thu và tự động cấn trừ công nợ (áp dụng với những ngân hàng đã đáp ứng lấy biến động số dư – hiện tại tính năng này chỉ đáp ứng với khách sử dụng AMIS Kế toán)';
 var BH_FIX = [2000, 3000, 4000, 5000, 6000, 8000];
 var BANKHUB = { id: 'bh_calc', kind: 'bh', sec: 'bankhub', chip: 'BankHub', title: 'MISA BankHub', unit: 'giao dịch', yearly: 0, init: 1000000, addSize: 50, addPrice: 59000,
   tierName: 'BH', tiers: [[500,590000],[2000,2190000],[5000,4990000],[10000,8990000]], disc: '1:0, 2:10', codes: 'Mã KH đang dùng AMIS Kế toán: 30', quick: '500, 2000, 5000, 10000', extras: ['bankhub'],
@@ -1603,6 +1608,7 @@ function fixCatalog() {
     const rows = G.map(([y, g], k) => { const p = cksPol('cks_remote', y), price = 500000 + g, total = Math.round(price * (100 - p.d) / 100), mon = y < 2 ? 0 : p.mon;
       return { id: 'cks_remote_cn_' + k, name: y + ' năm', sub: 'Chữ ký số từ xa cá nhân trong tổ chức', price, promo: [p.d ? `Tặng Voucher giảm ${p.d}%` : '', mon ? `Tặng ${mon} tháng sử dụng miễn phí` : ''].filter(Boolean).join('\n'), total, desc: durTxt(y * 12 + mon) + `\n(Khởi tạo 500.000 + phí gói ${money(g)})`, best: false }; });
     catalog.sections.splice(ri < 0 ? catalog.sections.length : ri + 1, 0, { id: 'cks_remote_cn', group: 'main', title: 'Báo giá dịch vụ Chữ ký số từ xa MISA eSign – Cá nhân trong tổ chức', head: ['Gói dịch vụ', 'Nguyên giá', 'Khuyến mại', 'Thành tiền', 'Thời gian sử dụng'], notes: CN_NOTE_REMOTE, rows }); }
+  if (!catalog.v33) { const bh = catalog.sections.find(x => x.id === 'bankhub'); if (bh) bh.notes = BH_NOTE; catalog.v33 = true; } // chị 30/12: bỏ đoạn quy tắc hạch toán
   if (!catalog.v29) { catalog.sections.forEach(x => { if (x.notes) x.notes = String(x.notes).replace('Được bộ TT&TT cấp phép', 'Được Bộ TT&TT cấp phép'); }); catalog.v29 = true; } // rà chính tả 26/12
   if (!catalog.v32) { const ws = catalog.calc.find(x => x.id === 'wesign_calc'); if (ws && ws.subs) ws.subs.forEach(u => { const d = WESIGN.subs.find(x => x.key === u.key); if (d) { u.label = d.label; u.name = d.name; } }); catalog.v32 = catalog.v31 = true; } // chị 28/12: bỏ dấu * sau HĐLĐ
   if (!catalog.v31) { const ws = catalog.calc.find(x => x.id === 'wesign_calc'); if (ws && ws.subs) ws.subs.forEach(u => { const d = WESIGN.subs.find(x => x.key === u.key); if (d) { u.label = d.label; u.name = d.name; } }); catalog.v31 = true; } // chị 28/12: tên WeSign ghi "tài liệu thường" / "HĐLĐ*"
@@ -2172,6 +2178,7 @@ function renderPaper() { window.__cdnOn = 0; renderSheetBar(); $('cust2').value 
       const spL = [...new Set(rows.filter(r => r._sp).map(r => r._sp))], spN = r => spL.indexOf(r._sp) + 1;
       const nd = !(descOn(q.id) || rows.some(r => r.sd)), cwH = cw ? `<div class="noprint cbwarn">⚠ ${esc(cw)}</div>` : '';
       const gOn = q.id === 'combo_dn' && rows.some(r => r.grp && r.grp.length); // chị 28/12: Gộp chung cũng trình bày Combo 1, 2, 3 // chị 28/12: có combo kèm TNCN/BHXH thì cả bảng trình bày theo nhóm Combo 1, 2, 3
+      if (q.id === 'bankhub' && ls.get('mi_bhDet', false) === true && s.notes) s.notes = String(s.notes).replace(/(• Nhận biến động số dư[^\n]*)/, '$1\n' + BH_DET);
       const sN = costNotes(q.id, rows, /^wesign/.test(q.id) ? wsNotes(s.notes, rows.some(r => /\bHĐLĐ\b|\d HĐLĐ/.test(r.name))) : s.notes);
       const pend0 = pend; pend = '';
       if (q.group === 'main') { sumA += rows.reduce((a, r) => a + (r._tot || r._gh ? 0 : +r.total || 0), 0); if (rows.filter(r => !r._sp).length + new Set(rows.filter(r => r._sp).map(r => r._sp)).size > 1) multi.push(shortT(s.title)); }
@@ -2302,7 +2309,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 157;
+var APPV = 158;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); } catch (e) {}
@@ -2687,7 +2694,7 @@ function renderCalcSetup() {
   { const v = $('cProd').value, on = Q.pick && cnOn() && (v === CN_T || v === CN_R); $('cnBox').hidden = !on; $('cnSeg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); }
   const cid = calc ? cfgCur().id : '', topOn = ['dau_vao', 'dau_ra', 'wesign_calc'].includes(cid), ldY = isLd();
   const cksY = !calc && /^cks_/.test((secCur() || {}).id || ''); $('cYearsBox').hidden = cksY;
-  $('cCommon').hidden = !(topOn || ldY || cksY); const tyk = { dau_vao: 'dau_vao', dau_ra: 'dau_ra', wesign_calc: 'wesign', bh_calc: 'bankhub' }[cid] || (!calc && ['tncn', 'bhxh'].includes((secCur() || {}).id) ? secCur().id : ''); window.__tyk = tyk; $('cTYBox').hidden = !tyk; $('cDvBuyBox').hidden = tyk !== 'dau_vao'; $('cThBox').hidden = tyk !== 'dau_ra'; $('cWsCalcBox').hidden = tyk !== 'wesign'; $('cWsCpdBox').hidden = tyk !== 'wesign'; $('cXdCpdBox').hidden = tyk !== 'dau_ra'; $('cXdCpd').checked = ls.get('mi_xdCpd2', true) !== false; $('cWsCpd').checked = ls.get('mi_wsCpd', false) === true; splitUi(); $('cWsCalc').checked = ls.get('mi_wsCalc', false) === true; $('cDvBuy').checked = ls.get('mi_dvBuy', false) === true; $('cTY').checked = tyk ? tyGet(tyk) : false; if (['dau_vao', 'dau_ra', 'wesign_calc'].includes(cid)) $('cNameYBox').hidden = true; $('qVouBox').hidden = !(topOn || cksY);
+  $('cCommon').hidden = !(topOn || ldY || cksY); const tyk = { dau_vao: 'dau_vao', dau_ra: 'dau_ra', wesign_calc: 'wesign', bh_calc: 'bankhub' }[cid] || (!calc && ['tncn', 'bhxh'].includes((secCur() || {}).id) ? secCur().id : ''); window.__tyk = tyk; $('cTYBox').hidden = !tyk; $('cDvBuyBox').hidden = tyk !== 'dau_vao'; $('cThBox').hidden = tyk !== 'dau_ra'; $('cWsCalcBox').hidden = tyk !== 'wesign'; $('cWsCpdBox').hidden = tyk !== 'wesign'; $('cXdCpdBox').hidden = tyk !== 'dau_ra'; $('cBhDetBox').hidden = tyk !== 'bankhub'; $('cBhDet').checked = ls.get('mi_bhDet', false) === true; $('cXdCpd').checked = ls.get('mi_xdCpd2', true) !== false; $('cWsCpd').checked = ls.get('mi_wsCpd', false) === true; splitUi(); $('cWsCalc').checked = ls.get('mi_wsCalc', false) === true; $('cDvBuy').checked = ls.get('mi_dvBuy', false) === true; $('cTY').checked = tyk ? tyGet(tyk) : false; if (['dau_vao', 'dau_ra', 'wesign_calc'].includes(cid)) $('cNameYBox').hidden = true; $('qVouBox').hidden = !(topOn || cksY);
   if (cksY) { const L = [['pol', 'Theo chính sách (theo bảng giá)'], ...codesOf({ codes: catalog.cksCodes }).map((c, i) => ['code' + i, `${c[0]}: giảm ${c[1]}% tổng đơn`]), ['none', 'Không giảm']]; if (!L.some(o => o[0] === (Q.qv || 'pol'))) Q.qv = 'pol'; $('qVou').innerHTML = L.map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join(''); $('qVou').value = Q.qv || 'pol'; $('qVouVal').hidden = true; } $('cNoFee').closest('label').hidden = !topOn; if (cid === 'wesign_calc') $('cNoFeeL').textContent = 'KH cũ đã có phí duy trì (không tính phí năm)';
   $('cYears').querySelectorAll('option').forEach(o => o.hidden = false); // TNCN/BHXH: chọn 1–10 năm, cùng công thức (chị chốt 24/12)
   if (cmb) $('quick').innerHTML = ''; else renderQuick(); syncQChips();
@@ -3054,6 +3061,7 @@ function dOpen(k) { const D = window.DOPEN = window.DOPEN || {}; return ` data-d
 function splitFam() { return isRa() && Q.raMulti ? 'hd' : isWs() && Q.wsBuyM ? 'ws' : ''; }
 function splitUi() { if (!$('cSplitBox')) return; const f = splitFam(); $('cSplitBox').hidden = !f; if (!f) return; const on = splitOn(f); $('cSplit').querySelectorAll('button').forEach(b => b.classList.toggle('on', (b.dataset.sp === '1') === on)); }
 $('cSplit').onclick = e => { const b = e.target.closest('button'), f = splitFam(); if (!b || !f) return; ls.set('mi_split_' + f, b.dataset.sp === '1'); splitUi(); focusT = null; renderPaper(); };
+$('cBhDet').onchange = () => { ls.set('mi_bhDet', $('cBhDet').checked); focusT = null; renderPaper(); };
 $('cXdCpd').onchange = () => { ls.set('mi_xdCpd2', $('cXdCpd').checked); focusT = null; renderPaper(); };
 $('cWsCpd').onchange = () => { ls.set('mi_wsCpd', $('cWsCpd').checked); focusT = null; renderPaper(); };
 $('cWsCalc').onchange = () => { ls.set('mi_wsCalc', $('cWsCalc').checked); focusT = null; renderPaper(); };
