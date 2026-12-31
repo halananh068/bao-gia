@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="app-ver" content="162">
+<meta charset="utf-8"><meta name="app-ver" content="163">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Báo giá tự động MISA</title>
 <meta name="claude:search" content="Công cụ tạo báo giá phần mềm tự động: chọn sản phẩm và gói, chọn voucher để tự tính thành tiền, thêm gói tự điền, so sánh nhiều phương án đề xuất, sắp xếp thứ tự rồi in hoặc lưu PDF. Có bảng giá chỉnh sửa được và mẫu báo giá lưu sẵn.">
@@ -396,12 +396,12 @@ body *:not(.paper):not(.paper *){font-weight:700!important}
 <script>/* chẩn đoán: công cụ khởi động xong mới ẩn dải này; có lỗi thì hiện nguyên văn lỗi để chụp màn hình gửi (24/12) */
 window.__errs = []; (function () { var nb = document.getElementById('nojs');
   function show(t) { if (!nb) return; nb.style.display = 'block'; nb.innerHTML = t + (window.__errs.length ? '<br><small style="font-weight:600">Lỗi: ' + window.__errs.join('<br>').replace(/</g, '&lt;') + '</small>' : '') + '<br><small style="font-weight:400">' + navigator.userAgent.replace(/</g, '&lt;') + '</small>'; }
-  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v162 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
+  window.addEventListener('error', function (e) { window.__errs.push((e.message || 'lỗi') + ' (dòng ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); if (window.__appOK) show('⚠ Công cụ gặp lỗi (bản v163 (24/12)). Chụp màn hình này gửi người phụ trách công cụ.'); });
   nb.style.display = 'none';
-  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v162 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
+  setTimeout(function () { if (!window.__appOK) show('⚠ Công cụ chưa khởi động được trên máy này (bản v163 (24/12)). Chụp màn hình này gửi người phụ trách công cụ để sửa.'); }, 6000); })();</script>
 <header class="top">
   <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C150 170 260 250 420 215 C580 180 650 240 820 205 C990 170 1080 225 1200 195 L1200 300 L0 300Z" fill="#fff" fill-opacity=".22"/><path d="M0 245 C180 215 300 280 470 250 C640 220 760 275 930 245 C1060 222 1130 255 1200 238 L1200 300 L0 300Z" fill="#fff" fill-opacity=".3"/><path d="M0 272 C200 250 330 292 520 270 C700 250 820 292 1000 268 C1100 256 1160 276 1200 268 L1200 300 L0 300Z" fill="var(--bg)"/><circle cx="1010" cy="70" r="16" fill="#fff" fill-opacity=".3"/><circle cx="1060" cy="40" r="7" fill="#fff" fill-opacity=".35"/><circle cx="940" cy="110" r="10" fill="#fff" fill-opacity=".25"/><circle cx="1130" cy="95" r="12" fill="#fff" fill-opacity=".28"/></svg>
-  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v162</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
+  <div class="ht"><h1>Tạo báo giá Hóa đơn – Chữ ký số MISA <small style="font-size:11px;font-weight:600;opacity:.75">bản v163</small></h1><p>Chọn sản phẩm, tick gói cần báo, xem trước và in / lưu PDF. Có báo giá song ngữ Anh – Việt, Trung – Việt.</p></div>
   <div class="tabs">
     <button id="tabQ" class="on">Tạo báo giá</button>
     <button id="tabH" type="button" title="Lịch sử báo giá trên máy này" style="font-size:12px;font-weight:600;padding:0 10px;background:transparent!important;border:0!important;min-height:30px">🗂️ Lịch sử</button><button id="tabC" hidden style="display:none">Bảng giá</button><!-- chị bỏ màn Bảng giá 24/12: giá cập nhật chung qua link; giữ mã để bật lại -->
@@ -1967,6 +1967,9 @@ var TY_SECS = ['dau_vao', 'hd_gtgt', 'hd_mtt', 'hd_mtt_old', 'hd_xd', 'wesign', 
 /* chị 31/12: ô 'Hiện năm thuê bao ở tiêu đề bảng' áp cho MỌI bảng đang hiện trên báo giá (cả sheet gộp thêm), không chỉ sản phẩm đang mở */
 var tyAll = k => tyGet(k) && [...(window.__tyShown || [])].every(x => tyGet(x));
 var tySync = () => { const k = window.__tyk; if (k && $('cTY')) $('cTY').checked = tyAll(k); };
+/* chị 31/12: màn mua nhiều loại mein, mein thường + MTT có thêm nút 6k–9k, 15k, 25k, 35k, 45k */
+var MEIN_XQ = [6000, 7000, 8000, 9000, 15000, 25000, 35000, 45000];
+var qlistX = (cfg, u) => { const L = qlist(u.quick); return cfg.id === 'dau_ra' && (u.key === 'gtgt' || u.key === 'mtt') ? [...new Set([...L, ...MEIN_XQ])].sort((a, b) => a - b) : L; };
 var TYK = id => /^hd_/.test(id) ? 'dau_ra' : /^wesign/.test(id) ? 'wesign' : id;
 // KH cũ (miễn phí duy trì): bỏ năm thuê bao khỏi tên gói / mô tả / tiêu đề (chị yêu cầu 23/12)
 var nfRow = (qr, r) => { const k = String(qr.qp || '').split(':'); return (k.length >= 5 && (k[4] === '1' || k[4] === 'true')) || /Miễn phí duy trì/i.test(String((r && r.desc) || '')); };
@@ -2321,7 +2324,7 @@ async function saveFile(blob, name) {
     if (INAPP) { iosHelp(name); return false; } }
   saveBlob(blob, name); return true; }
 // Tự lấy bản mới khi mở link online: so số bản trên máy chủ, mới hơn thì tải lại (báo giá đang làm lưu trong máy nên không mất)
-var APPV = 162;
+var APPV = 163;
 function checkNew(manual) { if (!/^https?:/.test(location.protocol)) return; const base = location.href.split('#')[0].split('?')[0];
   fetch(base + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const m = /app-ver" content="(\d+)/.exec(t || ''), v = m ? +m[1] : 0; if (v <= APPV) return;
     const k = 'mq_reload_' + v; let tried = false; try { tried = sessionStorage.getItem(k); } catch (e) {}
@@ -2685,7 +2688,7 @@ function renderCalcSetup() {
     $('cSubs').hidden = !multi; const bh = cfg.kind === 'bh'; $('cSeg').hidden = multi || bh; $('cAutoBox').hidden = multi || (cMode !== 'auto' && !bh); $('cManBox').hidden = multi || bh || cMode !== 'manual';
     $('cNoFeeL').textContent = cfg.noFeeLabel || 'KH đã đóng phí duy trì (không tính phí năm)'; $('cNoFee').closest('label').hidden = cfg.kind === 'bh'; if (cfg.kind === 'bh') $('cNoFee').checked = false;
     if (multi && $('cSubs').dataset.cfg !== cfg.id) { $('cSubs').dataset.cfg = cfg.id;
-      $('cSubs').innerHTML = cfg.subs.map((u, k) => `<div class="sub" data-k="${k}"><label class="chk"><input type="checkbox" data-u="on"> ${esc(u.label)}</label><div class="qchips chips" data-u="qc">${qlist(u.quick).map(n => `<button type="button" data-n="${n}">${money(n)}</button>`).join('')}</div><input class="sq" data-u="n" inputmode="numeric" placeholder="${esc(u.ph || 'Số hóa đơn, VD: 1.000 (hoặc tự điền)')}" hidden><input class="sq" data-u="nm" placeholder="Tên gói (để trống = tự đặt)" hidden><small data-u="o"></small></div>`).join('');
+      $('cSubs').innerHTML = cfg.subs.map((u, k) => `<div class="sub" data-k="${k}"><label class="chk"><input type="checkbox" data-u="on"> ${esc(u.label)}</label><div class="qchips chips" data-u="qc">${qlistX(cfg, u).map(n => `<button type="button" data-n="${n}">${money(n)}</button>`).join('')}</div><input class="sq" data-u="n" inputmode="numeric" placeholder="${esc(u.ph || 'Số hóa đơn, VD: 1.000 (hoặc tự điền)')}" hidden><input class="sq" data-u="nm" placeholder="Tên gói (để trống = tự đặt)" hidden><small data-u="o"></small></div>`).join('');
       $('cSubOff').innerHTML = cfg.subs.map((u, k) => `<div class="subo" data-k="${k}" hidden><b>${esc(u.label)}</b><select data-u="v" hidden style="margin-top:5px"></select><input class="sq" data-u="va" inputmode="numeric" placeholder="Số tiền giảm, VD: 500.000" hidden><input class="sq" data-u="vp" inputmode="decimal" placeholder="% giảm, VD: 15" hidden>${canGift(u) ? `<label class="chk gft" style="margin:5px 0 0;font-weight:500"><input type="checkbox" data-u="g"> Tặng thêm số hóa đơn (bỏ tích = không tặng)</label><select class="sq" data-u="gs" hidden>${GIFTS.map(g => `<option value="${g}">Tặng ${money(g)} hóa đơn</option>`).join('')}<option value="c">Tự điền số tặng…</option></select><input class="sq" data-u="gn" inputmode="numeric" placeholder="Số hóa đơn tặng" hidden>` : ''}<small data-u="x"></small></div>`).join(''); }
     $('cSubOff').hidden = !multi; }
   else $('cSubOff').hidden = true;
